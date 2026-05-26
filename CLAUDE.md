@@ -329,7 +329,7 @@ AUD: Pull Report
 
 > `.design.json`을 수정할 때는 **간소화된 형태를 유지**합니다:
 >
-> - **기본값과 동일한 속성은 생략** — `Visible: true`, `Enabled: true`, `TabStop: true`, 기본 폰트(`"맑은 고딕"`, 9pt), 기본 색상(`"#000000"`) 등은 쓰지 않아도 됩니다
+> - **기본값과 동일한 속성은 생략** — `Visible: true`, `Enabled: true`, 기본 폰트(`"맑은 고딕"`, 9pt), 기본 색상(`"#000000"`) 등은 쓰지 않아도 됩니다
 > - **변경된 속성만 명시** — 예를 들어 버튼의 배경색을 파란색으로 변경하면 `Style.Background.Color`만 작성
 > - **서버가 기본값을 자동 복원** — `save_report` 시 서버의 `expandDesignJson()`이 누락된 기본값을 자동으로 채움
 > - **파일 경로 참조 유지** — ScriptText, SQL, ServerScriptText는 인라인 콘텐츠 대신 파일 경로(`"./DataSource/DS1.sql"`) 사용
@@ -338,7 +338,7 @@ AUD: Pull Report
 >
 > ```jsonc
 > // ✗ 불필요한 기본값 포함 (비효율적)
-> { "Type": "Button", "Name": "btn1", "Visible": true, "Enabled": true, "TabStop": true,
+> { "Type": "Button", "Name": "btn1", "Visible": true, "Enabled": true, 
 >   "Style": { "Font": { "Name": "맑은 고딕", "Size": 9, "Bold": false }, "Background": { "Color": "#1a73e8" } } }
 >
 > // ✓ 간소화 (기본값 생략, 변경된 것만 명시)

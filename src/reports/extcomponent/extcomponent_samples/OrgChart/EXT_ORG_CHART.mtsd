@@ -2,19 +2,19 @@
   "ReportInfo": {
     "ReportCode": "EXT_ORG_CHART",
     "FolderCode": "FLD13F431FE9E574EC982EAAC28A0931164",
-    "SavePath": "MYDOCUMENT.yglee/EXT_ORG_CHART.mtsd",
+    "SavePath": "FLD13F431FE9E574EC982EAAC28A0931164/EXT_ORG_CHART.mtsd",
     "ReportName": "Org Chart",
     "Writer": "yglee",
-    "WriteDate": "2026-03-16 17:45:09",
+    "WriteDate": "2026-03-17 10:51:20",
     "Editor": "yglee",
-    "EditDate": "2026-03-16 17:45:09",
+    "EditDate": "2026-03-17 10:51:20",
     "UseLayout": false,
-    "CreateBy": "i-AUD Developer Kit",
     "TabPosition": 0,
     "UsePersonalConditions": true,
     "DocumentVersion": "3.0.0.0",
     "RefreshType": 0,
-    "TabFocusMode": 1
+    "TabFocusMode": 1,
+    "CreateBy": "i-AUD Developer Kit"
   },
   "DataSources": {
     "Datas": [
@@ -32,7 +32,7 @@
       }
     ]
   },
-  "ScriptText": "Matrix.OnDocumentLoadComplete = function (sender, args) {\r\n    var lblTitle = Matrix.getObject(\"lblTitle\");\r\n    var lblStatus = Matrix.getObject(\"lblStatus\");\r\n    var btnLoad = Matrix.getObject(\"btnLoad\");\r\n    var btnExpandAll = Matrix.getObject(\"btnExpandAll\");\r\n    var btnCollapseAll = Matrix.getObject(\"btnCollapseAll\");\r\n    var rdoVertical = Matrix.getObject(\"rdoVertical\");\r\n    var rdoHorizontal = Matrix.getObject(\"rdoHorizontal\");\r\n    var grdOrg = Matrix.getObject(\"grdOrg\");\r\n    var ecOrgChart = Matrix.getObject(\"ecOrgChart\");\r\n    lblTitle.Value = \"Organization Chart\";\r\n    btnLoad.Text = \"Load\";\r\n    btnExpandAll.Text = \"Expand All\";\r\n    btnCollapseAll.Text = \"Collapse All\";\r\n    btnLoad.OnClick = function () {\r\n        Matrix.doRefresh(\"grdOrg\");\r\n    };\r\n    btnExpandAll.OnClick = function () {\r\n        var model = ecOrgChart.getModel();\r\n        if (model) {\r\n            model.expandAll();\r\n            lblStatus.Value = \"  All nodes expanded\";\r\n        }\r\n    };\r\n    btnCollapseAll.OnClick = function () {\r\n        var model = ecOrgChart.getModel();\r\n        if (model) {\r\n            model.collapseAll();\r\n            lblStatus.Value = \"  All nodes collapsed\";\r\n        }\r\n    };\r\n    rdoVertical.OnValueChange = function (sender, args) {\r\n        if (args.IsChecked) {\r\n            var model = ecOrgChart.getModel();\r\n            if (model) {\r\n                model.setConfig({ Direction: 'top-to-bottom' });\r\n                model.Update();\r\n            }\r\n        }\r\n    };\r\n    rdoHorizontal.OnValueChange = function (sender, args) {\r\n        if (args.IsChecked) {\r\n            var model = ecOrgChart.getModel();\r\n            if (model) {\r\n                model.setConfig({ Direction: 'left-to-right' });\r\n                model.Update();\r\n            }\r\n        }\r\n    };\r\n    ecOrgChart.OnComponentReady = function () {\r\n        var model = ecOrgChart.getModel();\r\n        if (!model)\r\n            return;\r\n        model.setGrid(grdOrg);\r\n        model.OnNodeClick = function (args) {\r\n            lblStatus.Value = \"  \" + args.name + \" (\" + args.title + \")\";\r\n        };\r\n    };\r\n};\r\n",
+  "ScriptText": "Matrix.OnDocumentLoadComplete = function (sender, args) {\r\n    // ── 컨트롤 참조 ──\r\n    var lblTitle = Matrix.getObject(\"lblTitle\");\r\n    var lblStatus = Matrix.getObject(\"lblStatus\");\r\n    var btnLoad = Matrix.getObject(\"btnLoad\");\r\n    var btnExpandAll = Matrix.getObject(\"btnExpandAll\");\r\n    var btnCollapseAll = Matrix.getObject(\"btnCollapseAll\");\r\n    var rdoVertical = Matrix.getObject(\"rdoVertical\");\r\n    var rdoHorizontal = Matrix.getObject(\"rdoHorizontal\");\r\n    var grdOrg = Matrix.getObject(\"grdOrg\");\r\n    var ecOrgChart = Matrix.getObject(\"ecOrgChart\");\r\n    // ── 텍스트 설정 ──\r\n    lblTitle.Value = \"Organization Chart\";\r\n    btnLoad.Text = \"Load\";\r\n    btnExpandAll.Text = \"Expand All\";\r\n    btnCollapseAll.Text = \"Collapse All\";\r\n    // ── Load 버튼 ──\r\n    btnLoad.OnClick = function () {\r\n        Matrix.doRefresh(\"grdOrg\");\r\n    };\r\n    // ── Expand All / Collapse All ──\r\n    btnExpandAll.OnClick = function () {\r\n        var model = ecOrgChart.getModel();\r\n        if (model) {\r\n            model.expandAll();\r\n            lblStatus.Value = \"  All nodes expanded\";\r\n        }\r\n    };\r\n    btnCollapseAll.OnClick = function () {\r\n        var model = ecOrgChart.getModel();\r\n        if (model) {\r\n            model.collapseAll();\r\n            lblStatus.Value = \"  All nodes collapsed\";\r\n        }\r\n    };\r\n    // ── 방향 변경 라디오 버튼 ──\r\n    rdoVertical.OnValueChange = function (sender, args) {\r\n        if (args.IsChecked) {\r\n            var model = ecOrgChart.getModel();\r\n            if (model) {\r\n                model.setConfig({ Direction: 'top-to-bottom' });\r\n                model.Update();\r\n            }\r\n        }\r\n    };\r\n    rdoHorizontal.OnValueChange = function (sender, args) {\r\n        if (args.IsChecked) {\r\n            var model = ecOrgChart.getModel();\r\n            if (model) {\r\n                model.setConfig({ Direction: 'left-to-right' });\r\n                model.Update();\r\n            }\r\n        }\r\n    };\r\n    // ── 컴포넌트 로딩 완료 후 그리드 연결 ──\r\n    ecOrgChart.OnComponentReady = function () {\r\n        var model = ecOrgChart.getModel();\r\n        if (!model)\r\n            return;\r\n        model.setGrid(grdOrg);\r\n        model.OnNodeClick = function (args) {\r\n            lblStatus.Value = \"  \" + args.name + \" (\" + args.title + \")\";\r\n        };\r\n    };\r\n};\r",
   "Forms": [
     {
       "Id": "FM_ORG_CHART_FORM001",
@@ -45,7 +45,7 @@
           "Position": {
             "Left": 0,
             "Top": 0,
-            "Width": 1840,
+            "Width": 1825,
             "Height": 35,
             "Docking": {
               "Left": true,
@@ -550,7 +550,7 @@
             "Left": 0,
             "Top": 75,
             "Width": 350,
-            "Height": 842,
+            "Height": 855,
             "Docking": {
               "Bottom": true,
               "Margin": "0,0,0,0",
@@ -596,6 +596,7 @@
             }
           },
           "DataSource": "DS_ORG_CHART_01",
+          "AutoRefresh": true,
           "Columns": [
             {
               "Name": "ID",
@@ -692,8 +693,8 @@
           "Position": {
             "Left": 355,
             "Top": 75,
-            "Width": 1485,
-            "Height": 842,
+            "Width": 1470,
+            "Height": 855,
             "Docking": {
               "Right": true,
               "Bottom": true,

@@ -35,7 +35,7 @@ export interface DataGridRow{
    *
    * @param fieldName 필드명
    */
-  GetValue(fieldName: string): string | number | boolean | null;
+  GetValue(fieldName: string): any;
 
   /**
    * 특정 필드의 값을 설정해주는 메소드
@@ -43,6 +43,6 @@ export interface DataGridRow{
    * @param fieldName 필드명
    * @param value 설정할 값
    */
-  SetValue(fieldName: string, value: string|number|null): void;
+  SetValue(fieldName: string, value: any): void;
 
 }
