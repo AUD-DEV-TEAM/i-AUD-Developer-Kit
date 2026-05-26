@@ -27,7 +27,7 @@ export interface Control{
    * @hidden
    * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
   */
-   readonly Element: HTMLDivElement;
+   //readonly Element: HTMLDivElement;
 
   /**
    * 현재 컨트롤을 포함한 폼의 이름을 가져옵니다.

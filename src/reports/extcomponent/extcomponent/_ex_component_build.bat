@@ -13,21 +13,21 @@ pushd "%REPO_ROOT%"
 set "REPO_ROOT=%CD%"
 popd
 
-set "SRC_DIR=%~dp0"
-:: 끝의 백슬래시 제거
-if "%SRC_DIR:~-1%"=="\" set "SRC_DIR=%SRC_DIR:~0,-1%"
-set "OUT_DIR=%REPO_ROOT%\out\src\reports\extcomponent\extcomponent"
-set "TARGET_DIR=%REPO_ROOT%\src\reports\extcomponent\deploy"
+set "REPORT_SRC=%REPO_ROOT%"
+set "SRC_DIR=%REPORT_SRC%\src\reports\extcomponent\extcomponent"
+set "OUT_DIR=%REPORT_SRC%\out\src\reports\extcomponent\extcomponent"
+set "TARGET_DIR=%REPO_ROOT%\src\reports\extcomponent\extcomponent\deploy"
+
 
 echo [INFO] REPO_ROOT  = %REPO_ROOT%
 echo [INFO] SRC_DIR    = %SRC_DIR%
 echo [INFO] OUT_DIR    = %OUT_DIR%
 echo [INFO] TARGET_DIR = %TARGET_DIR%
 echo.
-
+pause
 :: ── 1. TypeScript 빌드 ──
 echo [STEP 1/5] TypeScript Build...
-pushd "%REPO_ROOT%"
+pushd "%REPORT_SRC%"
 call npx tsc --project tsconfig.json
 if %ERRORLEVEL% NEQ 0 (
     echo [ERROR] TypeScript build failed!

@@ -2213,17 +2213,7 @@ export interface Matrix{
   * @param callback 업로드 완료 후 호출되는 콜백 함수
   */
   UploadBoxStyleList(list: BoxStyleList, callback: Function): BoxStyleList;
-
-  /**
-   * 사용자의 로컬 파일을 서버로 업로드합니다.
-   *
-  * @param folderName 업로드 파일 저장 경로 (권장: `_TEMP_`, 영구 저장: `UPLOAD`)
-  * @param filter 파일 필터 (예: `".jpg,.png"`, `"*.*"`)
-  * @param tag 사용자 태그
-   * @hidden
-   * @deprecated 신규 코드에서 사용 금지. 콜백을 받는 {@link UploadLocalFile} 오버로드를 사용하세요.
-  */
-  UploadLocalFile(folderName: string, filter: string, tag: any): void;
+ 
 
   /**
    * 사용자의 로컬 파일을 서버로 업로드합니다.
