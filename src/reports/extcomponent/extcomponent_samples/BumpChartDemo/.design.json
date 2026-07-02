@@ -1,0 +1,172 @@
+{
+  "ReportInfo": {
+    "ReportCode": "EXT_BUMPCHART_DEMO",
+    "FolderCode": "MYDOCUMENT.yglee",
+    "SavePath": "MYDOCUMENT.yglee/EXT_BUMPCHART_DEMO.mtsd",
+    "ReportName": "Bump Chart Demo",
+    "Writer": "matrixadm",
+    "WriteDate": "2026-03-23 00:00:00",
+    "Editor": "matrixadm",
+    "EditDate": "2026-03-23 10:51:24",
+    "CreateBy": "i-AUD Developer Kit"
+  },
+  "DataSources": {
+    "Datas": [
+      {
+        "Id": "DS85744658BA899A843407E8E324650590",
+        "Name": "DS_RANKING",
+        "ConnectionCode": "FILE_DATA_BASE",
+        "SQL": "./DataSource/DS_RANKING.sql"
+      }
+    ]
+  },
+  "ScriptText": "./BumpChartDemo.script.ts",
+  "Forms": [
+    {
+      "Id": "FM5DF262AB3EB8DD4D9673DB274FBA7467",
+      "Name": "Form1",
+      "Elements": [
+        {
+          "Type": "Label",
+          "Id": "EL956993C1269E1B2ADEFDAAC33643305B",
+          "Name": "lblTitle",
+          "Position": {
+            "Left": 0,
+            "Top": 0,
+            "Width": 1840,
+            "Height": 40,
+            "Docking": {
+              "Left": true,
+              "Right": true
+            }
+          },
+          "Style": {
+            "Type": 2,
+            "Background": {
+              "Color": "#6a1b9a"
+            },
+            "Font": {
+              "Color": "#ffffff",
+              "Size": 14,
+              "HorizontalAlignment": "center"
+            }
+          },
+          "Text": "Bump Chart - Smartphone Market Ranking"
+        },
+        {
+          "Type": "Button",
+          "Id": "EL7A9D5B6330CC87BE2620DA16EFA42967",
+          "Name": "btnLoad",
+          "Position": {
+            "Left": 10,
+            "Top": 47,
+            "Width": 100,
+            "Height": 26
+          },
+          "Style": {
+            "Type": 2,
+            "Background": {
+              "Color": "#6a1b9a"
+            },
+            "Font": {
+              "Size": 11
+            }
+          },
+          "Value": "Load Data"
+        },
+        {
+          "Type": "Label",
+          "Id": "EL9CAE1DD6331CD019C078FF8C8C6F1E6E",
+          "Name": "lblStatus",
+          "Position": {
+            "Left": 120,
+            "Top": 47,
+            "Width": 600,
+            "Height": 26
+          },
+          "Style": {
+            "Type": 2,
+            "Font": {
+              "Color": "#666666",
+              "Size": 11
+            }
+          },
+          "Text": "  Chart ready"
+        },
+        {
+          "Type": "ExternalComponent",
+          "Id": "EL8BE3645DFE75176B3C0B00FB7F57076E",
+          "Name": "ecBump",
+          "Position": {
+            "Left": 0,
+            "Top": 80,
+            "Width": 1100,
+            "Height": 837,
+            "Docking": {
+              "Left": true,
+              "Bottom": true
+            }
+          },
+          "ComponentSetting": {
+            "ComponentId": "bumpChartComponent",
+            "ClassName": "BumpChartComponent",
+            "Files": [
+              {
+                "type": "js",
+                "url": "lib/echarts.min.js",
+                "order": 1
+              },
+              {
+                "type": "js",
+                "url": "bumpChartComponent.js",
+                "order": 2
+              },
+              {
+                "type": "css",
+                "url": "bumpChartComponent.css"
+              }
+            ],
+            "Options": {},
+            "ComponentData": {}
+          },
+          "AutoRefresh": false,
+          "DoRefresh": false
+        },
+        {
+          "Type": "DataGrid",
+          "Id": "EL1BCD5C299746B65EF6412B5AB9DF63D4",
+          "Name": "grdRanking",
+          "Position": {
+            "Left": 1105,
+            "Top": 80,
+            "Width": 735,
+            "Height": 837,
+            "Docking": {
+              "Right": true,
+              "Bottom": true
+            }
+          },
+          "Style": {
+            "Type": 2
+          },
+          "DataSource": "DS85744658BA899A843407E8E324650590",
+          "AutoRefresh": true,
+          "Columns": [
+            {
+              "Name": "TIME"
+            },
+            {
+              "Name": "ITEM"
+            },
+            {
+              "Name": "RANK",
+              "ColumnType": 3,
+              "DataType": 0,
+              "TextPosition": "end"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

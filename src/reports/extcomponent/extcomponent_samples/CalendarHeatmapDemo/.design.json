@@ -1,0 +1,235 @@
+{
+  "ReportInfo": {
+    "ReportCode": "EXT_CALHEATMAP_DEMO",
+    "FolderCode": "MYDOCUMENT.yglee",
+    "SavePath": "MYDOCUMENT.yglee/EXT_CALHEATMAP_DEMO.mtsd",
+    "ReportName": "Calendar Heatmap Demo",
+    "Writer": "matrixadm",
+    "WriteDate": "2026-03-23 00:00:00",
+    "Editor": "matrixadm",
+    "EditDate": "2026-03-23 10:14:34",
+    "CreateBy": "i-AUD Developer Kit"
+  },
+  "DataSources": {
+    "Datas": [
+      {
+        "Id": "DS3D4EF487E2EA67B53D87AB69EE3205E9",
+        "Name": "DS_ACTIVITY",
+        "ConnectionCode": "FILE_DATA_BASE",
+        "SQL": "./DataSource/DS_ACTIVITY.sql"
+      }
+    ]
+  },
+  "ScriptText": "./CalendarHeatmapDemo.script.ts",
+  "Forms": [
+    {
+      "Id": "FMC11E876830C081CA5783516998899D81",
+      "Name": "Form1",
+      "Elements": [
+        {
+          "Type": "Label",
+          "Id": "EL7E0B27A1002B04E839759A1FBBB87230",
+          "Name": "lblTitle",
+          "Position": {
+            "Left": 0,
+            "Top": 0,
+            "Width": 1840,
+            "Height": 40,
+            "Docking": {
+              "Left": true,
+              "Right": true
+            }
+          },
+          "Style": {
+            "Type": 2,
+            "Background": {
+              "Color": "#2e7d32"
+            },
+            "Font": {
+              "Color": "#ffffff",
+              "Size": 14,
+              "HorizontalAlignment": "center"
+            }
+          },
+          "Text": "Calendar Heatmap - Daily Activity"
+        },
+        {
+          "Type": "Button",
+          "Id": "ELE9824C6CC05CF8BF9493CE30B7803D7C",
+          "Name": "btnLoadData",
+          "Position": {
+            "Left": 10,
+            "Top": 47,
+            "Width": 100,
+            "Height": 26
+          },
+          "Style": {
+            "Type": 2,
+            "Background": {
+              "Color": "#2e7d32"
+            },
+            "Border": {
+              "Color": "#1b5e20"
+            },
+            "Font": {
+              "Size": 11
+            }
+          },
+          "Value": "Load Data"
+        },
+        {
+          "Type": "Label",
+          "Id": "ELC4BD0345CF329A9284A4B29BD4BACE2C",
+          "Name": "lblColor",
+          "Position": {
+            "Left": 120,
+            "Top": 47,
+            "Width": 40,
+            "Height": 26
+          },
+          "Style": {
+            "Type": 2,
+            "Font": {
+              "Size": 11,
+              "HorizontalAlignment": "right"
+            }
+          },
+          "Text": "Color"
+        },
+        {
+          "Type": "ComboBox",
+          "Id": "ELFC9E503EC522C66188DC3ABD9C27F6AE",
+          "Name": "cmbColor",
+          "Position": {
+            "Left": 165,
+            "Top": 47,
+            "Width": 100,
+            "Height": 26
+          }
+        },
+        {
+          "Type": "Label",
+          "Id": "EL4966C8D4B650E1446F59ED20D9B66D14",
+          "Name": "lblCellSize",
+          "Position": {
+            "Left": 280,
+            "Top": 47,
+            "Width": 55,
+            "Height": 26
+          },
+          "Style": {
+            "Type": 2,
+            "Font": {
+              "Size": 11,
+              "HorizontalAlignment": "right"
+            }
+          },
+          "Text": "Cell Size"
+        },
+        {
+          "Type": "ComboBox",
+          "Id": "ELB54A8961296501CCA871D6D97E7334BA",
+          "Name": "cmbCellSize",
+          "Position": {
+            "Left": 340,
+            "Top": 47,
+            "Width": 60,
+            "Height": 26
+          }
+        },
+        {
+          "Type": "Label",
+          "Id": "EL9567B65EDAE15B48A38D6BDFB4929CC3",
+          "Name": "lblStatus",
+          "Position": {
+            "Left": 420,
+            "Top": 47,
+            "Width": 600,
+            "Height": 26
+          },
+          "Style": {
+            "Type": 2,
+            "Font": {
+              "Color": "#666666",
+              "Size": 11
+            }
+          },
+          "Text": "  Chart ready"
+        },
+        {
+          "Type": "ExternalComponent",
+          "Id": "EL2D746B2608518CFC11A9240794B8A81D",
+          "Name": "ecCalendar",
+          "Position": {
+            "Left": 0,
+            "Top": 80,
+            "Width": 1100,
+            "Height": 837,
+            "Docking": {
+              "Left": true,
+              "Bottom": true
+            }
+          },
+          "ComponentSetting": {
+            "ComponentId": "calendarHeatmapComponent",
+            "ClassName": "CalendarHeatmapComponent",
+            "Files": [
+              {
+                "type": "js",
+                "url": "lib/echarts.min.js",
+                "order": 1
+              },
+              {
+                "type": "js",
+                "url": "calendarHeatmapComponent.js",
+                "order": 2
+              },
+              {
+                "type": "css",
+                "url": "calendarHeatmapComponent.css"
+              }
+            ],
+            "Options": {
+              "ColorScheme": "green",
+              "CellSize": 13
+            },
+            "ComponentData": {}
+          },
+          "AutoRefresh": false,
+          "DoRefresh": false
+        },
+        {
+          "Type": "DataGrid",
+          "Id": "EL725E4809523EE2B64ECC2DD9E210C199",
+          "Name": "grdActivity",
+          "Position": {
+            "Left": 1105,
+            "Top": 80,
+            "Width": 735,
+            "Height": 837,
+            "Docking": {
+              "Right": true,
+              "Bottom": true
+            }
+          },
+          "Style": {
+            "Type": 2
+          },
+          "DataSource": "DS3D4EF487E2EA67B53D87AB69EE3205E9",
+          "AutoRefresh": true,
+          "Columns": [
+            {
+              "Name": "DATE"
+            },
+            {
+              "Name": "VALUE",
+              "ColumnType": 3,
+              "DataType": 0,
+              "TextPosition": "end"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

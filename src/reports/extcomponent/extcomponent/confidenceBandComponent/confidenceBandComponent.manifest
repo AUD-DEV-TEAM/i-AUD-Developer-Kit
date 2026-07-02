@@ -1,0 +1,24 @@
+{
+    "name": "신뢰 구간 밴드",
+    "icon": ["<svg viewBox='0 0 24 24' width='24' height='24' fill='none'>","<path d='M2 16 Q7 10 12 12 Q17 14 22 10' stroke='#333' stroke-width='2'/>","<path d='M2 14 Q7 8 12 10 Q17 12 22 8 L22 14 Q17 18 12 16 Q7 14 2 20Z' fill='rgba(0,0,0,0.1)' stroke='none'/>","</svg>"],
+    "version": 1, "category": "Chart",
+    "description": "ECharts 기반 신뢰 구간 밴드 차트. DATE, VALUE, UPPER, LOWER 4개 컬럼으로 실측값 + 상/하한 영역을 표시합니다.",
+    "className": "ConfidenceBandComponent",
+    "files": [{"type":"js","url":"lib/echarts.min.js","order":1},{"type":"js","url":"confidenceBandComponent.js","order":2},{"type":"css","url":"confidenceBandComponent.css"}],
+    "options": [
+        {"name":"DateField","type":"Text","group":"Data","default":"DATE","description":"날짜 컬럼명"},
+        {"name":"ValueField","type":"Text","group":"Data","default":"VALUE","description":"실측값 컬럼명"},
+        {"name":"UpperField","type":"Text","group":"Data","default":"UPPER","description":"상한 컬럼명"},
+        {"name":"LowerField","type":"Text","group":"Data","default":"LOWER","description":"하한 컬럼명"},
+        {"name":"LineColor","type":"Text","group":"Style","default":"#333333","description":"실측값 선 색상"},
+        {"name":"BandColor","type":"Text","group":"Style","default":"rgba(0,0,0,0.08)","description":"밴드 영역 색상"},
+        {"name":"Smooth","type":"Boolean","group":"Style","default":false,"description":"부드러운 곡선"},
+        {"name":"ShowSymbol","type":"Boolean","group":"Style","default":false,"description":"데이터 포인트 표시"},
+        {"name":"EnableDataZoom","type":"Boolean","group":"Chart","default":false,"description":"데이터 줌"},
+        {"name":"ShowTooltip","type":"Boolean","group":"Chart","default":true,"description":"툴팁"},
+        {"name":"ShowToolbox","type":"Boolean","group":"Toolbar","default":false,"description":"도구 모음"},
+        {"name":"Theme","type":"ComboBox","group":"Chart","default":"default","items":["default","dark"],"description":"테마"},
+        {"name":"AnimationDuration","type":"Number","group":"Animation","default":800,"description":"애니메이션(ms)"}
+    ],
+    "sample":["ec.OnComponentReady = function() { ec.getModel().setGrid(grd); };"]
+}

@@ -1,0 +1,24 @@
+{
+    "name": "평행 좌표 차트",
+    "icon": ["<svg viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='#1565c0' stroke-width='2'>","<line x1='4' y1='3' x2='4' y2='21'/>","<line x1='10' y1='3' x2='10' y2='21'/>","<line x1='16' y1='3' x2='16' y2='21'/>","<line x1='22' y1='3' x2='22' y2='21'/>","<polyline points='4,8 10,14 16,6 22,12' stroke='#e53935' stroke-width='1.5'/>","<polyline points='4,16 10,10 16,18 22,7' stroke='#2196f3' stroke-width='1.5'/>","</svg>"],
+    "version": 1,
+    "category": "Chart",
+    "description": "ECharts 기반 평행 좌표(Parallel Coordinates) 차트. 다변량 데이터를 여러 축 위에 선으로 연결하여 비교합니다. 첫 번째 문자열 컬럼을 라벨, 나머지 숫자 컬럼을 축으로 자동 매핑합니다.",
+    "className": "ParallelComponent",
+    "files": [
+        { "type": "js", "url": "lib/echarts.min.js", "order": 1 },
+        { "type": "js", "url": "parallelComponent.js", "order": 2 },
+        { "type": "css", "url": "parallelComponent.css" }
+    ],
+    "options": [
+        { "name": "ShowLegend", "type": "Boolean", "group": "Chart", "default": true, "description": "범례 표시" },
+        { "name": "LineOpacity", "type": "Number", "group": "Style", "default": 0.4, "description": "선 투명도 (0~1)" },
+        { "name": "LineWidth", "type": "Number", "group": "Style", "default": 1.5, "description": "선 두께" },
+        { "name": "Smooth", "type": "Boolean", "group": "Style", "default": false, "description": "부드러운 곡선" },
+        { "name": "ColorPalette", "type": "ComboBox", "group": "Style", "default": "default", "items": ["default","pastel","vivid","cool"], "description": "색상 팔레트" },
+        { "name": "ShowToolbox", "type": "Boolean", "group": "Toolbar", "default": false, "description": "도구 모음 표시" },
+        { "name": "Theme", "type": "ComboBox", "group": "Chart", "default": "default", "items": ["default","dark"], "description": "차트 테마" },
+        { "name": "AnimationDuration", "type": "Number", "group": "Animation", "default": 800, "description": "애니메이션 시간(ms)" }
+    ],
+    "sample": ["let ec = Matrix.getObject(\"ExternalComponent1\") as any;","ec.OnComponentReady = function() {","    let model = ec.getModel();","    model.setGrid(grdData);","};"]
+}

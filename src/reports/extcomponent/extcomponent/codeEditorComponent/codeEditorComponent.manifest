@@ -30,14 +30,16 @@
     "sample": [
         "// 코드 설정",
         "let ec = Matrix.getObject(\"ExternalComponent1\") as any;",
-        "ec.SetValue(['SELECT * FROM EMPLOYEES\\nWHERE DEPT = \\'HR\\'']);",
+        "ec.OnComponentReady = function() {",
+        "    ec.SetValue(['SELECT * FROM EMPLOYEES\\nWHERE DEPT = \\'HR\\'']);",
         "",
-        "// 코드 가져오기",
-        "let code = ec.GetValue()[0];",
+        "    // 코드 가져오기",
+        "    let code = ec.GetValue()[0];",
         "",
-        "// 모델 접근",
-        "let model = ec.getModel();",
-        "model.setLanguage('sql');",
-        "model.setTheme('light');"
+        "    // 모델 접근",
+        "    let model = ec.getModel();",
+        "    model.setLanguage('sql');",
+        "    model.setTheme('light');",
+        "};"
     ]
 }

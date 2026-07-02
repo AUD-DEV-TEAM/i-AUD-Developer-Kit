@@ -1,0 +1,17 @@
+{
+    "name": "라인 레이스",
+    "icon": ["<svg viewBox='0 0 24 24' width='24' height='24' fill='none' stroke-width='2'>","<polyline points='2,18 6,14 10,16 14,8 18,10 22,4' stroke='#e53935'/>","<polyline points='2,20 6,18 10,19 14,14 18,16 22,12' stroke='#1976d2'/>","<circle cx='22' cy='4' r='2' fill='#e53935'/>","<circle cx='22' cy='12' r='2' fill='#1976d2'/>","</svg>"],
+    "version": 1, "category": "Chart",
+    "description": "ECharts 기반 라인 레이스 차트. 다중 시리즈가 애니메이션으로 경쟁하며 그려지고, 선 끝에 이름+값 라벨이 표시됩니다.",
+    "className": "LineRaceComponent",
+    "files": [{"type":"js","url":"lib/echarts.min.js","order":1},{"type":"js","url":"lineRaceComponent.js","order":2},{"type":"css","url":"lineRaceComponent.css"}],
+    "options": [
+        {"name":"Smooth","type":"Boolean","group":"Style","default":true,"description":"부드러운 곡선"},
+        {"name":"RaceDuration","type":"Number","group":"Animation","default":5000,"description":"레이스 전체 시간(ms)"},
+        {"name":"ShowLegend","type":"Boolean","group":"Chart","default":true,"description":"범례 표시"},
+        {"name":"ShowTooltip","type":"Boolean","group":"Chart","default":true,"description":"툴팁"},
+        {"name":"ShowToolbox","type":"Boolean","group":"Toolbar","default":false,"description":"도구 모음"},
+        {"name":"Theme","type":"ComboBox","group":"Chart","default":"default","items":["default","dark"],"description":"테마"}
+    ],
+    "sample":["ec.OnComponentReady = function() { ec.getModel().setGrid(grd); };"]
+}

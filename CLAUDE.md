@@ -19,6 +19,67 @@
 
 ---
 
+## ⛔ AUD 표준 우선 원칙 (최우선 규칙)
+
+> **이 프로젝트의 화면은 일반 웹(HTML/CSS/DOM) 방식이 아니라 반드시 AUD 컨트롤과 API로 개발합니다.**
+> 일반 HTML로 만드는 것이 더 빠르고 익숙해 보여도, AUD 표준을 벗어난 화면은 Designer에서 유지보수가 불가능하고 제품 기능(내보내기, 권한, 스타일 테마 등)과 호환되지 않으므로 **잘못된 구현**입니다.
+
+### 요구사항 → AUD 컨트롤 매핑 테이블 (필수 준수)
+
+화면 요구가 들어오면 **HTML 태그가 아니라 아래 표에서 컨트롤을 먼저 선택**합니다.
+
+| 요구사항 | ✗ 금지 (일반 HTML) | ✓ AUD 표준 | 참조 Skill |
+|---|---|---|---|
+| 표/목록 조회, 편집 | `<table>`, HTML 그리드 라이브러리 | **DataGrid** | /iaud-grid-guide |
+| 그룹/소계 표 | `<table>` + rowspan | **GroupGrid** | /iaud-grid-guide |
+| 계층(트리) 표 | `<ul>` 중첩 | **TreeGrid** | /iaud-grid-guide |
+| 피벗/집계 분석 | 직접 집계 렌더링 | **OlapGrid** | /iaud-olapgrid-guide |
+| 엑셀형 양식/장표 | HTML 표 조합 | **MX-GRID (iGrid)** | /iaud-mxgrid-guide |
+| 버튼, 입력, 콤보, 체크박스 | `<button>`, `<input>`, `<select>` | **Button, TextBox, NumberBox, ComboBox, CheckBox, RadioButton** | /iaud-client-script |
+| 날짜 선택 | `<input type="date">` | **Calendar** 계열 | /iaud-client-script |
+| 기간(시작~종료) 선택 | Calendar 2개 배치 | **CalendarFromTo** 계열 | /iaud-mtsd-create |
+| 차트 | Chart.js/D3 직접 삽입 | **Chart, PieChart, ScatterChart** 또는 ExternalComponent | /iaud-extcomponent |
+| 탭, 레이아웃, 그룹핑 | `<div>` flex/grid 레이아웃 | **Tab, Group, TableLayout** + Docking | /iaud-mtsd-create |
+| 카드 리스트, 커스텀 폼 표현 | 임의 HTML 페이지 | **GridHtmlView** (AddIn) | /iaud-grid-html-view |
+| 자유 커스텀 UI (탭바, 패널 등) | 임의 HTML 페이지 | **BaseControl** (AddIn) | /iaud-base-control |
+| 외부 JS 라이브러리 활용 | `<script>` 직접 로드 | **ExternalComponent** | /iaud-extcomponent |
+| 스타일/테마 | 인라인 CSS, `el.style.xxx` | **Style API + BoxStyle** | /iaud-boxstyle-guide |
+| 데이터 조회 | fetch/XHR 직접 호출 | **DataSource SQL + RunScriptEx** | /iaud-sql-guide, /iaud-server-script |
+
+### raw HTML/CSS 허용 경계
+
+raw HTML/CSS/DOM 조작은 **아래 세 곳에서만** 허용됩니다:
+
+1. **BaseControl** 내부 (`addHTML()`/`addCSS()`, ComponentElement.HTML/CSS)
+2. **GridHtmlView** 템플릿 (ComponentElement.HTML/CSS)
+3. **ExternalComponent** 소스 내부 (외부 라이브러리 래핑 코드)
+
+그 외의 위치에서 `document.createElement`, `innerHTML`, `querySelector`, `Control.Element.style.xxx` 등의 직접 DOM 조작은 금지입니다. 표준 컨트롤로 불가능한 요구일 때도 임의 HTML이 아니라 **BaseControl/GridHtmlView로 감싸서** 구현합니다.
+
+### 구현 전 자기 점검 (매 화면마다)
+
+1. 이 요구를 매핑 테이블의 AUD 컨트롤로 만들 수 있는가? → 있다면 반드시 그것을 사용
+2. 표준 컨트롤로 부족한가? → BaseControl/GridHtmlView 안에서만 HTML 사용
+3. 유사한 샘플이 `src/reports/samples/`에 있는가? → 있으면 그 패턴을 따름
+4. 해당 영역 Skill(SKILL.md)을 읽었는가? → 안 읽었으면 코드 작성 금지
+
+---
+
+## 화면 개발 역할 분담 (Sub-Agents)
+
+사용자가 **화면(보고서) 개발/수정을 요청하면**, 메인 세션은 PM 겸 화면설계자 역할을 수행하고 실제 구현은 `.claude/agents/`에 정의된 전문 sub-agent에게 위임합니다.
+
+| Agent | 담당 산출물 | 시점 |
+|---|---|---|
+| `aud-ui-builder` | `.design.json` (UI 배치, DataSource 골격, BoxStyle) | 설계 확정 후 최초 |
+| `aud-client-script-dev` | `[보고서명].script.ts` | UI 확정 후 |
+| `aud-server-script-dev` | `ServerScript/*.ts`, `DataSource/*.sql` | UI 확정 후 (client와 병렬 가능) |
+| `aud-standards-reviewer` | 검토 보고 (표준 위반, 스키마, 빌드) | 구현 완료 후 필수 |
+
+**메인 세션(PM/화면설계자)의 책무**: 요구 분석 → 매핑 테이블로 컨트롤 선정 → 화면 레이아웃/서비스 설계 확정 → sub-agent에 위임(각 agent에 보고서 폴더 경로와 설계 내용을 명시) → `aud-standards-reviewer` 검토 통과 후 완료 보고. 리뷰어가 위반을 보고하면 해당 개발 agent에 수정을 재위임합니다.
+
+---
+
 ## 기술 스택
 
 | 영역 | 기술 |
@@ -329,7 +390,7 @@ AUD: Pull Report
 
 > `.design.json`을 수정할 때는 **간소화된 형태를 유지**합니다:
 >
-> - **기본값과 동일한 속성은 생략** — `Visible: true`, `Enabled: true`, 기본 폰트(`"맑은 고딕"`, 9pt), 기본 색상(`"#000000"`) 등은 쓰지 않아도 됩니다
+> - **기본값과 동일한 속성은 생략** — `Visible: true`, `Enabled: true`, `TabStop: true`, 기본 폰트(`"맑은 고딕"`, 9pt), 기본 색상(`"#000000"`) 등은 쓰지 않아도 됩니다
 > - **변경된 속성만 명시** — 예를 들어 버튼의 배경색을 파란색으로 변경하면 `Style.Background.Color`만 작성
 > - **서버가 기본값을 자동 복원** — `save_report` 시 서버의 `expandDesignJson()`이 누락된 기본값을 자동으로 채움
 > - **파일 경로 참조 유지** — ScriptText, SQL, ServerScriptText는 인라인 콘텐츠 대신 파일 경로(`"./DataSource/DS1.sql"`) 사용
@@ -338,7 +399,7 @@ AUD: Pull Report
 >
 > ```jsonc
 > // ✗ 불필요한 기본값 포함 (비효율적)
-> { "Type": "Button", "Name": "btn1", "Visible": true, "Enabled": true, 
+> { "Type": "Button", "Name": "btn1", "Visible": true, "Enabled": true, "TabStop": true,
 >   "Style": { "Font": { "Name": "맑은 고딕", "Size": 9, "Bold": false }, "Background": { "Color": "#1a73e8" } } }
 >
 > // ✓ 간소화 (기본값 생략, 변경된 것만 명시)

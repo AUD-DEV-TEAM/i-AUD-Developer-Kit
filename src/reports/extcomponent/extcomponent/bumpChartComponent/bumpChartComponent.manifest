@@ -1,0 +1,23 @@
+{
+    "name": "범프 차트 (순위)",
+    "icon": ["<svg viewBox='0 0 24 24' width='24' height='24' fill='none' stroke-width='2'>","<polyline points='2,4 8,12 14,6 22,10' stroke='#e53935'/>","<polyline points='2,10 8,4 14,14 22,6' stroke='#1976d2'/>","<polyline points='2,16 8,18 14,10 22,16' stroke='#43a047'/>","<circle cx='22' cy='10' r='3' fill='#e53935'/>","<circle cx='22' cy='6' r='3' fill='#1976d2'/>","<circle cx='22' cy='16' r='3' fill='#43a047'/>","</svg>"],
+    "version": 1, "category": "Chart",
+    "description": "ECharts 기반 범프 차트(Bump Chart). TIME, ITEM, RANK 3개 컬럼으로 항목별 순위 변동을 시각화합니다.",
+    "className": "BumpChartComponent",
+    "files": [{"type":"js","url":"lib/echarts.min.js","order":1},{"type":"js","url":"bumpChartComponent.js","order":2},{"type":"css","url":"bumpChartComponent.css"}],
+    "options": [
+        {"name":"TimeField","type":"Text","group":"Data","default":"TIME","description":"시간/기간 컬럼명"},
+        {"name":"ItemField","type":"Text","group":"Data","default":"ITEM","description":"항목 컬럼명"},
+        {"name":"RankField","type":"Text","group":"Data","default":"RANK","description":"순위 컬럼명"},
+        {"name":"Smooth","type":"Boolean","group":"Style","default":true,"description":"부드러운 곡선"},
+        {"name":"SymbolSize","type":"Number","group":"Style","default":12,"description":"포인트 크기"},
+        {"name":"LineWidth","type":"Number","group":"Style","default":3,"description":"선 두께"},
+        {"name":"ShowEndLabel","type":"Boolean","group":"Chart","default":true,"description":"선 끝 라벨"},
+        {"name":"ShowLegend","type":"Boolean","group":"Chart","default":true,"description":"범례 표시"},
+        {"name":"ShowTooltip","type":"Boolean","group":"Chart","default":true,"description":"툴팁"},
+        {"name":"ShowToolbox","type":"Boolean","group":"Toolbar","default":false,"description":"도구 모음"},
+        {"name":"Theme","type":"ComboBox","group":"Chart","default":"default","items":["default","dark"],"description":"테마"},
+        {"name":"AnimationDuration","type":"Number","group":"Animation","default":1500,"description":"애니메이션(ms)"}
+    ],
+    "sample":["ec.OnComponentReady = function() { ec.getModel().setGrid(grd); };"]
+}

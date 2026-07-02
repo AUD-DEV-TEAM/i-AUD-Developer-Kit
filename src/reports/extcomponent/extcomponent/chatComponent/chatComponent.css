@@ -1,0 +1,519 @@
+/* ═══════════════════════════════════════════════════
+   ChatComponent — 인라인 입력바 + 플로팅 대화 레이어 (popup)
+                 / 고정 대화 레이아웃 (inline)
+   ═══════════════════════════════════════════════════ */
+
+/* ── inline 모드: 컨테이너 전체에 [헤더 + 메시지 + 입력바] 고정 ── */
+.chat-inline {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid #C2C2C5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.chat-inline-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 10px 9px 16px;
+    flex-shrink: 0;
+    user-select: none;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.chat-inline-title {
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.chat-inline-btn {
+    border: none;
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+}
+
+.chat-inline-btn-clear {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.chat-inline-btn-clear:hover {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.chat-inline-messages {
+    flex: 1 1 0%;
+    min-height: 0;
+}
+
+.chat-inline-bar {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    padding: 8px 12px;
+    border-top: 1px solid #e8e8e8;
+    flex-shrink: 0;
+}
+
+.chat-inline-bar .chat-bar-input {
+    flex: 1;
+}
+
+/* inline — light */
+.chat-theme-light.chat-inline {
+    background: #fff;
+    color: #333;
+}
+
+.chat-theme-light .chat-inline-header {
+    background: #f5f5f5;
+}
+
+.chat-theme-light.chat-inline .chat-bar-input {
+    background: #fff;
+    color: #333;
+}
+
+/* inline — dark */
+.chat-theme-dark.chat-inline {
+    background: #1e1e1e;
+    color: #e0e0e0;
+    border-color: #444;
+}
+
+.chat-theme-dark .chat-inline-header {
+    background: #252525;
+    border-bottom-color: #333;
+}
+
+.chat-theme-dark .chat-inline-title {
+    color: #e0e0e0;
+}
+
+.chat-theme-dark .chat-inline-btn-clear {
+    background: #334155;
+    color: #94a3b8;
+}
+
+.chat-theme-dark .chat-inline-btn-clear:hover {
+    background: #475569;
+    color: #e2e8f0;
+}
+
+.chat-theme-dark .chat-inline-bar {
+    border-top-color: #333;
+}
+
+.chat-theme-dark.chat-inline .chat-bar-input {
+    background: #333;
+    color: #e0e0e0;
+    border-color: #555;
+}
+
+
+/* ── 인라인 바 (ExternalComponent 영역 안) ── */
+.chat-bar {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 4px 8px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.chat-bar-input {
+    flex: 1;
+    resize: none;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    padding: 7px 14px;
+    font-size: 0.92em;
+    font-family: inherit;
+    line-height: 1.4;
+    outline: none;
+    overflow-y: auto;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+    /* 스크롤바 숨김 (스크롤은 동작) */
+    scrollbar-width: none;           /* Firefox */
+    -ms-overflow-style: none;        /* IE/Edge */
+}
+
+.chat-bar-input::-webkit-scrollbar {
+    display: none;                   /* Chrome/Safari */
+}
+
+.chat-bar-input:focus {
+    border-color: #1976d2;
+}
+
+.chat-bar-send,
+.chat-bar-toggle {
+    flex-shrink: 0;
+    width: 34px;
+    min-height: 34px;
+    align-self: flex-end;
+    margin-bottom: 2px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.chat-bar-send {
+    background: #1976d2;
+    color: #fff;
+}
+
+.chat-bar-send:hover {
+    background: #1565c0;
+}
+
+.chat-bar-send.chat-bar-stop {
+    background: #d32f2f;
+}
+
+.chat-bar-send.chat-bar-stop:hover {
+    background: #b71c1c;
+}
+
+.chat-bar-toggle {
+    background: #e0e0e0;
+    color: #555;
+}
+
+.chat-bar-toggle:hover {
+    background: #d0d0d0;
+}
+
+.chat-bar-toggle-active {
+    background: #1976d2;
+    color: #fff;
+}
+
+.chat-bar-toggle-active:hover {
+    background: #1565c0;
+}
+
+/* ── 팝업 레이어 (document.body에 absolute) ── */
+.chat-popup {
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.1);
+    border: 1px solid #C2C2C5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    animation: chat-pop-in 0.18s ease-out;
+}
+
+@keyframes chat-pop-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── 레이어 헤더 (드래그) ── */
+.chat-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 10px 9px 16px;
+    flex-shrink: 0;
+    cursor: move;
+    user-select: none;
+}
+
+.chat-popup-title {
+    font-weight: 600;
+    font-size: 0.9em;
+    pointer-events: none;
+}
+
+.chat-popup-btns {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.chat-popup-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+    padding: 3px 7px;
+    border-radius: 4px;
+    opacity: 0.55;
+    transition: opacity 0.15s, background 0.15s;
+    line-height: 1;
+}
+
+.chat-popup-btn:hover {
+    opacity: 1;
+    background: rgba(0,0,0,0.07);
+}
+
+.chat-popup-close {
+    font-size: 1.3em;
+    font-weight: 300;
+}
+
+/* ── 메시지 영역 ── */
+.chat-messages {
+    flex: 1 1 0%;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ── 메시지 ── */
+.chat-msg {
+    display: flex;
+    flex-direction: column;
+    max-width: 88%;
+}
+
+.chat-msg-user {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.chat-msg-assistant {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+.chat-msg-system {
+    align-self: flex-start;
+    align-items: flex-start;
+    max-width: 92%;
+}
+
+/* ── 버블 ── */
+.chat-bubble {
+    padding: 9px 14px;
+    border-radius: 14px;
+    line-height: 1.55;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    text-align: left;
+}
+
+.chat-bubble-user {
+    background: #1976d2;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-bubble-assistant {
+    background: #f0f0f0;
+    color: #333;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-bubble-system {
+    background: transparent;
+    color: #999;
+    font-size: 0.83em;
+    font-style: italic;
+    padding: 4px 10px;
+    white-space: pre-wrap;
+}
+
+/* ── 리사이즈 핸들 ── */
+.chat-resize-handle {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 18px;
+    height: 18px;
+    cursor: nwse-resize;
+}
+
+.chat-resize-handle::after {
+    content: '';
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid #bbb;
+    border-bottom: 2px solid #bbb;
+}
+
+/* ── 타이핑 ── */
+.chat-typing {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 0 2px;
+}
+
+.chat-typing span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #999;
+    animation: chat-dot 1.4s infinite ease-in-out both;
+}
+
+.chat-typing span:nth-child(1) { animation-delay: 0s; }
+.chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+.chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes chat-dot {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════════════
+   Light Theme
+   ═══════════════════════════════════════════════════ */
+.chat-theme-light.chat-bar {
+    background: transparent;
+}
+
+.chat-theme-light.chat-bar .chat-bar-input {
+    background: #fff;
+    color: #333;
+}
+
+.chat-theme-light.chat-popup {
+    background: #fff;
+    color: #333;
+}
+
+.chat-theme-light .chat-popup-header {
+    background: #f5f5f5;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+/* ═══════════════════════════════════════════════════
+   Dark Theme
+   ═══════════════════════════════════════════════════ */
+.chat-theme-dark.chat-bar {
+    background: transparent;
+}
+
+.chat-theme-dark.chat-bar .chat-bar-input {
+    background: #333;
+    color: #e0e0e0;
+    border-color: #555;
+}
+
+.chat-theme-dark.chat-bar .chat-bar-input:focus {
+    border-color: #64b5f6;
+}
+
+.chat-theme-dark .chat-bar-toggle {
+    background: #444;
+    color: #ccc;
+}
+
+.chat-theme-dark .chat-bar-toggle:hover {
+    background: #555;
+}
+
+.chat-theme-dark.chat-popup {
+    background: #1e1e1e;
+    color: #e0e0e0;
+}
+
+.chat-theme-dark .chat-popup-header {
+    background: #252525;
+    border-bottom: 1px solid #333;
+}
+
+.chat-theme-dark .chat-popup-title { color: #e0e0e0; }
+.chat-theme-dark .chat-popup-btn { color: #ccc; }
+.chat-theme-dark .chat-popup-btn:hover { background: rgba(255,255,255,0.1); }
+
+.chat-theme-dark .chat-bubble-user { background: #1565c0; }
+.chat-theme-dark .chat-bubble-assistant { background: #2d2d2d; color: #e0e0e0; }
+.chat-theme-dark .chat-bubble-system { color: #777; }
+.chat-theme-dark .chat-typing span { background: #666; }
+.chat-theme-dark .chat-resize-handle::after { border-color: #555; }
+
+/* ═══════════════════════════════════════════════════
+   Markdown in assistant bubbles
+   ═══════════════════════════════════════════════════ */
+.chat-bubble-assistant p { margin: 0.4em 0; }
+.chat-bubble-assistant p:first-child { margin-top: 0; }
+.chat-bubble-assistant p:last-child { margin-bottom: 0; }
+
+.chat-bubble-assistant a { color: #1976d2; text-decoration: none; }
+.chat-bubble-assistant a:hover { text-decoration: underline; }
+.chat-theme-dark .chat-bubble-assistant a { color: #64b5f6; }
+
+.chat-bubble-assistant code {
+    background: rgba(0,0,0,0.06);
+    border-radius: 3px;
+    padding: 0.15em 0.35em;
+    font-size: 0.85em;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+.chat-theme-dark .chat-bubble-assistant code { background: rgba(255,255,255,0.08); }
+
+/* LLM 응답에 인라인 SVG 차트(bar/sparkline) 가 들어올 때 줄 정렬·크기 보호 */
+.chat-bubble-assistant svg {
+    vertical-align: middle;
+    max-width: 100%;
+}
+.chat-bubble-assistant table svg { max-width: 120px; }
+
+.chat-bubble-assistant pre {
+    background: #f6f8fa;
+    border-radius: 8px;
+    padding: 12px;
+    overflow-x: auto;
+    line-height: 1.45;
+    margin: 0.6em 0;
+}
+
+.chat-bubble-assistant pre code { background: transparent; padding: 0; font-size: 0.83em; }
+.chat-theme-dark .chat-bubble-assistant pre { background: #1a1a1a; }
+
+.chat-bubble-assistant table { border-collapse: collapse; width: 100%; margin: 0.6em 0; font-size: 0.9em; }
+.chat-bubble-assistant th, .chat-bubble-assistant td { border: 1px solid #dfe2e5; padding: 5px 10px; text-align: left; }
+.chat-bubble-assistant th { font-weight: 600; background: #f6f8fa; }
+.chat-theme-dark .chat-bubble-assistant th { background: #333; }
+.chat-theme-dark .chat-bubble-assistant td, .chat-theme-dark .chat-bubble-assistant th { border-color: #444; }
+
+.chat-bubble-assistant ul, .chat-bubble-assistant ol { padding-left: 1.6em; margin: 0.4em 0; }
+.chat-bubble-assistant li { margin: 0.2em 0; }
+
+.chat-bubble-assistant blockquote { border-left: 3px solid #dfe2e5; color: #6a737d; padding: 0 0.8em; margin: 0.5em 0; }
+.chat-theme-dark .chat-bubble-assistant blockquote { border-left-color: #555; color: #aaa; }
+
+.chat-bubble-assistant h1, .chat-bubble-assistant h2, .chat-bubble-assistant h3 { margin: 0.6em 0 0.3em; font-weight: 600; }
+.chat-bubble-assistant h1 { font-size: 1.3em; }
+.chat-bubble-assistant h2 { font-size: 1.15em; }
+.chat-bubble-assistant h3 { font-size: 1.05em; }
+
+.chat-bubble-assistant hr { border: none; border-top: 1px solid #eee; margin: 0.8em 0; }
+.chat-theme-dark .chat-bubble-assistant hr { border-top-color: #444; }
+
+.chat-bubble-assistant strong { font-weight: 700; }
+.chat-bubble-assistant em { font-style: italic; }
+.chat-bubble-assistant img { max-width: 100%; height: auto; border-radius: 4px; }
+
+/* ── AI 답변 면책 메시지 footer (inline 모드 Shadow DOM) ── */
+.chat-disclaimer-footer { font-size: .75em; color: #92400e; background: #fffbeb; border-top: 1px solid #fde68a; padding: 6px 12px; line-height: 1.4; flex-shrink: 0; }
+.chat-theme-dark .chat-disclaimer-footer { color: #fcd34d; background: #2a2000; border-top-color: #713f12; }

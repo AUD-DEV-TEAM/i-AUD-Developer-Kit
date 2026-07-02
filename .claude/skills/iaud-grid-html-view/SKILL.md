@@ -124,8 +124,10 @@ viewer.DataGrid = Matrix.getObject("OTHER_GRID") as DataGrid;
 
 ```typescript
 // addFunction(함수명, 콜백) → 템플릿의 AUD-ON-{event}="함수명"과 연결
+// row: DataGridRow | null  (ROWS/CURRENT_ROW 컨텍스트에서는 DataGridRow 객체, 그 외 null)
 viewer.addFunction("SHOW_DETAIL", function(row, rowIndex, event) {
-    Matrix.Alert("판매ID: " + row.SALES_ID + "\n상품: " + row.PROD_NAME);
+    if (!row) return;
+    Matrix.Alert("판매ID: " + row.GetCell("SALES_ID").DisplayValue + "\n상품: " + row.GetCell("PROD_NAME").DisplayValue);
 });
 
 viewer.addFunction("DELETE_ROW", function(row, rowIndex, event) {
@@ -139,7 +141,37 @@ viewer.addFunction("DELETE_ROW", function(row, rowIndex, event) {
 });
 ```
 
-### 3.4 이벤트
+### 3.4 렌더타임 함수 등록
+
+```typescript
+import { DataGridRow } from "@AUD_CLIENT/control/grids/DataGridRow";
+
+// addRenderFunction(함수명, 콜백) → 템플릿의 AUD-RENDER="함수명"과 연결
+// 렌더링 시점에 실제 DataGridRow 객체와 HTML 노드를 전달받아 DOM 조작
+viewer.addRenderFunction("ON_STATUS_RENDER", function(row: DataGridRow, rowIndex: number, node: HTMLElement) {
+    let val = row.GetCell("STATUS").Value;
+    if (val === "ERR") {
+        node.style.color = "#dc2626";
+        let badge = document.createElement("span");
+        badge.className = "badge badge-error";
+        badge.textContent = "오류";
+        node.appendChild(badge);
+    } else if (val === "OK") {
+        node.style.color = "#16a34a";
+    }
+});
+```
+
+> **`addFunction` vs `addRenderFunction` 비교:**
+>
+> | | `addFunction` | `addRenderFunction` |
+> |---|---|---|
+> | 연결 디렉티브 | `aud-on-{event}` | `aud-render` |
+> | 발생 시점 | 사용자 상호작용 시 | 렌더링 시 (Shadow DOM 삽입 전) |
+> | `row` 타입 | `DataGridRow \| null` (행 컨텍스트 외부면 null) | `DataGridRow` (항상 유효) |
+> | 주 용도 | 클릭·변경 이벤트 처리 | 조건부 DOM 조작, 동적 UI 생성 |
+
+### 3.5 이벤트
 
 | 이벤트 | 설명 |
 |--------|------|
@@ -349,13 +381,81 @@ HTML DOM 이벤트를 `addFunction()`으로 등록한 함수와 연결합니다.
 <input type="text" AUD-ON-INPUT="SEARCH_FILTER" />
 ```
 
-**콜백 시그니처**: `function(row: Record<string, any>, rowIndex: number, event: Event)`
+**콜백 시그니처**: `function(row: DataGridRow | null, rowIndex: number, event: Event)`
 
-- `row`: 해당 행의 필드명-값 객체
+- `row`: 실제 `DataGridRow` 객체 (`GetCell()`, `GetValue()` 사용 가능). ROWS/CURRENT_ROW 컨텍스트 외부에서는 `null`
 - `rowIndex`: 행 인덱스 (0부터)
 - `event`: 원본 DOM 이벤트
 
-### 4.9 AUD-MODEL — 양방향 데이터 바인딩
+### 4.9 AUD-RENDER — 렌더타임 콜백
+
+렌더링 시점에 `addRenderFunction()`으로 등록한 함수를 호출하여 해당 요소의 DOM을 자유롭게 조작합니다.
+
+**특징:**
+- ROWS / CURRENT_ROW 컨텍스트(rowIndex >= 0)에서만 동작
+- `aud-bind`와 함께 사용 시 텍스트 바인딩이 먼저 적용된 후 콜백 호출
+- Shadow DOM 삽입 **전** 시점에 실행 → reflow 없이 안전한 DOM 조작 가능
+- 속성이 선언된 요소에서만 콜백이 발생 → 불필요한 컬럼에는 성능 영향 없음
+
+```html
+<!-- 기본: aud-bind로 텍스트를 채운 뒤 콜백에서 추가 조작 -->
+<span class="status" aud-bind="STATUS" aud-render="onStatusRender"></span>
+
+<!-- 완전 커스텀: aud-bind 없이 빈 요소를 콜백에서 직접 채움 -->
+<span class="score-bar" aud-render="onScoreBarRender"></span>
+```
+
+**콜백 시그니처**: `function(row: DataGridRow, rowIndex: number, node: HTMLElement): void`
+
+- `row`: 실제 `DataGridRow` 객체 (`GetCell()`, `GetValue()` 사용 가능)
+- `rowIndex`: 행 인덱스 (0부터)
+- `node`: 렌더링 중인 HTML 요소 (직접 자식 추가/스타일 변경 가능)
+
+```typescript
+// 스크립트에서 addRenderFunction으로 등록
+import { DataGridRow } from "@AUD_CLIENT/control/grids/DataGridRow";
+
+viewer.addRenderFunction("onStatusRender", function(row: DataGridRow, rowIndex: number, node: HTMLElement) {
+    let val = row.GetCell("STATUS").Value;
+    if (val === "ERR") {
+        node.style.color = "red";
+        let icon = document.createElement("span");
+        icon.className = "icon-error";
+        icon.textContent = "✕";
+        node.prepend(icon);
+    } else if (val === "OK") {
+        node.style.color = "green";
+        let icon = document.createElement("span");
+        icon.className = "icon-ok";
+        icon.textContent = "✔";
+        node.prepend(icon);
+    }
+});
+
+viewer.addRenderFunction("onScoreBarRender", function(row: DataGridRow, rowIndex: number, node: HTMLElement) {
+    let score = Number(row.GetCell("SCORE").Value) || 0;  // 0~100
+
+    let track = document.createElement("div");
+    track.style.cssText = "width:100%; background:#e2e8f0; border-radius:4px;";
+
+    let bar = document.createElement("div");
+    bar.style.cssText = "height:8px; border-radius:4px; background:#4f9cf9;";
+    bar.style.width = score + "%";
+    track.appendChild(bar);
+    node.appendChild(track);
+
+    let label = document.createElement("span");
+    label.textContent = score + "점";
+    label.style.fontSize = "11px";
+    node.appendChild(label);
+});
+```
+
+> **`addFunction` vs `addRenderFunction` 구분:**
+> - `addFunction` + `aud-on-{event}`: **사용자 상호작용**(클릭, 변경 등) 시점에 발생, `row`는 plain 데이터 객체
+> - `addRenderFunction` + `aud-render`: **렌더링** 시점에 발생, `row`는 실제 `DataGridRow` 객체 (`.GetCell()` 사용 가능)
+
+### 4.10 AUD-MODEL — 양방향 데이터 바인딩
 
 `input`, `select`, `checkbox` 요소의 값을 DataGrid 셀과 양방향으로 바인딩합니다.
 
@@ -813,6 +913,8 @@ for (let i = 0; i < fields.length; i++) {
 8. **maxVisiblePages**: 기본값 7. 블록 단위 페이징으로 동작합니다 (예: 1~7, 8~14, ...).
 9. **이벤트 함수는 ROWS/CURRENT_ROW 컨텍스트에서만**: `AUD-ON-{event}`는 행 데이터(row, rowIndex)를 전달하므로 ROWS 또는 CURRENT_ROW 반복문 내에서 사용해야 의미있습니다. 단, `AUD-FOR` 바깥 요소에도 `AUD-ON-{event}` 디렉티브를 사용할 수 있으며, 이 경우 row/rowIndex는 null이고 event 파라미터만 유효합니다.
 10. **ReDraw 호출**: `AUD-MODEL`에서 값 변경 시 자동으로 `grid.ReDraw()`가 호출되어 그리드 UI가 갱신됩니다.
+14. **AUD-RENDER는 ROWS/CURRENT_ROW 컨텍스트에서만**: `aud-render`는 `rowIndex >= 0`인 행 반복 컨텍스트에서만 콜백이 호출됩니다. `aud-for="COLUMNS"` 또는 반복문 바깥 요소에는 효과가 없습니다.
+15. **aud-render에서 innerHTML 사용 금지**: 보안 정책상 `innerHTML` 사용이 금지되어 있습니다. `document.createElement()` + `appendChild()` 패턴을 사용하세요.
 11. **input/textarea 키보드 이벤트**: Shadow DOM 내부의 `<input>`, `<textarea>`에서 Backspace, Delete 등이 동작하지 않을 수 있습니다. i-AUD 프레임워크가 keydown을 전역으로 가로채기 때문입니다. 템플릿의 input에 `AUD-ON-KEYDOWN="함수명"` 디렉티브를 추가하고 `addFunction`으로 `event.stopPropagation()`을 등록하세요.
 12. **Shadow DOM 직접 접근 금지**: 클라이언트 스크립트에서 `Element.querySelector('.내부클래스명')`이나 `shadowRoot.querySelector()` 등으로 Shadow DOM 내부 요소에 직접 접근하면 안 됩니다. (1) 내부 클래스명은 제품 업데이트 시 변경될 수 있어 영향도 추적이 불가능합니다. (2) GridHtmlView는 데이터 바인딩마다 Shadow DOM을 재생성하므로 수동으로 붙인 이벤트 리스너가 모두 유실됩니다. 반드시 `AUD-ON-{event}` 디렉티브 + `addFunction()` 공개 API를 사용하세요.
 13. **AddIn 컴포넌트 비동기 로딩**: `getScriptClass()`가 null을 반환할 수 있습니다. 먼저 동기적으로 시도하고, null이면 `OnComponentClassLoaded` 이벤트에서 재시도하세요. 카탈로그/데이터 로딩과 컴포넌트 로딩이 비동기로 진행되므로, 두 작업의 완료 순서에 따른 동기화 처리가 필요합니다.

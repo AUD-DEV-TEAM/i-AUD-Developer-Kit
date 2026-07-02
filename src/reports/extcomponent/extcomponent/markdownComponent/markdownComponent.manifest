@@ -32,13 +32,15 @@
     "sample": [
         "// 마크다운 텍스트 설정",
         "let ec = Matrix.getObject(\"ExternalComponent1\") as any;",
-        "let model = ec.getModel();",
-        "model.setMarkdown('# 제목\\n\\n- 항목 1\\n- 항목 2\\n\\n**굵은 텍스트**');",
+        "ec.OnComponentReady = function() {",
+        "    let model = ec.getModel();",
+        "    model.setMarkdown('# 제목\\n\\n- 항목 1\\n- 항목 2\\n\\n**굵은 텍스트**');",
         "",
-        "// SetValue로도 설정 가능",
-        "ec.SetValue(['# Hello World']);",
+        "    // SetValue로도 설정 가능",
+        "    ec.SetValue(['# Hello World']);",
         "",
-        "// 현재 마크다운 가져오기",
-        "let md = model.getMarkdown();"
+        "    // 현재 마크다운 가져오기",
+        "    let md = model.getMarkdown();",
+        "};"
     ]
 }

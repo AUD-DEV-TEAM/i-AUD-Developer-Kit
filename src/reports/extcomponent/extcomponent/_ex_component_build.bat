@@ -13,22 +13,22 @@ pushd "%REPO_ROOT%"
 set "REPO_ROOT=%CD%"
 popd
 
-set "REPORT_SRC=%REPO_ROOT%"
-set "SRC_DIR=%REPORT_SRC%\src\reports\extcomponent\extcomponent"
-set "OUT_DIR=%REPORT_SRC%\out\src\reports\extcomponent\extcomponent"
-set "TARGET_DIR=%REPO_ROOT%\src\reports\extcomponent\extcomponent\deploy"
-
+set "REPORT_SRC=%REPO_ROOT%\5.reportSources"
+set "SRC_DIR=%REPORT_SRC%\src\reports\extcomponent"
+set "OUT_DIR=%REPORT_SRC%\out\src\reports\extcomponent"
+rem set "TARGET_DIR=%REPO_ROOT%\3.ExternalFiles\AUD\js\lib\extcomponent"
+set TARGET_DIR=C:\BIMATRIXServer\matrix\extention\AUD\extcomponent
 
 echo [INFO] REPO_ROOT  = %REPO_ROOT%
 echo [INFO] SRC_DIR    = %SRC_DIR%
 echo [INFO] OUT_DIR    = %OUT_DIR%
 echo [INFO] TARGET_DIR = %TARGET_DIR%
 echo.
-pause
-:: ── 1. TypeScript 빌드 ──
+
+:: ── 1. TypeScript 빌드 (Modules 폴더 제외) ──
 echo [STEP 1/5] TypeScript Build...
 pushd "%REPORT_SRC%"
-call npx tsc --project tsconfig.json
+call npx tsc --project tsconfig.extcomponent.json
 if %ERRORLEVEL% NEQ 0 (
     echo [ERROR] TypeScript build failed!
     popd

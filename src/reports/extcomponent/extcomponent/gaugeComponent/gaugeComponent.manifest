@@ -32,10 +32,12 @@
     "sample": [
         "// 데이터 설정",
         "let ec = Matrix.getObject(\"ExternalComponent1\") as any;",
-        "let model = ec.getModel();",
-        "// 동적 변경",
-        "model.setValue(85);",
-        "model.setTitle('CPU 사용률');",
-        "model.setColorScheme('blue');"
+        "ec.OnComponentReady = function() {",
+        "    let model = ec.getModel();",
+        "    // 동적 변경",
+        "    model.setValue(85);",
+        "    model.setTitle('CPU 사용률');",
+        "    model.setColorScheme('blue');",
+        "};"
     ]
 }
