@@ -1,10 +1,10 @@
-import { Control } from "../../aud/control/Control";
-import { MTXTree } from "../../aud/control/matrixTree/MTXTree";
-import { MTXTreeNode } from "../../aud/control/matrixTree/MTXTreeNode";
-import { DataRow } from "../../aud/data/DataRow";
-import { DataTable } from "../../aud/data/DataTable";
-import { DataSet } from "../../aud/data/DataSet";
-import { ContextMenu } from "../../aud/control/ContextMenu";
+import { Control } from "@AUD_CLIENT/control/Control";
+import { MTXTree } from "@AUD_CLIENT/control/matrixTree/MTXTree";
+import { MTXTreeNode } from "@AUD_CLIENT/control/matrixTree/MTXTreeNode";
+import { DataRow } from "@AUD_CLIENT/data/DataRow";
+import { DataTable } from "@AUD_CLIENT/data/DataTable";
+import { DataSet } from "@AUD_CLIENT/data/DataSet";
+import { ContextMenu } from "@AUD_CLIENT/control/ContextMenu";
 /**
  * 데이터를 계층형 트리 구조로 표현합니다(비동기).
  */
@@ -42,7 +42,7 @@ export interface Tree extends Control {
 
   /**
    * 부모 자식 자동 생성용 키 필드를 가져오거나 설정합니다.
-   * @hidden
+   * @internal
    * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
    */
   KeyField: string;
@@ -54,7 +54,7 @@ export interface Tree extends Control {
 
   /**
    * Matrix Tree 객체를 가져옵니다.
-   * @hidden
+   * @internal
    * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
    */
   MtxTree: MTXTree;
@@ -66,7 +66,7 @@ export interface Tree extends Control {
 
   /**
    * 부모 자식 자동 생성용 부모 키 필드를 가져오거나 설정합니다.
-   * @hidden
+   * @internal
    * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
    */
   ParentKeyField: string;
@@ -78,7 +78,7 @@ export interface Tree extends Control {
 
   /**
    * 툴팁 필드를 가져오거나 설정합니다.
-   * @hidden
+   * @internal
    * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
    */
   ToolTipField: string;

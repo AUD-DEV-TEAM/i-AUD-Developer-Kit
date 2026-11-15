@@ -1,7 +1,7 @@
 /**
-* 브러쉬 유형
-* @enum
-*/
+ * 브러쉬 유형
+ * @enum
+ */
 export enum enBrushType{
 
   /** 단일 색상 */

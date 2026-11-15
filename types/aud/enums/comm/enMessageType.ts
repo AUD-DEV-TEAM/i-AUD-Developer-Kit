@@ -1,7 +1,7 @@
 /**
-* 메세지박스 유형
-* @enum
-*/
+ * 메세지박스 유형
+ * @enum
+ */
 export enum enMessageType{
 
   /** Default */

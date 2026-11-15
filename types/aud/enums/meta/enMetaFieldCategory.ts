@@ -1,7 +1,7 @@
 /**
-* 메타 category 유형
-* @enum
-*/
+ * 메타 category 유형
+ * @enum
+ */
 export enum enMetaFieldCategory{
 
   /** Dimension */

@@ -1,7 +1,7 @@
 /**
-* Row total position
-* @enum
-*/
+ * Row total position
+ * @enum
+ */
 export enum enRowTotalLocation{
 
   /** None */

@@ -1,7 +1,7 @@
 /**
-* text display Vertical Align
-* @enum
-*/
+ * text display Vertical Align
+ * @enum
+ */
 export enum enVerticalAlign{
 
   /** Top */

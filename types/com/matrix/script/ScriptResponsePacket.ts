@@ -1,47 +1,47 @@
-import { ScriptDataTable } from "../../../com/matrix/script/ScriptDataTable";
-import { ScriptPreparedStatement } from "../../../com/matrix/script/ScriptPreparedStatement";
-import { ScriptDataSet } from "../../../com/matrix/script/ScriptDataSet";
-import { JsonFileWriter } from "../../../com/matrix/Excel/io/JsonFileWriter";
-import { ResponsePrintWriter } from "../../../com/matrix/Excel/Writer/ResponsePrintWriter";
+import { ScriptDataTable } from "@AUD_SERVER/matrix/script/ScriptDataTable";
+import { ScriptPreparedStatement } from "@AUD_SERVER/matrix/script/ScriptPreparedStatement";
+import { ScriptDataSet } from "@AUD_SERVER/matrix/script/ScriptDataSet";
+import { JsonFileWriter } from "@AUD_SERVER/matrix/Excel/io/JsonFileWriter";
+import { ResponsePrintWriter } from "@AUD_SERVER/matrix/Excel/Writer/ResponsePrintWriter";
 /**
-* 클라이언트로 출력할 응답을 제어할 수 있는 객체로 다중의 데이터 테이블 객체를 출력할 수 있습니다.
-*/
+ * 클라이언트로 출력할 응답을 제어할 수 있는 객체로 다중의 데이터 테이블 객체를 출력할 수 있습니다.
+ */
 export interface ScriptResponsePacket{
 
   /** 
    * 쿼리 실행 결과를 테이블로 생성합니다. Client에서는 테이블 명으로 접근이 가능합니다.
    *
-  * @param tableName 테이블 명
-  * @param connectionCode 데이터베이스 연결 코드
-  * @param sql 쿼리 문자열
-  */
+   * @param tableName 테이블 명
+   * @param connectionCode 데이터베이스 연결 코드
+   * @param sql 쿼리 문자열
+   */
   CreateTable(tableName: string, connectionCode: string, sql: string): ScriptDataTable;
 
   /** 
    * 빈 테이블을 생성합니다.
    *
-  * @param tableName Table name
-  */
+   * @param tableName Table name
+   */
   CreateTable(tableName: string): ScriptDataTable;
 
   /** 
    * addAsyncTable() 메서드를 통해 등록된 DataTable들의 쿼리를 비동기적으로 실행합니다.
    *
-  */
+   */
   ExecuteAsyncTables(): void;
 
   /** 
    * 클라이언트로 텍스트 결과를 전달합니다.
    *
-  * @param text text
-  */
+   * @param text text
+   */
   WriteResponseText(text: string): void;
 
   /** 
    * 주어진 경로의 파일의 내용을 전송합니다.
    *
-  * @param path file path
-  */
+   * @param path file path
+   */
   WriteResponseTextFile(path: string): void;
 
   /** 
@@ -62,10 +62,10 @@ export interface ScriptResponsePacket{
    * //등록된 쿼리를 실행 (서버의 메모리를 사용하지 않고 바로 클라이언트로 출력합니다.)
    * res.ExecuteAsyncTables();
    * ```
-  * @param tableName DataTabel의 이름
-  * @param connectionCode 데이터베이스 연결 코드
-  * @param sql SQL
-  */
+   * @param tableName DataTabel의 이름
+   * @param connectionCode 데이터베이스 연결 코드
+   * @param sql SQL
+   */
   addAsyncTable(tableName: string, connectionCode: string, sql: string): ScriptDataTable;
 
   /** 
@@ -98,24 +98,24 @@ ScriptPreparedStatement와 해당 데이터베이스의 Connection 객체는 데
    * 	//con.DisConnect(); <= 닫으면 에러 발생
    * 	//con = null;
    * ```
-  * @param tableName table name
-  * @param statement PreparedStatement
-  */
+   * @param tableName table name
+   * @param statement PreparedStatement
+   */
   addTable(tableName: string, statement: ScriptPreparedStatement): boolean;
 
   /** 
    * Client에서 사용할 DataTable을 등록합니다.
 DataTable의 결과 데이터가 많은 경우 서버 메모리 점유 문제를 발생시킬 수 있으니,  가벼운 데이터에 한정하여 사용하시고,  많은 데이터에 대한 처리는 "addTable(string tableName, ScriptPrepareStatement stmt)"를 사용하시기 바랍니다.
    *
-  * @param tableName Table name
-  * @param table table
-  */
+   * @param tableName Table name
+   * @param table table
+   */
   addTable(tableName: string, table: ScriptDataTable): boolean;
 
   /** 
    * Client에서 전달할 데이터셋을 반환합니다.
    *
-  */
+   */
   getDataSet(): ScriptDataSet;
 
   /** 
@@ -174,33 +174,33 @@ DataTable의 결과 데이터가 많은 경우 서버 메모리 점유 문제를
    * 	} 
    * }
    * ```
-  */
+   */
   getJsonResponseWriter(): JsonFileWriter;
 
   /** 
    * 클라이언트에 텍스트 결과를 전달할 수 있는 객체를 반환합니다.
    *
-  */
+   */
   getResponseWriter(): ResponsePrintWriter;
 
   /** 
    * Client에서 전달 받은 데이터 테이블 객체를 반환합니다.
    *
-  * @param idx 테이블 컬렉션 내 인덱스 값
-  */
+   * @param idx 테이블 컬렉션 내 인덱스 값
+   */
   getTable(idx: number): ScriptDataTable;
 
   /** 
    * Client에서 전달 받은 데이터 테이블 객체를 반환합니다.
    *
-  * @param key 테이블 명(컨트롤 명)
-  */
+   * @param key 테이블 명(컨트롤 명)
+   */
   getTable(key: string): ScriptDataTable;
 
   /** 
    * Client에서 전달 받은 테이블의 개수를 반환합니다.
    *
-  */
+   */
   getTableCount(): number;
 
 }

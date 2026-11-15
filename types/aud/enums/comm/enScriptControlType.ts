@@ -1,7 +1,7 @@
 /**
-* 컨트롤 타입
-* @enum
-*/
+ * 컨트롤 타입
+ * @enum
+ */
 export enum enScriptControlType{
 
   /** CheckBox */

@@ -1,7 +1,7 @@
 /**
-* 브라우저 유형
-* @enum
-*/
+ * 브라우저 유형
+ * @enum
+ */
 export enum enBrowserType{
 
   /** IE */

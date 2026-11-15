@@ -1,7 +1,7 @@
 /**
-* 데이터베이스 유형
-* @enum
-*/
+ * 데이터베이스 유형
+ * @enum
+ */
 export enum enDBType{
 
   /** DBNONE */

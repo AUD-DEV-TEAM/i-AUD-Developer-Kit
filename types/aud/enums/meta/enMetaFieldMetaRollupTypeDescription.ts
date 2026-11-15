@@ -1,7 +1,7 @@
 /**
-* 롤업 유형
-* @enum
-*/
+ * 롤업 유형
+ * @enum
+ */
 export enum enMetaFieldMetaRollupTypeDescription{
 
   /** None */

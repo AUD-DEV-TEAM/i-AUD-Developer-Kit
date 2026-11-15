@@ -1,7 +1,7 @@
 /**
-* text display sortType
-* @enum
-*/
+ * text display sortType
+ * @enum
+ */
 export enum enSortType{
 
   /** Asc */

@@ -1,7 +1,7 @@
 /**
-* i-OLAP 집계 함수 구분
-* @enum
-*/
+ * i-OLAP 집계 함수 구분
+ * @enum
+ */
 export enum enSummaryType{
 
   /** None */

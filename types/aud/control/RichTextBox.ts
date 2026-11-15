@@ -1,5 +1,5 @@
-import { Control } from "../../aud/control/Control";
-import { Event } from "../../aud/data/Event";
+import { Control } from "@AUD_CLIENT/control/Control";
+import { Event } from "@AUD_CLIENT/data/Event";
 /**
  * 리치 텍스트 박스 컨트롤입니다. 여러 줄의 텍스트 입력이 가능합니다.
  *
@@ -16,37 +16,45 @@ export interface RichTextBox extends Control{
 
   /**
    * 계산 수식을 가져오거나 설정합니다.
-  */
+   */
   Formula: string;
 
   /**
    * 읽기 전용 여부를 가져오거나 설정합니다.
-  */
+   */
   IsReadOnly: boolean;
 
   /**
+   * 텍스트 줄 간격 조정 (기본값 : 1.2)
+   * 
+   * ※ LineSpacing 값을 0으로 설정할 경우, 줄이 겹쳐서 텍스트가 정상적으로 표시되지 않을 수 있습니다.
+   * 
+   */
+  LineSpacing: number;
+  
+  /**
    * 최대 입력 글자 수 제한을 가져오거나 설정합니다.
-  */
+   */
   MaxLength: number;
 
   /**
    * 컨트롤의 왼쪽 여백을 가져오거나 설정합니다. (기본값: 6)
-  */
+   */
   PaddingLeft: number;
 
   /**
    * 컨트롤의 오른쪽 여백을 가져오거나 설정합니다. (기본값: 6)
-  */
+   */
   PaddingRight: number;
 
   /**
    * 텍스트를 가져오거나 설정합니다.
-  */
+   */
   Text: string;
 
   /**
    * Placeholder 사용 여부를 가져오거나 설정합니다. (기본값: false)
-  */
+   */
   UsePlaceholder: boolean;
 
   /**
@@ -73,20 +81,20 @@ export interface RichTextBox extends Control{
    * @param args 이벤트 인자
    *
    * Target : {@link RichTextBox}
-  */
+   */
   OnTextChange : (sender : RichTextBox
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * 기존 값
-    */
+     */
     OldValue: string
     /**
      * 현재 값
-    */
+     */
     NewValue: string
   }
   ) => void;
@@ -101,20 +109,20 @@ export interface RichTextBox extends Control{
    * @param args 이벤트 인자
    *
    * Target : {@link RichTextBox}
-  */
+   */
   OnTextKeydown : (sender : RichTextBox
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * 현재 텍스트
-    */
+     */
     Text: string
     /**
      * 키 이벤트 객체
-    */
+     */
     Event: Event
   }
   ) => void;
@@ -129,20 +137,20 @@ export interface RichTextBox extends Control{
    * @param args 이벤트 인자
    *
    * Target : {@link RichTextBox}
-  */
+   */
   OnTextKeypress : (sender : RichTextBox
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * 현재 텍스트
-    */
+     */
     Text: string
     /**
      * 키 이벤트 객체
-    */
+     */
     Event: Event
   }
   ) => void;
@@ -157,20 +165,20 @@ export interface RichTextBox extends Control{
    * @param args 이벤트 인자
    *
    * Target : {@link RichTextBox}
-  */
+   */
   OnTextKeyup : (sender : RichTextBox
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * 현재 텍스트
-    */
+     */
     Text: string
     /**
      * 키 이벤트 객체
-    */
+     */
     Event: Event
   }
   ) => void;

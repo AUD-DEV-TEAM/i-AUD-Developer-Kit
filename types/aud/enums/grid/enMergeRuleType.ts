@@ -1,7 +1,7 @@
 /**
-* 병합 규칙 유형
-* @enum
-*/
+ * 병합 규칙 유형
+ * @enum
+ */
 export enum enMergeRuleType{
 
   /** None */

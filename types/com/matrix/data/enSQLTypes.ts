@@ -1,7 +1,7 @@
 /**
-* JDBC 쿼리 데이터 유형
-* @enum
-*/
+ * JDBC 쿼리 데이터 유형
+ * @enum
+ */
 export enum enSQLTypes{
 
   /** NULL */

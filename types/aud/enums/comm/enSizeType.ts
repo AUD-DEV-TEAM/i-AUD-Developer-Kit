@@ -1,7 +1,7 @@
 /**
-* 크기 유형
-* @enum
-*/
+ * 크기 유형
+ * @enum
+ */
 export enum enSizeType{
 
   /** Pixel */

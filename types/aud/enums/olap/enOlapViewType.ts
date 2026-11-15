@@ -1,7 +1,7 @@
 /**
-* Viewer's Type
-* @enum
-*/
+ * Viewer's Type
+ * @enum
+ */
 export enum enOlapViewType{
 
   /** Default */

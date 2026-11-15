@@ -1,7 +1,7 @@
 /**
-* i-OLAP 디멘젼 그룹 항목 타입
-* @enum
-*/
+ * i-OLAP 디멘젼 그룹 항목 타입
+ * @enum
+ */
 export enum enDimensionGroupItemType{
 
   /** Normal */

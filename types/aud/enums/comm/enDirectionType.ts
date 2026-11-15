@@ -1,7 +1,7 @@
 /**
-* 방향 유형(상하좌우)
-* @enum
-*/
+ * 방향 유형(상하좌우)
+ * @enum
+ */
 export enum enDirectionType{
 
   /** Left */

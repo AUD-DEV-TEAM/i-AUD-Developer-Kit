@@ -1,7 +1,7 @@
 /**
-* 테이블 레이아웃 모드
-* @enum
-*/
+ * 테이블 레이아웃 모드
+ * @enum
+ */
 export enum enTableMode{
 
   /** View */

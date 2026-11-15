@@ -1,7 +1,7 @@
 /**
-* Filter type
-* @enum
-*/
+ * Filter type
+ * @enum
+ */
 export enum enOlapFilterType{
 
   /** In */

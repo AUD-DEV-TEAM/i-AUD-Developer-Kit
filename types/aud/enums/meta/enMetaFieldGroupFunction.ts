@@ -1,7 +1,7 @@
 /**
-* 메타 그룹함수 유형
-* @enum
-*/
+ * 메타 그룹함수 유형
+ * @enum
+ */
 export enum enMetaFieldGroupFunction{
 
   /** FirstPeriod */

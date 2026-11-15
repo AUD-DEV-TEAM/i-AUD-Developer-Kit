@@ -1,7 +1,7 @@
 /**
-* 그리드 필터 유형
-* @enum
-*/
+ * 그리드 필터 유형
+ * @enum
+ */
 export enum enGridFilterType{
 
   /** Dimension */

@@ -1,7 +1,7 @@
 /**
-* i-OLAP 의 옵션 스타일
-* @enum
-*/
+ * i-OLAP 의 옵션 스타일
+ * @enum
+ */
 export enum enOptionStyle{
 
   /** DataCell */

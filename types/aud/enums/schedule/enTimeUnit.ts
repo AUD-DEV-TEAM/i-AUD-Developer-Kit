@@ -1,7 +1,7 @@
 /**
-* 기간 구분
-* @enum
-*/
+ * 기간 구분
+ * @enum
+ */
 export enum enTimeUnit{
 
   /** Second */

@@ -1,7 +1,7 @@
 /**
-* 메타 view 모드
-* @enum
-*/
+ * 메타 view 모드
+ * @enum
+ */
 export enum enMetaMode{
 
   /** None */

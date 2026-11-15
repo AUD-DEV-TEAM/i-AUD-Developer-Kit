@@ -1,7 +1,7 @@
 /**
-* enChartType
-* @enum
-*/
+ * enChartType
+ * @enum
+ */
 export enum enChartType{
 
   /** BarChart */

@@ -1,7 +1,7 @@
 /**
-* i-META Viewer product mode
-* @enum
-*/
+ * i-META Viewer product mode
+ * @enum
+ */
 export enum enProductMode{
 
   /** Canvas */

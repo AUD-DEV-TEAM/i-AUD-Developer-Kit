@@ -1,7 +1,7 @@
 /**
-* 멀티 콤보 OrderBy 유형
-* @enum
-*/
+ * 멀티 콤보 OrderBy 유형
+ * @enum
+ */
 export enum enTreeSortType{
 
   /** Asc */

@@ -1,4 +1,5 @@
-import { enCellType } from "../../../aud/enums/comm/enCellType";
+import { enCellType } from "@AUD_CLIENT/enums/comm/enCellType";
+import { Grid } from "../Grid";
 /**
  * 멀티헤더의 레이아웃 정보를 나타냅니다.
  *

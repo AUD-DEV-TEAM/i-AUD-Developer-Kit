@@ -1,7 +1,7 @@
 /**
-* 커서 유형
-* @enum
-*/
+ * 커서 유형
+ * @enum
+ */
 export enum enPropCursor{
 
   /** default */

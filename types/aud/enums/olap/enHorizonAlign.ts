@@ -1,7 +1,7 @@
 /**
-* i-OLAP 가로 정렬 방식
-* @enum
-*/
+ * i-OLAP 가로 정렬 방식
+ * @enum
+ */
 export enum enHorizonAlign{
 
   /** Left */

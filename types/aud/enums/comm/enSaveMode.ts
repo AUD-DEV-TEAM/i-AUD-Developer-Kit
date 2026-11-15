@@ -1,7 +1,7 @@
 /**
-* 저장 모드
-* @enum
-*/
+ * 저장 모드
+ * @enum
+ */
 export enum enSaveMode{
 
   /** All */

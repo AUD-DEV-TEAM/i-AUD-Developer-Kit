@@ -1,7 +1,7 @@
 /**
-* enAxisType
-* @enum
-*/
+ * enAxisType
+ * @enum
+ */
 export enum enAxisType{
 
   /** X1 */

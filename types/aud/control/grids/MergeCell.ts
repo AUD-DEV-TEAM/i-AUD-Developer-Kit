@@ -1,4 +1,4 @@
-import { DataGridCell } from "../../../aud/control/grids/DataGridCell";
+import { DataGridCell } from "@AUD_CLIENT/control/grids/DataGridCell";
 /**
  * 데이터 그리드의 병합 셀
  */

@@ -1,7 +1,7 @@
 /**
-* 스플리터 fold 타입
-* @enum
-*/
+ * 스플리터 fold 타입
+ * @enum
+ */
 export enum enFoldedDirectionType{
 
   /** Left */

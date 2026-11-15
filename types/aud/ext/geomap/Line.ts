@@ -1,6 +1,6 @@
 /**
-* Line 객체
-*/
+ * Line 객체
+ */
 export interface Line{
 
   /** 
@@ -17,7 +17,7 @@ export interface Line{
    *     line.Update();
    * }
    * ```
-  */
+   */
   Update(): void;
 
   /** 
@@ -34,8 +34,8 @@ export interface Line{
    *     if(line) line.removeLines(lineLocation);
    * }
    * ```
-  * @param coordinate 삭제를 원하는 line의 좌표를 입력합니다. 빈 값을 전달하면 모든 line이 삭제됩니다.
-  */
+   * @param coordinate 삭제를 원하는 line의 좌표를 입력합니다. 빈 값을 전달하면 모든 line이 삭제됩니다.
+   */
   removeLines(coordinate: string[]): void;
 
   /** 
@@ -52,8 +52,8 @@ export interface Line{
    *     line.Update();
    * }
    * ```
-  * @param color 색상 코드를 입력합니다.
-  */
+   * @param color 색상 코드를 입력합니다.
+   */
   setColor(color: string): void;
 
   /** 
@@ -70,8 +70,8 @@ export interface Line{
    *     line.Update();
    * }
    * ```
-  * @param lineCap Cap style을 입력합니다.
-  */
+   * @param lineCap Cap style을 입력합니다.
+   */
   setLineCap(lineCap: string): void;
 
   /** 
@@ -88,8 +88,8 @@ export interface Line{
    *     line.Update();
    * }
    * ```
-  * @param lineDash 선의 표시와 숨김 부분의 길이를 나타내는 배열을 입력합니다.
-  */
+   * @param lineDash 선의 표시와 숨김 부분의 길이를 나타내는 배열을 입력합니다.
+   */
   setLineDash(lineDash: number[]): void;
 
   /** 
@@ -106,8 +106,8 @@ export interface Line{
    *     line.Update();
    * }
    * ```
-  * @param width 너비를 입력합니다.
-  */
+   * @param width 너비를 입력합니다.
+   */
   setWidth(width: number): void;
 
 }

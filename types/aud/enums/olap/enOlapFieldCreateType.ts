@@ -1,7 +1,7 @@
 /**
-* i-OLAP 필드 생성 구분
-* @enum
-*/
+ * i-OLAP 필드 생성 구분
+ * @enum
+ */
 export enum enOlapFieldCreateType{
 
   /** Default */

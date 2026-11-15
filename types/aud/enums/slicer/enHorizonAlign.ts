@@ -1,7 +1,7 @@
 /**
-* text display Horizon Align
-* @enum
-*/
+ * text display Horizon Align
+ * @enum
+ */
 export enum enHorizonAlign{
 
   /** Left */

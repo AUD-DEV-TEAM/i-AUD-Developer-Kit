@@ -1,7 +1,7 @@
 /**
-* 병합 유형
-* @enum
-*/
+ * 병합 유형
+ * @enum
+ */
 export enum enJoinType{
 
   /** enNone */

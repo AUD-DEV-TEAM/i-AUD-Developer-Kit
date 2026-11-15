@@ -1,4 +1,5 @@
-import { Control } from "../../aud/control/Control";
+import { Control } from "@AUD_CLIENT/control/Control";
+import { Margin } from "@AUD_CLIENT/control/Margin";
 /**
  * 버튼 컨트롤입니다.
  *
@@ -156,6 +157,18 @@ export interface Button extends Control{
    * 다국어 코드가 설정되면 사용자의 언어 설정에 따라 버튼 텍스트가 자동으로 변환됩니다.
    */
   LanguageCode: string;
+
+  /**
+   * Margin 속성을 가져오거나 설정합니다. (기본값: 0,0,0,0)
+   *
+   * @example
+   * ```js
+   * var btn = Matrix.getObject("btnSave");
+   * btn.Margin.Left = 10;    // 왼쪽 여백 10px
+   * btn.Margin.Right = 10;   // 오른쪽 여백 10px
+   * ```
+   */
+  Margin: Margin;
 
   /**
    * 버튼에 표시되는 텍스트를 가져오거나 설정합니다.

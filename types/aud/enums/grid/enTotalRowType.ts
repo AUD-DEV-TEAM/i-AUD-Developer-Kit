@@ -1,7 +1,7 @@
 /**
-* GroupGrid의 row 유형
-* @enum
-*/
+ * GroupGrid의 row 유형
+ * @enum
+ */
 export enum enTotalRowType{
 
   /** GrandTotal */

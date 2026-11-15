@@ -1,7 +1,7 @@
 /**
-* 수평 위치 유형
-* @enum
-*/
+ * 수평 위치 유형
+ * @enum
+ */
 export enum enHorizontalPositionType{
 
   /** Stretch */

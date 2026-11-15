@@ -2,7 +2,7 @@
  * 사용자에게 팝업창을 표시하는 컨트롤입니다.
  *
  * 팝업의 내용은 보고서의 특정 폼을 대상으로 하며,
- * {@link Matrix.ShowWindow} 또는 {@link Matrix.ShowReportDialog}로 생성합니다.
+ * {@link aud.control.Matrix.ShowWindow | Matrix.ShowWindow} 또는 {@link aud.control.Matrix.ShowReportDialog | Matrix.ShowReportDialog}로 생성합니다.
  *
  * @example
  * ```ts
@@ -283,44 +283,44 @@ export interface FormDialog{
 
   /**
    * 높이
-  */
+   */
   Height: number;
 
   /**
    * 현재창이 열려있는지 여부
-  */
+   */
    readonly IsOpened: boolean;
 
   /**
    * 위치(Left)
-  */
+   */
   Left: number;
 
   /**
    * 팝업 타이틀
-  */
+   */
   Title: string;
 
   /**
    * 위치(Top)
-  */
+   */
   Top: number;
 
   /**
    * 넓이
-  */
+   */
   Width: number;
 
   /** 
    * 팝업 윈도우를 닫습니다.
    *
-  */
+   */
   Close(): void;
 
   /** 
    * 팝업 윈도우를 화면의 중앙으로 이동 시킵니다.
    *
-  */
+   */
   MoveToCenter(): void;
 
   /**
@@ -331,7 +331,7 @@ export interface FormDialog{
    * @param args
    *
    * Parameter Info
-  */
+   */
   OnClosed : (sender : FormDialog
   , args : { 
   }
@@ -358,7 +358,7 @@ export interface FormDialog{
    * @param type 이벤트가 발생된 버튼의 유형(OK)이 반환됩니다.
    *
    * Parameter Info
-  */
+   */
   OnDialogResult : ( type: string ) => void;
 
 

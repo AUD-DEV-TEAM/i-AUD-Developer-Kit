@@ -1,4 +1,4 @@
-import { Control } from "../../aud/control/Control";
+import { Control } from "@AUD_CLIENT/control/Control";
 /**
  * 유저 컴포넌트를 불러올 수 있습니다.
  */

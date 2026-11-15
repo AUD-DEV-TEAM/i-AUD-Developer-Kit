@@ -1,7 +1,7 @@
 /**
-* 메타 항목 유형
-* @enum
-*/
+ * 메타 항목 유형
+ * @enum
+ */
 export enum enMetaItemType{
 
   /** Folder */

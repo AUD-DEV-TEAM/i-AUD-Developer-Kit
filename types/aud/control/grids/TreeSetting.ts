@@ -1,5 +1,5 @@
-import { TreeGrid } from "../../../aud/control/TreeGrid";
-import { TreeGridNode } from "../../../aud/control/grids/TreeGridNode";
+import { TreeGrid } from "@AUD_CLIENT/control/TreeGrid";
+import { TreeGridNode } from "@AUD_CLIENT/control/grids/TreeGridNode";
 /**
  * 트리 그리드의 트리 관련 옵션 기능들을 설정 및 수행하는 모델
  */

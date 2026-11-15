@@ -1,6 +1,6 @@
-import { DataGridColumn } from "../../../aud/control/grids/DataGridColumn";
-import { MergeCell } from "../../../aud/control/grids/MergeCell";
-import { DataGridRow } from "../../../aud/control/grids/DataGridRow";
+import { DataGridColumn } from "@AUD_CLIENT/control/grids/DataGridColumn";
+import { MergeCell } from "@AUD_CLIENT/control/grids/MergeCell";
+import { DataGridRow } from "@AUD_CLIENT/control/grids/DataGridRow";
 /**
  * 데이터 그리드의 셀에 대한 정보를 제공합니다.
  */
@@ -59,7 +59,7 @@ export interface DataGridCell{
 
   /**
    * 셀의 실제 값(Value)이 아닌 화면에 표시되는 텍스트(Display Text)를 반환합니다.
-     */
+   */
     readonly DisplayValue: string;
 
 }

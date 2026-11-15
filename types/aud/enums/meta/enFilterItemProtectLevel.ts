@@ -1,7 +1,7 @@
 /**
-* 데이타 보호 레벨
-* @enum
-*/
+ * 데이타 보호 레벨
+ * @enum
+ */
 export enum enFilterItemProtectLevel{
 
   /** 제거 보호 (연산자, value 고정) */

@@ -1,7 +1,7 @@
-import { GlobalConfig } from "../aud/data/GlobalConfig";
-import { GlobalParam } from "../aud/common/GlobalParam";
-import { ScriptDateUtil } from "../aud/util/ScriptDateUtil";
-import { BoxStyleList } from "../aud/drawing/BoxStyleList";
+import { GlobalConfig } from "@AUD_CLIENT/data/GlobalConfig";
+import { GlobalParam } from "@AUD_CLIENT/common/GlobalParam";
+import { ScriptDateUtil } from "@AUD_CLIENT/util/ScriptDateUtil";
+import { BoxStyleList } from "@AUD_CLIENT/drawing/BoxStyleList";
 /**
  * i-AUD 플랫폼의 최상위 전역 객체입니다.
  *

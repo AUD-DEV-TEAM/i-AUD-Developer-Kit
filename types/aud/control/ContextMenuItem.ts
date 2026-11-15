@@ -16,31 +16,31 @@ export interface ContextMenuItem{
   /**
    * 메뉴 아이템의 고유 ID를 가져옵니다.
    *
-  */
+   */
    readonly Id: string;
 
   /**
    * 메뉴 아이템의 표시 이름을 가져오거나 설정합니다.
    *
-  */
+   */
   Name: string;
 
   /**
    * 비활성화 여부를 가져오거나 설정합니다.
    *
-  */
+   */
   isDisabled: boolean;
 
   /**
    * 부모 메뉴 아이템의 ID를 가져옵니다. (기본값: `"DEFAULT"`, 최상위 메뉴)
    *
-  */
+   */
    readonly ParentId: string;
 
   /**
    * 클릭 시 실행되는 이벤트 함수를 가져오거나 설정합니다.
    *
-  */
+   */
   ClickEvent: Function;
 
 }

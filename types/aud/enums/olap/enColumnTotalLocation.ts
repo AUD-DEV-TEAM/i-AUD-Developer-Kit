@@ -1,7 +1,7 @@
 /**
-* Column total position
-* @enum
-*/
+ * Column total position
+ * @enum
+ */
 export enum enColumnTotalLocation{
 
   /** Right */

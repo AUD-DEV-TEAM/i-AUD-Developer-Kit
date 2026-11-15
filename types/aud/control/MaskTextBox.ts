@@ -1,5 +1,5 @@
-import { Control } from "../../aud/control/Control";
-import { Event } from "../../aud/data/Event";
+import { Control } from "@AUD_CLIENT/control/Control";
+import { Event } from "@AUD_CLIENT/data/Event";
 /**
  * 마스크 텍스트 박스 컨트롤입니다.
  *
@@ -30,44 +30,44 @@ export interface MaskTextBox extends Control{
 
   /**
    * 계산 수식을 가져오거나 설정합니다.
-  */
+   */
   Formula: string;
 
   /**
    * 읽기 전용 여부를 가져오거나 설정합니다.
-  */
+   */
   IsReadOnly: boolean;
 
   /**
    * 컨트롤의 왼쪽 여백을 가져오거나 설정합니다. (기본값: 6)
-  */
+   */
   PaddingLeft: number;
 
   /**
    * 컨트롤의 오른쪽 여백을 가져오거나 설정합니다. (기본값: 6)
-  */
+   */
   PaddingRight: number;
 
   /**
    * 표시 텍스트를 가져오거나 설정합니다.
-  */
+   */
   Text: string;
 
   /**
    * Placeholder 사용 여부를 가져오거나 설정합니다. (기본값: false)
-  */
+   */
   UsePlaceholder: boolean;
 
   /**
    * 값을 가져오거나 설정합니다.
-  */
+   */
   Value: string;
 
   /**
    * Placeholder 텍스트를 지정합니다. UsePlaceholder가 true일 경우만 사용 가능합니다.
    *
-  * @param placeholdervalue Placeholder 텍스트
-  */
+   * @param placeholdervalue Placeholder 텍스트
+   */
   SetPlaceholder(placeholdervalue: string): void;
 
   /**
@@ -79,24 +79,24 @@ export interface MaskTextBox extends Control{
    * @param args 이벤트 인자
    *
    * Target : {@link MaskTextBox}
-  */
+   */
   OnTextChange : (sender : MaskTextBox
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * 기존 값
-    */
+     */
     OldValue: string
     /**
      * 현재 값
-    */
+     */
     NewValue: string
     /**
      * 컨트롤 값
-    */
+     */
     Text: string
   }
   ) => void;
@@ -111,20 +111,20 @@ export interface MaskTextBox extends Control{
    * @param args 이벤트 인자
    *
    * Target : {@link MaskTextBox}
-  */
+   */
   OnTextKeydown : (sender : MaskTextBox
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * 현재 텍스트
-    */
+     */
     Text: string
     /**
      * 키 이벤트 객체
-    */
+     */
     Event: Event
   }
   ) => void;
@@ -149,20 +149,20 @@ export interface MaskTextBox extends Control{
    * @param args 이벤트 인자
    *
    * Target : {@link MaskTextBox}
-  */
+   */
   OnTextKeypress : (sender : MaskTextBox
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * 현재 텍스트
-    */
+     */
     Text: string
     /**
      * 키 이벤트 객체
-    */
+     */
     Event: Event
   }
   ) => void;
@@ -177,20 +177,20 @@ export interface MaskTextBox extends Control{
    * @param args 이벤트 인자
    *
    * Target : {@link MaskTextBox}
-  */
+   */
   OnTextKeyup : (sender : MaskTextBox
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * 현재 텍스트
-    */
+     */
     Text: string
     /**
      * 키 이벤트 객체
-    */
+     */
     Event: Event
   }
   ) => void;

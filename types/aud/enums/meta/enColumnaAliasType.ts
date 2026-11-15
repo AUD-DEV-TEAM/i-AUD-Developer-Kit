@@ -1,7 +1,7 @@
 /**
-* 컬럼 Alias 유형
-* @enum
-*/
+ * 컬럼 Alias 유형
+ * @enum
+ */
 export enum enColumnaAliasType{
 
   /** None */

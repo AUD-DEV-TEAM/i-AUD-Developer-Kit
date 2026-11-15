@@ -1,7 +1,7 @@
 /**
-* 필드 키 유형
-* @enum
-*/
+ * 필드 키 유형
+ * @enum
+ */
 export enum enKeyType{
 
   /** 없음 */

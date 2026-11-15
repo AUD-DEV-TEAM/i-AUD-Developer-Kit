@@ -1,7 +1,7 @@
 /**
-* enVertical
-* @enum
-*/
+ * enVertical
+ * @enum
+ */
 export enum enVertical{
 
   /** top */

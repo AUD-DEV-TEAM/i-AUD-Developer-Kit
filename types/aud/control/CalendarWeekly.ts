@@ -1,4 +1,5 @@
-import { Control } from "../../aud/control/Control";
+import { Control } from "@AUD_CLIENT/control/Control";
+import { Calendar } from "./Calendar";
 /**
  * 주(Week) 단위로 날짜를 선택할 수 있는 달력 컨트롤입니다.
  *
@@ -259,15 +260,15 @@ export interface CalendarWeekly extends Control{
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * {@link ViewFormat} 형식의 날짜 문자열
-    */
+     */
     Text: string
     /**
      * `Date` 객체 형식의 날짜
-    */
+     */
     Date: Date
   }
   ) => void;

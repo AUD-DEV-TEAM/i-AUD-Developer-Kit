@@ -46,6 +46,11 @@ export interface ContextMenu{
    * ```
    * @param Name 아이템의 표시 텍스트
    * @param Event 아이템 클릭 시 실행할 이벤트 함수
+   * ```js
+   * function(){
+   *                         			alert("아이템이 클릭되었습니다.");
+   *                         		} 
+   * ```
    */
   AddMenu(Name: string, Event: Function): void;
 

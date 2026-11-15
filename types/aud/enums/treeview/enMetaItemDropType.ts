@@ -1,7 +1,7 @@
 /**
-* Meta Item 드래그 앤 드롭 타입
-* @enum
-*/
+ * Meta Item 드래그 앤 드롭 타입
+ * @enum
+ */
 export enum enMetaItemDropType{
 
   /** None */

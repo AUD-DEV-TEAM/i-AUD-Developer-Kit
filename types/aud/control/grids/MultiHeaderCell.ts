@@ -1,7 +1,8 @@
-import { Style } from "../../../aud/drawing/Style";
-import { Control } from "../../../aud/control/Control";
-import { enCellType } from "../../../aud/enums/comm/enCellType";
-import { Grid } from "../../../aud/control/Grid";
+import { Style } from "@AUD_CLIENT/drawing/Style";
+import { Control } from "@AUD_CLIENT/control/Control";
+import { enCellType } from "@AUD_CLIENT/enums/comm/enCellType";
+import { Grid } from "@AUD_CLIENT/control/Grid";
+import { enTextAlign } from "@AUD_CLIENT/enums/comm/enTextAlign";
 /**
  * 데이터 그리드의 멀티 헤더 셀에 대한 정보를 제공합니다.
  */
@@ -20,7 +21,7 @@ export interface MultiHeaderCell{
   /**
    * 헤더 정렬 방식(start:왼쪽정렬/center:중앙정렬/end:오른쪽정렬)
    */
-  HeaderPosition: string;
+  HeaderPosition: enTextAlign;
 
   /**
    * 내부 컨트롤
@@ -34,7 +35,7 @@ export interface MultiHeaderCell{
 
   /**
    * 셀 유형
-   * @hidden
+   * @internal
    * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
    */
   Type: enCellType;
@@ -50,7 +51,7 @@ export interface MultiHeaderCell{
    * @param grid 그리드
    * @param container 컨테이너
    * @param name 이름
-   * @hidden
+   * @internal
    * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
    */
   CreateInnerControl(grid: Grid, container: HTMLElement, name: string): void;

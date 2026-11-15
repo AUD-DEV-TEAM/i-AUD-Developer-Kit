@@ -1,7 +1,7 @@
 /**
-* 트리 체크 유무
-* @enum
-*/
+ * 트리 체크 유무
+ * @enum
+ */
 export enum enCheckBoxValueType{
 
   /** True */

@@ -1,7 +1,7 @@
 /**
-* 선택 규칙 유형
-* @enum
-*/
+ * 선택 규칙 유형
+ * @enum
+ */
 export enum enSelectRuleType{
 
   /** SingleRow */

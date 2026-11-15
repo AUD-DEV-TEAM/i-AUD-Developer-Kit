@@ -1,13 +1,13 @@
 /**
-* DataTable의 데이터를 CSV등 텍스트 파일로 출력할 수 있는 기능을 제공합니다.
-*/
+ * DataTable의 데이터를 CSV등 텍스트 파일로 출력할 수 있는 기능을 제공합니다.
+ */
 export interface DataTableTextFileWriter{
 
   /** 
    * File Stream 객체를 닫습니다.
 해당 객체의 작업 완료 시 반드시 호출합니다.
    *
-  */
+   */
   Close(): void;
 
   /** 
@@ -73,14 +73,14 @@ CSV 또는 텍스트 파일에 추가 적인 정보를 출력할 때 사용합�
    *                 Matrix.DownloadFile("_TEMP_",ds.FILE_NAME ,ds.FILE_NAME ,true);
    *     });
    * ```
-  */
+   */
   Write(): void;
 
   /** 
    * 파일로 출력된 레코드 수량을 반환합니다.
    *
-  * @param text 출력할 문자열
-  */
+   * @param text 출력할 문자열
+   */
   getRowCount(text: string): number;
 
 }

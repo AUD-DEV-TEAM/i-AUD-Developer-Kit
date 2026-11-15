@@ -1,7 +1,7 @@
 /**
-* 헤더 유형
-* @enum
-*/
+ * 헤더 유형
+ * @enum
+ */
 export enum enHeaderType{
 
   /** None */

@@ -1,13 +1,13 @@
-import { MTXTreeNode } from "../../../aud/control/matrixTree/MTXTreeNode";
+import { MTXTreeNode } from "@AUD_CLIENT/control/matrixTree/MTXTreeNode";
 /**
-* MTXTree
-* @hidden
-*/
+ * MTXTree
+ * @internal
+ */
 export interface MTXTree{
 
   /**
    * MTXTree Nodes 
-  */
+   */
   Nodes: Map<string, MTXTreeNode>;
 
 }

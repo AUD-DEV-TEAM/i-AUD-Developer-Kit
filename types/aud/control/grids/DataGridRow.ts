@@ -1,6 +1,6 @@
-import { DataRow } from "../../../aud/data/DataRow";
-import { enTotalRowType } from "../../../aud/enums/grid/enTotalRowType";
-import { DataGridCell } from "../../../aud/control/grids/DataGridCell";
+import { DataRow } from "@AUD_CLIENT/data/DataRow";
+import { enTotalRowType } from "@AUD_CLIENT/enums/grid/enTotalRowType";
+import { DataGridCell } from "@AUD_CLIENT/control/grids/DataGridCell";
 /**
  * 그리드의 레코드(행)에 대한 정보를 제공합니다.
  */
@@ -13,7 +13,7 @@ export interface DataGridRow{
 
   /**
    * 레코드 순서
-   * @hidden
+   * @internal
    * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
    */
   RowIndex: number;
@@ -43,6 +43,6 @@ export interface DataGridRow{
    * @param fieldName 필드명
    * @param value 설정할 값
    */
-  SetValue(fieldName: string, value: any): void;
+  SetValue(fieldName: string, value: string|number|null): void;
 
 }

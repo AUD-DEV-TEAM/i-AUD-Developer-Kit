@@ -1,34 +1,34 @@
-import { SolidColorBrush } from "../../aud/drawing/SolidColorBrush";
-import { BorderInfo } from "../../aud/drawing/BorderInfo";
-import { FontInfo } from "../../aud/drawing/FontInfo";
+import { SolidColorBrush } from "@AUD_CLIENT/drawing/SolidColorBrush";
+import { BorderInfo } from "@AUD_CLIENT/drawing/BorderInfo";
+import { FontInfo } from "@AUD_CLIENT/drawing/FontInfo";
 /**
-* 컨트롤의 스타일을 설정합니다.
-*/
+ * 컨트롤의 스타일을 설정합니다.
+ */
 export interface Style{
 
   /**
    * 배경
-  */
+   */
   Background: SolidColorBrush;
 
   /**
    * 선
-  */
+   */
   Border: BorderInfo;
 
   /**
    * 박스스타일 키
-  */
+   */
   BoxStyle: string;
 
   /**
    * 폰트
-  */
+   */
   Font: FontInfo;
 
   /**
    * 타입
-  */
+   */
   Type: string;
 
   /** 
@@ -44,8 +44,8 @@ export interface Style{
    *  //스타일 변경 후 Update를 호출해야지 반영됩니다.
    *  Button.Update();
    * ```
-  * @param boxStyleKey 박스스타일키
-  */
+   * @param boxStyleKey 박스스타일키
+   */
   SetBoxStyleKey(boxStyleKey: string): string;
 
   /** 
@@ -61,8 +61,8 @@ export interface Style{
    *  //스타일 변경 후 Update를 호출해야지 반영됩니다.
    *  Button.Update();
    * ```
-  * @param boxStyleName 박스 스타일 명
-  */
+   * @param boxStyleName 박스 스타일 명
+   */
   SetBoxStyleName(boxStyleName: string): string;
 
 }

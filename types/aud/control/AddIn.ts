@@ -41,7 +41,7 @@ export interface AddIn extends Control{
 
   /**
    * 로드할 컴포넌트의 클래스 이름을 가져오거나 설정합니다.
-  */
+   */
   ClassName: string;
 
   /**
@@ -54,8 +54,11 @@ export interface AddIn extends Control{
    * **주의**: 컴포넌트는 비동기 로딩되므로, 반드시 `OnComponentClassLoaded` 이벤트 안에서 호출하세요.
    * 이벤트 밖에서 호출하면 컴포넌트가 아직 로딩되지 않아 null이 반환될 수 있습니다.
    *
+   * @param clsName
+   * 메인 클래스 명
+   * 
    * @returns 내부 컴포넌트 객체 (BaseControl, GridHtmlView 등). 컴포넌트가 아직 로드되지 않았으면 null
-   *
+   * 
    * @example
    * ```ts
    * let addIn = Matrix.getObject("myCtrl") as AddIn;
@@ -66,7 +69,7 @@ export interface AddIn extends Control{
    *     ctrl.addHTML('<h1 class="title">제목</h1>');
    * };
    * ```
-  */
+   */
   getScriptClass(clsName?:string): ListView|GeoMap|ScheduleGrid|BoxStyle|Property|SmartEditor|WebEditor |BaseControl |GridHtmlView | 
 CodeEditor| null;
 
@@ -88,12 +91,12 @@ CodeEditor| null;
    *     ctrl.addHTML('<div>컴포넌트 준비 완료</div>');
    * };
    * ```
-  */
+   */
   OnComponentClassLoaded : (sender : AddIn
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
   }
   ) => void;

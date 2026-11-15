@@ -1,7 +1,7 @@
 /**
-* enLegendPositionType
-* @enum
-*/
+ * enLegendPositionType
+ * @enum
+ */
 export enum enLegendPositionType{
 
   /** Right */

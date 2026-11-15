@@ -1,7 +1,7 @@
 /**
-* 수직 위치 유형
-* @enum
-*/
+ * 수직 위치 유형
+ * @enum
+ */
 export enum enVerticalPositionType{
 
   /** Stretch */

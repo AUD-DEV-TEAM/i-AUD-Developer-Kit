@@ -1,7 +1,7 @@
 /**
-* 글자 세로 정렬
-* @enum
-*/
+ * 글자 세로 정렬
+ * @enum
+ */
 export enum enPropFontAlignV{
 
   /** top */

@@ -1,7 +1,7 @@
 /**
-* 컨텍스트 하위 메뉴 작동 방식
-* @enum
-*/
+ * 컨텍스트 하위 메뉴 작동 방식
+ * @enum
+ */
 export enum enContentMenuMode{
 
   /** Click */

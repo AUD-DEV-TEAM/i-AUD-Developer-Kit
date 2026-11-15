@@ -1,7 +1,7 @@
 /**
-* 내보내기 유형
-* @enum
-*/
+ * 내보내기 유형
+ * @enum
+ */
 export enum enExportImageObject{
 
   /** fileType */

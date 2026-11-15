@@ -1,7 +1,7 @@
 /**
-* AND/OR operator
-* @enum
-*/
+ * AND/OR operator
+ * @enum
+ */
 export enum enAndOrOperator{
 
   /** None */

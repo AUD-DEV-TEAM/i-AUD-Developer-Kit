@@ -1,9 +1,9 @@
-import { Grid } from "../../aud/control/Grid";
-import { TreeSetting } from "../../aud/control/grids/TreeSetting";
-import { TreeGridNode } from "../../aud/control/grids/TreeGridNode";
-import { DataGridRow } from "../../aud/control/grids/DataGridRow";
-import { DataGridCell } from "../../aud/control/grids/DataGridCell";
-import { enTreeCellArea } from "../../aud/enums/comm/enTreeCellArea";
+import { Grid } from "@AUD_CLIENT/control/Grid";
+import { TreeSetting } from "@AUD_CLIENT/control/grids/TreeSetting";
+import { TreeGridNode } from "@AUD_CLIENT/control/grids/TreeGridNode";
+import { DataGridRow } from "@AUD_CLIENT/control/grids/DataGridRow";
+import { DataGridCell } from "@AUD_CLIENT/control/grids/DataGridCell";
+import { enTreeCellArea } from "@AUD_CLIENT/enums/comm/enTreeCellArea";
 /**
  * 데이터를 트리 형태로 표현하는 컨트롤입니다.
  */

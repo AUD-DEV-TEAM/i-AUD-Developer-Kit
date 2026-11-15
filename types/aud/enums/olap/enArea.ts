@@ -1,7 +1,7 @@
 /**
-* i-OLAP 의 영역 구분
-* @enum
-*/
+ * i-OLAP 의 영역 구분
+ * @enum
+ */
 export enum enArea{
 
   /** Hidden area */

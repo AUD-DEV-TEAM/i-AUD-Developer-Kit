@@ -1,7 +1,7 @@
 /**
-* prompt 유형
-* @enum
-*/
+ * prompt 유형
+ * @enum
+ */
 export enum enMetaConditionDefaultPromptType{
 
   /** Calendar */

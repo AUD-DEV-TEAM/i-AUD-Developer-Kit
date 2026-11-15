@@ -1,7 +1,7 @@
 /**
-* OrderBy 유형
-* @enum
-*/
+ * OrderBy 유형
+ * @enum
+ */
 export enum enSortType{
 
   /** None */

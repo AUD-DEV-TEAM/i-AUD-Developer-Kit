@@ -1,7 +1,7 @@
 /**
-* 그리드 Column 유형
-* @enum
-*/
+ * 그리드 Column 유형
+ * @enum
+ */
 export enum enDataColumnType{
 
   /** None */
@@ -39,5 +39,11 @@ export enum enDataColumnType{
 
   /** SingleBarChart */
   "SingleBarChart" = 11,
+
+  /** ColorPicker */
+  "ColorPicker" = 12,
+
+  /** Time */
+  "Time" = 15,
 
 }

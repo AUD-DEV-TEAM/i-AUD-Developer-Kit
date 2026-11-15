@@ -1,7 +1,7 @@
 /**
-* i-OLAP 필드 정렬 방식
-* @enum
-*/
+ * i-OLAP 필드 정렬 방식
+ * @enum
+ */
 export enum enSortType{
 
   /** None */

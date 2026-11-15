@@ -1,7 +1,7 @@
 /**
-* 정렬 유형
-* @enum
-*/
+ * 정렬 유형
+ * @enum
+ */
 export enum enSortType{
 
   /** 정렬 안 함 */

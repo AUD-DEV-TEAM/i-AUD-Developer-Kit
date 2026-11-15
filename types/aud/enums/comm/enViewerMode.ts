@@ -1,7 +1,7 @@
 /**
-* 뷰어 모드
-* @enum
-*/
+ * 뷰어 모드
+ * @enum
+ */
 export enum enViewerMode{
 
   /** 편집 */

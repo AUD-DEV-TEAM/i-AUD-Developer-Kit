@@ -1,5 +1,5 @@
-import { MultiHeaderCell } from "../../../aud/control/grids/MultiHeaderCell";
-import { Control } from "../../../aud/control/Control";
+import { MultiHeaderCell } from "@AUD_CLIENT/control/grids/MultiHeaderCell";
+import { Control } from "@AUD_CLIENT/control/Control";
 /**
  * 데이터 그리드의 멀티 헤더에 대한 정보를 제공합니다.
  */

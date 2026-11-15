@@ -1,5 +1,6 @@
-import { enChartType } from "../../../aud/enums/chart/enChartType";
-import { ChartSeriesField } from "../../../aud/control/charts/ChartSeriesField";
+import { enChartType } from "@AUD_CLIENT/enums/chart/enChartType";
+import { ChartSeriesField } from "@AUD_CLIENT/control/charts/ChartSeriesField";
+import { DataLabels } from "@AUD_CLIENT/control/charts/DataLabels";
 /**
  * Scatter 차트의 계열 정보를 제공합니다.
  */
@@ -11,15 +12,31 @@ export interface ExtraSeries{
   Align: number;
 
   /**
+   * 차트 조회 시 계열의 활성화 여부
+   */
+  Active: boolean;
+
+  /**
    * 계열의 데이터 포인트에 대한 단일 지정 여부 옵션 (true: Palette에 대한 색상 / false: 단일 색상)
    */
   ColorByPoint: boolean;
 
   /**
+   * 데이터 레이블 객체 정보를 제공합니다.
+   */
+  DataLabels: DataLabels;
+  
+  /**
    * 데이터레이블의 테두리 색상을 계열의 색상 값과 동일하게 설정할지 여부.
    * 데이터레이블 필드 또는 수식이 설정된 상태 및 ValueLabel로 설정된 상태에서만 유효합니다.
    */
   DataLabelsColorBySeries: boolean;
+
+  /**
+   * 데이터레이블의 직접 정의합니다.
+   * 
+   */
+  DataLabelsFormula: Function | string;
 
   /**
    * 데이터레이블 표시 여부

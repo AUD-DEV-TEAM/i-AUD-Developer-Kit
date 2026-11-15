@@ -1,7 +1,7 @@
 /**
-* enDataLabelPositionType
-* @enum
-*/
+ * enDataLabelPositionType
+ * @enum
+ */
 export enum enDataLabelPositionType{
 
   /** 가운데(막대형/꺾은선형/분산형/거품형/원형) */

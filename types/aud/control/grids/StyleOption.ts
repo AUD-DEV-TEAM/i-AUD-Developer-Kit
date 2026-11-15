@@ -1,8 +1,8 @@
-import { Color } from "../../../aud/drawing/Color";
-import { BorderInfo } from "../../../aud/drawing/BorderInfo";
-import { FixedRowStyleOption } from "../../../aud/control/grids/FixedRowStyleOption";
-import { HeaderStyleOption } from "../../../aud/control/grids/HeaderStyleOption";
-import { RecordStyleOption } from "../../../aud/control/grids/RecordStyleOption";
+import { Color } from "@AUD_CLIENT/drawing/Color";
+import { BorderInfo } from "@AUD_CLIENT/drawing/BorderInfo";
+import { FixedRowStyleOption } from "@AUD_CLIENT/control/grids/FixedRowStyleOption";
+import { HeaderStyleOption } from "@AUD_CLIENT/control/grids/HeaderStyleOption";
+import { RecordStyleOption } from "@AUD_CLIENT/control/grids/RecordStyleOption";
 /**
  * DataGrid/TreeGrid 스타일 옵션
  */

@@ -1,7 +1,7 @@
 /**
-* 데이터소스 유형
-* @enum
-*/
+ * 데이터소스 유형
+ * @enum
+ */
 export enum enDataSourceType{
 
   /** None */

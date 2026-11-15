@@ -1,22 +1,22 @@
-import { ScriptWorkBook } from "../../../com/matrix/script/excel/ScriptWorkBook";
-import { Conflux } from "../../../cfx/control/Conflux";
-import { ScriptConnection } from "../../../com/matrix/script/ScriptConnection";
-import { ScriptFTP } from "../../../com/matrix/script/ScriptFTP";
-import { ScriptFileSystemObject } from "../../../com/matrix/script/ScriptFileSystemObject";
-import { ScriptHttpClient } from "../../../com/matrix/script/ScriptHttpClient";
-import { ScriptWebConnector } from "../../../com/matrix/script/ScriptWebConnector";
-import { JsonFileWriter } from "../../../com/matrix/script/io/JsonFileWriter";
-import { ScriptMatrix } from "../../../com/matrix/script/excel/ScriptMatrix";
-import { OlapScriptContext } from "../../../com/matrix/olap/OlapScriptContext";
-import { ScriptQueryGenerator } from "../../../com/matrix/script/ScriptQueryGenerator";
-import { ReportConflux } from "../../../cfx/rpt/ReportConflux";
-import { ScriptRequestPacket } from "../../../com/matrix/script/ScriptRequestPacket";
-import { ScriptResponsePacket } from "../../../com/matrix/script/ScriptResponsePacket";
-import { ScriptSession } from "../../../com/matrix/script/ScriptSession";
-import { ScriptTextFileReader } from "../../../com/matrix/script/io/ScriptTextFileReader";
-import { ScriptTextFileWriter } from "../../../com/matrix/script/io/ScriptTextFileWriter";
-import { ScriptUtility } from "../../../com/matrix/script/ScriptUtility";
-import { ScriptXmlToJsonConverter } from "../../../com/matrix/Excel/io/xml/ScriptXmlToJsonConverter";
+import { ScriptWorkBook } from "@AUD_SERVER/matrix/script/excel/ScriptWorkBook";
+import { Conflux } from "@AUD_CONFLUX/control/Conflux";
+import { ScriptConnection } from "@AUD_SERVER/matrix/script/ScriptConnection";
+import { ScriptFTP } from "@AUD_SERVER/matrix/script/ScriptFTP";
+import { ScriptFileSystemObject } from "@AUD_SERVER/matrix/script/ScriptFileSystemObject";
+import { ScriptHttpClient } from "@AUD_SERVER/matrix/script/ScriptHttpClient";
+import { ScriptWebConnector } from "@AUD_SERVER/matrix/script/ScriptWebConnector";
+import { JsonFileWriter } from "@AUD_SERVER/matrix/script/io/JsonFileWriter";
+import { ScriptMatrix } from "@AUD_SERVER/matrix/script/excel/ScriptMatrix";
+import { OlapScriptContext } from "@AUD_SERVER/matrix/olap/OlapScriptContext";
+import { ScriptQueryGenerator } from "@AUD_SERVER/matrix/script/ScriptQueryGenerator";
+import { ReportConflux } from "@AUD_CONFLUX/rpt/ReportConflux";
+import { ScriptRequestPacket } from "@AUD_SERVER/matrix/script/ScriptRequestPacket";
+import { ScriptResponsePacket } from "@AUD_SERVER/matrix/script/ScriptResponsePacket";
+import { ScriptSession } from "@AUD_SERVER/matrix/script/ScriptSession";
+import { ScriptTextFileReader } from "@AUD_SERVER/matrix/script/io/ScriptTextFileReader";
+import { ScriptTextFileWriter } from "@AUD_SERVER/matrix/script/io/ScriptTextFileWriter";
+import { ScriptUtility } from "@AUD_SERVER/matrix/script/ScriptUtility";
+import { ScriptXmlToJsonConverter } from "@AUD_SERVER/matrix/Excel/io/xml/ScriptXmlToJsonConverter";
 /**
  * 서버 스크립트에서 접근할 수 있는 메인 API 객체입니다.
  *

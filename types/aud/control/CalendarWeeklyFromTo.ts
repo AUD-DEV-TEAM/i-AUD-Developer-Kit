@@ -1,4 +1,5 @@
-import { Control } from "../../aud/control/Control";
+import { Control } from "@AUD_CLIENT/control/Control";
+import { Calendar } from "./Calendar";
 /**
  * 시작 주와 종료 주를 선택할 수 있는 기간 선택 달력 컨트롤입니다.
  *
@@ -294,9 +295,9 @@ export interface CalendarWeeklyFromTo extends Control{
    * To(종료) 달력의 최대 선택 가능 날짜를 변경합니다.
    *
    * @param format MaxDate 형식 문자열 (컨트롤 속성의 [Validator] > [MaxDate] 항목과 동일한 형식)
-   * @param measureDate 기준이 되는 날짜
+   * @param measureDate 기준이 되는 날짜. Date 객체 또는 날짜 문자열("20260101", "2026-01-01" 등) 지원
    */
-  SetToCalendarMaxDate(format: string, measureDate: Date): void;
+  SetToCalendarMaxDate(format: string, measureDate: Date | string): void;
 
   /**
    * 날짜 선택 팝업을 표시합니다.
@@ -318,15 +319,15 @@ export interface CalendarWeeklyFromTo extends Control{
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * {@link ViewFormat} 형식의 From 날짜 문자열
-    */
+     */
     Text: string
     /**
      * `Date` 객체 형식의 From 날짜
-    */
+     */
     Date: Date
   }
   ) => void;
@@ -346,23 +347,23 @@ export interface CalendarWeeklyFromTo extends Control{
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * {@link ViewFormat} 형식의 From 날짜 문자열
-    */
+     */
     Text: string
     /**
      * {@link ViewFormat} 형식의 To 날짜 문자열
-    */
+     */
     Text2: string
     /**
      * `Date` 객체 형식의 From 날짜
-    */
+     */
     Date: Date
     /**
      * `Date` 객체 형식의 To 날짜
-    */
+     */
     Date2: Date
   }
   ) => void;

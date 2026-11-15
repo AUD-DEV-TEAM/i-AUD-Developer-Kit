@@ -1,7 +1,7 @@
 /**
-* 행열 축 유형
-* @enum
-*/
+ * 행열 축 유형
+ * @enum
+ */
 export enum enTransposeType{
 
   /** 오른쪽으로 표시 */

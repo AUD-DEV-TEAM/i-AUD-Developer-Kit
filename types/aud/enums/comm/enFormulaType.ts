@@ -1,7 +1,7 @@
 /**
-* 서식 유형
-* @enum
-*/
+ * 서식 유형
+ * @enum
+ */
 export enum enFormulaType{
 
   /** None */

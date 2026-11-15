@@ -1,4 +1,4 @@
-import { enChartType } from "../../../aud/enums/chart/enChartType";
+import { enChartType } from "@AUD_CLIENT/enums/chart/enChartType";
 /**
  * Pie 차트의 영역과 기본적인 옵션 정보를 제공합니다.
  */
@@ -6,42 +6,42 @@ export interface PieChartOptions{
 
   /**
    * 차트 유형
-  */
+   */
   ChartType: enChartType;
 
   /**
    * 툴팁 기능 활성화 여부
-  */
+   */
   Tooltip: boolean;
 
   /**
    * Tooltip 수식
-  */
+   */
   TooltipFormatter: string;
 
   /**
    * DOC export 사용 여부
-  */
+   */
   UseDOCExport: boolean;
 
   /**
    * 디자인 메뉴 사용 여부
-  */
+   */
   UseDesignMenu: boolean;
 
   /**
    * Excel export 사용 여부
-  */
+   */
   UseExcelExport: boolean;
 
   /**
    * HML export 사용 여부
-  */
+   */
   UseHMLExport: boolean;
 
   /**
    * PPT export 사용 여부
-  */
+   */
   UsePPTExport: boolean;
 
   /** 
@@ -55,8 +55,8 @@ export interface PieChartOptions{
    * Chart.ChartOptions.SetCustomPalette(colors);
    * Chart.Draw(();
    * ```
-  * @param pltt 색상코드를 string array 형태로 지정
-  */
+   * @param pltt 색상코드를 string array 형태로 지정
+   */
   SetCustomPalette(pltt: string[]): void;
 
 }

@@ -1,7 +1,7 @@
 /**
-* 자동 병합 시 정렬 유형
-* @enum
-*/
+ * 자동 병합 시 정렬 유형
+ * @enum
+ */
 export enum enMergeViewTreeSortLevel{
 
   /** None */

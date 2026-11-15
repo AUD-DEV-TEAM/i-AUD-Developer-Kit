@@ -1,7 +1,7 @@
 /**
-* 기간별 비교분석 기간 유형
-* @enum
-*/
+ * 기간별 비교분석 기간 유형
+ * @enum
+ */
 export enum enMetaPeriodType{
 
   /** 현재일 */

@@ -1,10 +1,10 @@
-import { ScriptDataTable } from "../../../com/matrix/script/ScriptDataTable";
-import { ScriptDataSet } from "../../../com/matrix/script/ScriptDataSet";
-import { DataSourceInfo } from "../../../com/matrix/canvas/report/DataSourceInfo";
-import { ScriptDataRow } from "../../../com/matrix/script/ScriptDataRow";
+import { ScriptDataTable } from "@AUD_SERVER/matrix/script/ScriptDataTable";
+import { ScriptDataSet } from "@AUD_SERVER/matrix/script/ScriptDataSet";
+import { DataSourceInfo } from "@AUD_SERVER/matrix/canvas/report/DataSourceInfo";
+import { ScriptDataRow } from "@AUD_SERVER/matrix/script/ScriptDataRow";
 /**
-* 클라이언트에서 요청한 정보에 대한 접근을 제공합니다.
-*/
+ * 클라이언트에서 요청한 정보에 대한 접근을 제공합니다.
+ */
 export interface ScriptRequestPacket{
 
   /** 
@@ -27,10 +27,10 @@ callback을 지원하는 함수를 사용하시기 바랍니다.
    *
    *          });
    * ```
-  * @param key 데이터 소스 명 or 아이디
-  * @hidden
-  * @deprecated 신규 코드에서 사용 금지. 대용량 데이터 시 메모리 문제 발생. callback 버전인 ExecuteReportDataSource(key, callbackRow)를 사용하세요.
-  */
+   * @param key 데이터 소스 명 or 아이디
+   * @internal
+   * @deprecated 신규 코드에서 사용 금지. 대용량 데이터 시 메모리 문제 발생. callback 버전인 ExecuteReportDataSource(key, callbackRow)를 사용하세요.
+   */
   ExecuteReportDataSource(key: string): ScriptDataTable;
 
   /** 
@@ -38,33 +38,32 @@ callback을 지원하는 함수를 사용하시기 바랍니다.
 대용량의 데이터를 실행하면 서버에서 메모리 점유 문제가 발생할 수 있으니
 callback을 지원하는 함수를 사용하시기 바랍니다.
    *
-  * @param key 데이터 소스 명 or 아이디
-  * @param callbackRow 파일의 Row 단위 데이터 처리 함수
-  * ```
-  *
-  *                     function(row){
-  *                     //row == com.matrix.script.ScriptDataRow
-  *                     //return true : 해당 row 를 데이터 테이블에 추가
-  *                     //      false : 엑셀 파일 읽기 종료
-  *                     //       null : 다음 row 읽기
-  *               }
-  * ```
-  */
+   * @param key 데이터 소스 명 or 아이디
+   * @param callbackRow 파일의 Row 단위 데이터 처리 함수
+   * ```js
+   * function(row){
+   *                     //row == com.matrix.script.ScriptDataRow
+   *                     //return true : 해당 row 를 데이터 테이블에 추가
+   *                     //      false : 엑셀 파일 읽기 종료
+   *                     //       null : 다음 row 읽기
+   *               }
+   * ```
+   */
   ExecuteReportDataSource(key: string, callbackRow: (row: ScriptDataRow )=>boolean|null): ScriptDataTable;
 
   /** 
    * 현재 접속한 사용자가 특정 권한 그룹의 소속인지를 반환합니다.
    *
-  * @param roleCode 권한 그룹 코드
-  */
+   * @param roleCode 권한 그룹 코드
+   */
   HasRole(roleCode: string): string;
 
   /** 
    * 현재 접속한 사용자의 권한 정보를 확인할 수 있습니다. 해당 정보는 객체(보고서, 폴더, 데이터베이스)에 대한 것입니다.
    *
-  * @param authObjectCode 객체 코드(보고서코드, 폴더코드, 데이터베이스 코드)
-  * @param objectCode 객체 타입 코드(보고서 : R0, 폴더: F0, 데이터베이스: D0)
-  */
+   * @param authObjectCode 객체 코드(보고서코드, 폴더코드, 데이터베이스 코드)
+   * @param objectCode 객체 타입 코드(보고서 : R0, 폴더: F0, 데이터베이스: D0)
+   */
   getAuthority(authObjectCode: string, objectCode?: string): number;
 
   /** 
@@ -87,7 +86,7 @@ callback을 지원하는 함수를 사용하시기 바랍니다.
    *                         
    * var authCookie = nCookies.join(";");
    * ```
-  */
+   */
   getCookieList(): string[];
 
   /** 
@@ -116,101 +115,101 @@ callback을 지원하는 함수를 사용하시기 바랍니다.
    * var result = web.SendRequest(targetUrl ,method ,postData ,headers);
    * Matrix.WriteLog(result);
    * ```
-  * @param encodeName Cookie값에 대해 URLEncoding 할 캐릭터셋입니다.
-  */
+   * @param encodeName Cookie값에 대해 URLEncoding 할 캐릭터셋입니다.
+   */
   getCookieString(encodeName: string[]): string;
 
   /** 
    * Client에서 전달 받는 데이터셋을 반환합니다.
    *
-  */
+   */
   getDataSet(): ScriptDataSet;
 
   /** 
    * Client에서 전달 받은 파라미터의 값을 반환합니다.
    *
-  * @param key 파라미터 명(컨트롤 명)
-  */
+   * @param key 파라미터 명(컨트롤 명)
+   */
   getParam(key: string): string;
 
   /** 
    * Client에서 전달 받은 파라미터의 값을 반환합니다.
    *
-  * @param idx 파라미터 컬렉션 내 인덱스 값
-  */
+   * @param idx 파라미터 컬렉션 내 인덱스 값
+   */
   getParam(idx: number): string;
 
   /** 
    * Client에서 전달 받은 파라미터의 개수를 반환합니다.
    *
-  */
+   */
   getParamsCount(): number;
 
   /** 
    * 현재 접속한 사용자의 IP Address를 반환합니다.
    *
-  */
+   */
   getRemoteAddr(): string;
 
   /** 
    * 현재 연결된 보고서 코드를 반환합니다.
    *
-  */
+   */
   getReportCode(): string;
 
   /** 
    * 보고서 내 데이터 소스를 반환합니다.
    *
-  * @param key 데이터 소스 명 or 아이디
-  */
+   * @param key 데이터 소스 명 or 아이디
+   */
   getReportDataSource(key: string): DataSourceInfo;
 
   /** 
    * 보고서 내 서버 스크립트의 내용을 문자열로 반환합니다. (`@`로 시작하는 공통 모듈만 허용)
    *
-  * @param name 서버 스크립트 이름
-  */
+   * @param name 서버 스크립트 이름
+   */
   getServerScript(name: string): string;
 
   /** 
    * Client에서 전달 받은 데이터 테이블 객체를 반환합니다.
    *
-  * @param key 테이블 명(컨트롤 명)
-  */
+   * @param key 테이블 명(컨트롤 명)
+   */
   getTable(key: string): ScriptDataTable;
 
   /** 
    * Client에서 전달 받은 데이터 테이블 객체를 반환합니다.
    *
-  * @param idx 테이블 컬렉션 내 인덱스 값
-  */
+   * @param idx 테이블 컬렉션 내 인덱스 값
+   */
   getTable(idx: number): ScriptDataTable;
 
   /** 
    * Client에서 전달 받은 테이블의 개수를 반환합니다.
    *
-  */
+   */
   getTableCount(): number;
 
   /** 
    * 현재 접속한 사용자의 ID를 반환합니다.
    *
-  */
+   */
   getUserCode(): string;
 
   /** 
    * MASKING 기능 적용 시 사용할 모듈 코드를 등록합니다.
    *
-  * @param maskCode MASK CODE(E0 : Export, SV : i-AUD)
-  */
+   * @param maskCode MASK CODE(E0 : Export, SV : i-AUD)
+   */
   setMaskingModuleCode(maskCode: string): void;
 
   /** 
    * 파라미터의 값을 추가하거나 수정합니다.
    *
-  * @param key 파라미터 명
-  * @param value 파라미터 값
-  */
+   * @param key 파라미터 명
+   * @param value 파라미터 값
+   */
   setParam(key: string, value: string): void;
 
 }

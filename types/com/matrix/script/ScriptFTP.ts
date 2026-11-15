@@ -1,24 +1,24 @@
-import { ScriptDataTable } from "../../../com/matrix/script/ScriptDataTable";
+import { ScriptDataTable } from "@AUD_SERVER/matrix/script/ScriptDataTable";
 /**
-* FTP(SFTP) 연결을 지원합니다.
-*/
+ * FTP(SFTP) 연결을 지원합니다.
+ */
 export interface ScriptFTP{
 
   /** 
    * FTP(SFTP) 서버에 연결합니다.
    *
-  * @param address FTP 주소
-  * @param port port 번호
-  * @param userID 사용자 계정
-  * @param password 비밀번호
-  * @param passiveMode passive mode
-  */
+   * @param address FTP 주소
+   * @param port port 번호
+   * @param userID 사용자 계정
+   * @param password 비밀번호
+   * @param passiveMode passive mode
+   */
   Connect(address: string, port: number, userID: string, password: string, passiveMode: boolean): void;
 
   /** 
    * FTP(SFTP) 서버 연결을 해제합니다.
    *
-  */
+   */
   DisConnect(): void;
 
   /** 
@@ -49,9 +49,9 @@ export interface ScriptFTP{
    * 	ftp.DisConnect();
    * 	ftp = null;
    * ```
-  * @param filePath FTP 서버의 파일명
-  * @param saveFileNnme 다운로드 할 파일 경로(reports 아래 경로 사용)
-  */
+   * @param filePath FTP 서버의 파일명
+   * @param saveFileNnme 다운로드 할 파일 경로(reports 아래 경로 사용)
+   */
   Download(filePath: string, saveFileNnme: string): void;
 
   /** 
@@ -76,68 +76,68 @@ export interface ScriptFTP{
    * 	ftp.DisConnect();
    * 	ftp = null;
    * ```
-  * @param filePath FTP 내 업로드할 파일 경로(reports 아래 경로 사용)
-  * @param saveFileNnme 서버에 저장 할 파일명
-  */
+   * @param filePath FTP 내 업로드할 파일 경로(reports 아래 경로 사용)
+   * @param saveFileNnme 서버에 저장 할 파일명
+   */
   Upload(filePath: string, saveFileNnme: string): void;
 
   /** 
    * FTP 서버의 작업 폴더 경로를 반환합니다.
    *
-  */
+   */
   getFolderPath(): string;
 
   /** 
    * FTP 서버의 작업 폴더 내 파일 리스트를 반환합니다.
    *
-  */
+   */
   getListFiles(): ScriptDataTable;
 
   /** 
    * FTP 서버에 폴더를 생성합니다.
    *
-  * @param path FTP 서버의 폴더 경로
-  */
+   * @param path FTP 서버의 폴더 경로
+   */
   mkDir(path: string): void;
 
   /** 
    * FTP 서버에 폴더를 생성합니다.
    *
-  * @param path FTP 서버의 폴더 경로
-  */
+   * @param path FTP 서버의 폴더 경로
+   */
   mkDirs(path: string): void;
 
   /** 
    * FTP 서버에 폴더를 삭제합니다.
    *
-  * @param path FTP 서버의 폴더 경로
-  */
+   * @param path FTP 서버의 폴더 경로
+   */
   rmDir(path: string): void;
 
   /** 
    * FTP 서버에 파일을 삭제합니다.
    *
-  * @param path FTP 서버의 파일 경로
-  */
+   * @param path FTP 서버의 파일 경로
+   */
   rmFile(path: string): void;
 
   /** 
    * 데이터 전송타입을 ASCII로 설정합니다.
    *
-  */
+   */
   setAsciiFileType(): void;
 
   /** 
    * 데이터 전송타입을 BINARY로 설정합니다.
    *
-  */
+   */
   setBinaryFileType(): void;
 
   /** 
    * FTP 서버의 작업 폴더 경로를 변경합니다.
    *
-  * @param path FTP 서버의 폴더명
-  */
+   * @param path FTP 서버의 폴더명
+   */
   setFolderPath(path: string): void;
 
 }

@@ -1,7 +1,7 @@
 /**
-* 고정 Column 유형
-* @enum
-*/
+ * 고정 Column 유형
+ * @enum
+ */
 export enum enFreezeColumnType{
 
   /** None */

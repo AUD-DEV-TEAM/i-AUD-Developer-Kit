@@ -1,7 +1,7 @@
 /**
-* 테이블 레이아웃 셀 유형
-* @enum
-*/
+ * 테이블 레이아웃 셀 유형
+ * @enum
+ */
 export enum enCellType{
 
   /** None */

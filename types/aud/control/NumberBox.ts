@@ -1,5 +1,5 @@
-import { Control } from "../../aud/control/Control";
-import { Event } from "../../aud/data/Event";
+import { Control } from "@AUD_CLIENT/control/Control";
+import { Event } from "@AUD_CLIENT/data/Event";
 /**
  * 숫자 입력을 위한 넘버 박스 컨트롤입니다.
  *
@@ -30,61 +30,61 @@ export interface NumberBox extends Control{
 
   /**
    * 계산 수식을 가져오거나 설정합니다.
-  */
+   */
   Formula: string;
 
   /**
    * 읽기 전용 여부를 가져오거나 설정합니다.
-  */
+   */
   IsReadOnly: boolean;
 
   /**
    * 최대값을 가져오거나 설정합니다.
-  */
+   */
   Maximum: number;
 
   /**
    * 최소값을 가져오거나 설정합니다.
-  */
+   */
   Minimum: number;
 
   /**
    * Null 허용 여부를 가져오거나 설정합니다.
-   * @hidden
+   * @internal
    * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
-  */
+   */
   NotNull: boolean;
 
   /**
    * 컨트롤의 왼쪽 여백을 가져오거나 설정합니다. (기본값: 6)
-  */
+   */
   PaddingLeft: number;
 
   /**
    * 컨트롤의 오른쪽 여백을 가져오거나 설정합니다. (기본값: 6)
-  */
+   */
   PaddingRight: number;
 
   /**
    * 표시 텍스트를 가져오거나 설정합니다.
-  */
+   */
   Text: string | number;
 
   /**
    * Placeholder 사용 여부를 가져오거나 설정합니다. (기본값: false)
-  */
+   */
   UsePlaceholder: boolean;
 
   /**
    * 값을 가져오거나 설정합니다.
-  */
+   */
   Value: number;
 
   /**
    * 해당 컨트롤의 Placeholder 텍스트를 지정합니다. UsePlaceholder가 true일 경우만 사용 가능합니다.
    *
-  * @param placeholdervalue 문자열 또는 숫자 형식의 텍스트
-  */
+   * @param placeholdervalue 문자열 또는 숫자 형식의 텍스트
+   */
   SetPlaceholder(placeholdervalue: string): void;
 
   /**
@@ -96,20 +96,20 @@ export interface NumberBox extends Control{
    * @param args 이벤트 인자
    *
    * Target : {@link NumberBox}
-  */
+   */
   OnTextChange : (sender : NumberBox
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * 기존 값
-    */
+     */
     OldValue: string
     /**
      * 현재 값
-    */
+     */
     NewValue: string
   }
   ) => void;
@@ -124,20 +124,20 @@ export interface NumberBox extends Control{
    * @param args 이벤트 인자
    *
    * Target : {@link NumberBox}
-  */
+   */
   OnTextKeydown : (sender : NumberBox
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * 현재 텍스트
-    */
+     */
     Text: string
     /**
      * 키 이벤트 객체
-    */
+     */
     Event: Event
   }
   ) => void;
@@ -162,20 +162,20 @@ export interface NumberBox extends Control{
    * @param args 이벤트 인자
    *
    * Target : {@link NumberBox}
-  */
+   */
   OnTextKeypress : (sender : NumberBox
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * 현재 텍스트
-    */
+     */
     Text: string
     /**
      * 키 이벤트 객체
-    */
+     */
     Event: Event
   }
   ) => void;
@@ -190,20 +190,20 @@ export interface NumberBox extends Control{
    * @param args 이벤트 인자
    *
    * Target : {@link NumberBox}
-  */
+   */
   OnTextKeyup : (sender : NumberBox
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * 현재 텍스트
-    */
+     */
     Text: string
     /**
      * 키 이벤트 객체
-    */
+     */
     Event: Event
   }
   ) => void;

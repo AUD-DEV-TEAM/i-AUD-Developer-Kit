@@ -1,7 +1,7 @@
 /**
-* 텍스트박스 입력 유형
-* @enum
-*/
+ * 텍스트박스 입력 유형
+ * @enum
+ */
 export enum enInputType{
 
   /** Text */

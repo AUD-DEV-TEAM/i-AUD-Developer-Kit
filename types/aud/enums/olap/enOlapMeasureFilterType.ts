@@ -1,7 +1,7 @@
 /**
-* Filter Operator
-* @enum
-*/
+ * Filter Operator
+ * @enum
+ */
 export enum enOlapMeasureFilterType{
 
   /** Equals */

@@ -1,7 +1,7 @@
 /**
-* 데이터 유형
-* @enum
-*/
+ * 데이터 유형
+ * @enum
+ */
 export enum enDataType{
 
   /** Numeric */
@@ -18,5 +18,11 @@ export enum enDataType{
 
   /** UserCode */
   "UserCode" = 4,
+
+  /** CLOB */
+  "CLOB" = 5,
+
+  /** UUID */
+  "UUID" = 7,
 
 }

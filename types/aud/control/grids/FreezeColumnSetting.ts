@@ -1,4 +1,4 @@
-import { enFreezeColumnType } from "../../../aud/enums/grid/enFreezeColumnType";
+import { enFreezeColumnType } from "@AUD_CLIENT/enums/grid/enFreezeColumnType";
 /**
  * 그리드의 고정 영역을 설정해주는 클래스
  */

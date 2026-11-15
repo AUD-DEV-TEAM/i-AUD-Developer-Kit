@@ -1,7 +1,7 @@
 /**
-* Type of filter field
-* @enum
-*/
+ * Type of filter field
+ * @enum
+ */
 export enum enOlapFilterKind{
 
   /** Dimension */

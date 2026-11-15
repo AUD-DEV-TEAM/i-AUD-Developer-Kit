@@ -1,7 +1,7 @@
 /**
-* i-OLAP Hybrid 방식의 SQL집계 함수
-* @enum
-*/
+ * i-OLAP Hybrid 방식의 SQL집계 함수
+ * @enum
+ */
 export enum enGroupByType{
 
   /** Auto */

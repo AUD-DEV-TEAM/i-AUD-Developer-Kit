@@ -1,7 +1,7 @@
 /**
-* 필드 데이터 유형
-* @enum
-*/
+ * 필드 데이터 유형
+ * @enum
+ */
 export enum enDataType{
 
   /** 수치형 */

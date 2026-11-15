@@ -1,6 +1,6 @@
 /**
-* Web Editor Viewer Controller
-*/
+ * Web Editor Viewer Controller
+ */
 export interface WebEditor{
 
   /** 
@@ -10,19 +10,19 @@ export interface WebEditor{
    * ```js
    * var top = editor.GetScrollTop();
    * ```
-  */
+   */
   GetScrollTop(): number;
 
   /** 
    * GetValue
    *
-  */
+   */
   GetValue(): string;
 
   /** 
    * Change editor mode
    *
-  */
+   */
   SetEditorMode(): void;
 
   /** 
@@ -32,21 +32,21 @@ export interface WebEditor{
    * ```js
    * editor.SetScrollTop(0); //스크롤을 맨 위로 올립니다.
    * ```
-  * @param top Top
-  */
+   * @param top Top
+   */
   SetScrollTop(top: number): void;
 
   /** 
    * SetValue
    *
-  * @param text editor value
-  */
+   * @param text editor value
+   */
   SetValue(text: string): void;
 
   /** 
    * Change viewer mode
    *
-  */
+   */
   SetViewerMode(): void;
 
 }

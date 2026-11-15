@@ -1,36 +1,36 @@
-import { ScriptDataTable } from "../../../com/matrix/script/ScriptDataTable";
-import { ScriptRecordSet } from "../../../com/matrix/script/ScriptRecordSet";
-import { ScriptDataRow } from "../../../com/matrix/script/ScriptDataRow";
-import { ScrpitCallableStatement } from "../../../com/matrix/script/ScrpitCallableStatement";
-import { ScriptPreparedStatement } from "../../../com/matrix/script/ScriptPreparedStatement";
+import { ScriptDataTable } from "@AUD_SERVER/matrix/script/ScriptDataTable";
+import { ScriptRecordSet } from "@AUD_SERVER/matrix/script/ScriptRecordSet";
+import { ScriptDataRow } from "@AUD_SERVER/matrix/script/ScriptDataRow";
+import { ScrpitCallableStatement } from "@AUD_SERVER/matrix/script/ScrpitCallableStatement";
+import { ScriptPreparedStatement } from "@AUD_SERVER/matrix/script/ScriptPreparedStatement";
 /**
-* 데이터베이스에 접속하여 쿼리 작업을 지원합니다.
-*/
+ * 데이터베이스에 접속하여 쿼리 작업을 지원합니다.
+ */
 export interface ScriptConnection{
 
   /** 
    * 트랜잭션을 시작합니다.
    *
-  */
+   */
   BeginTransaction(): boolean;
 
   /** 
    * 트랜잭션을 커밋합니다.
    *
-  */
+   */
   CommitTransaction(): boolean;
 
   /** 
    * 데이터베이스에 연결합니다.
    *
-  * @param code 데이터베이스 연결 코드
-  */
+   * @param code 데이터베이스 연결 코드
+   */
   Connect(code: string): boolean;
 
   /** 
    * 데이터베이스 연결을 해제합니다.
    *
-  */
+   */
   DisConnect(): void;
 
   /**
@@ -39,9 +39,9 @@ export interface ScriptConnection{
    * callback을 지원하는 함수를 사용하시기 바랍니다.
    *
    * @param sql 실행 쿼리
-   * @hidden
+   * @internal
    * @deprecated 신규 코드에서 사용 금지. 대용량 데이터 시 메모리 문제 발생. callback 버전인 ExecuteDataTable(sql, callbackRow) 또는 ExecuteRecordSet(sql)을 사용하세요.
-  */
+   */
   ExecuteDataTable(sql: string): ScriptDataTable;
 
   /** 
@@ -100,35 +100,34 @@ export interface ScriptConnection{
    * 	} 
    * }
    * ```
-  * @param sql 실행 쿼리
-  * @param callbackRow 파일의 Row 단위 데이터 처리 함수
-  * ```
-  *
-  *                     function(row){
-  *                     //row == com.matrix.script.ScriptDataRow
-  *                     //return true : 해당 row 를 데이터 테이블에 추가
-  *                     //      false : 엑셀 파일 읽기 종료
-  *                     //       null : 다음 row 읽기
-  *               }
-  * ```
-  */
+   * @param sql 실행 쿼리
+   * @param callbackRow 파일의 Row 단위 데이터 처리 함수
+   * ```js
+   * function(row){
+   *                     //row == com.matrix.script.ScriptDataRow
+   *                     //return true : 해당 row 를 데이터 테이블에 추가
+   *                     //      false : 엑셀 파일 읽기 종료
+   *                     //       null : 다음 row 읽기
+   *               }
+   * ```
+   */
   ExecuteDataTable(sql: string, callbackRow: (row: ScriptDataRow )=>boolean|null): ScriptDataTable;
 
   /** 
    * 쿼리의 결과 중 제한된 레코드를 데이터 테이블 유형으로 반환합니다.
 
    *
-  * @param sql 실행할 SQL
-  * @param limitRows 제한할 레코드 수량
-  */
+   * @param sql 실행할 SQL
+   * @param limitRows 제한할 레코드 수량
+   */
   ExecuteDataTableLimit(sql: string, limitRows: number): ScriptDataTable;
 
   /** 
    * 프로시저 실행 결과를 데이터 테이블 유형으로 반환합니다.
    *
-  * @param sql 실행할 SQL
-  * @param limitRows 제한할 레코드 수량
-  */
+   * @param sql 실행할 SQL
+   * @param limitRows 제한할 레코드 수량
+   */
   ExecuteProcedure(sql: string, limitRows: number): ScriptDataTable;
 
   /** 
@@ -145,93 +144,93 @@ export interface ScriptConnection{
    * 	con.DisConnect();
    * 	con = null;
    * ```
-  * @param sql 실행 쿼리
-  */
+   * @param sql 실행 쿼리
+   */
   ExecuteRecordSet(sql: string): ScriptRecordSet;
 
   /** 
    * Scalar 형식의 쿼리를 실행한 결과를 반환합니다. (E.g. select count(*) from table)
    *
-  * @param sql 실행 쿼리
-  */
+   * @param sql 실행 쿼리
+   */
   ExecuteScalar(sql: string): number;
 
   /** 
    * 입력/수정/삭제 쿼리를 실행합니다.
    *
-  * @param sql 실행 쿼리
-  */
+   * @param sql 실행 쿼리
+   */
   ExecuteUpdate(sql: string): number;
 
   /** 
    * 입력/수정/삭제 쿼리를 실행합니다. {@link ScriptPreparedStatement}의 바인딩 기능을 사용합니다.
    *
-  * @param table 테이블 객체
-  * @param row 대상 레코드
-  * @param tableName 대상 테이블 명
-  * @param useStatement 바인딩 사용 여부
-  */
+   * @param table 테이블 객체
+   * @param row 대상 레코드
+   * @param tableName 대상 테이블 명
+   * @param useStatement 바인딩 사용 여부
+   */
   ExecuteUpdateRow(table: ScriptDataTable, row: ScriptDataRow, tableName: string, useStatement: boolean): number;
 
   /** 
    * JDBC의 CallableStatement 객체를 생성 반환합니다(Procedure 사용할 경우)
    *
-  * @param sql 실행 쿼리
-  */
+   * @param sql 실행 쿼리
+   */
   PrepareCall(sql: string): ScrpitCallableStatement;
 
   /** 
    * JDBC의 CallableStatement 객체를 생성 반환합니다(Procedure 사용할 경우)
    *
-  * @param sql 실행 쿼리
-  * @param useName 쿼리 변수명 사용 여부
-  */
+   * @param sql 실행 쿼리
+   * @param useName 쿼리 변수명 사용 여부
+   */
   PrepareCall(sql: string, useName: boolean): ScrpitCallableStatement;
 
   /** 
    * JDBC의 PreparedStatement 객체를 생성 후 반환합니다.
    *
-  * @param sql 실행 쿼리
-  */
+   * @param sql 실행 쿼리
+   */
   PreparedStatement(sql: string): ScriptPreparedStatement;
 
   /** 
    * JDBC의 PreparedStatement 객체를 생성 후 반환합니다.
    *
-  * @param sql 실행 쿼리
-  * @param useName 쿼리 변수명 사용 여부
-  */
+   * @param sql 실행 쿼리
+   * @param useName 쿼리 변수명 사용 여부
+   */
   PreparedStatement(sql: string, useName: boolean): ScriptPreparedStatement;
 
   /** 
    * 트랜잭션을 롤백합니다.
    *
-  */
+   */
   RollBackTransaction(): boolean;
 
   /** 
    * 쿼리를 실행하기 위한 Statement 객체를 생성합니다.
    *
-  */
+   */
   createStatement(): ScriptPreparedStatement;
 
   /** 
    * 데이터베이스 연결의 카탈로그 정보를 반환합니다.
    *
-  */
+   */
   getCatalog(): string;
 
   /** 
    * 현재 연결된 데이터베이스의 DbType를 반환합니다.
    *
-  */
+   */
   getDbType(): number;
 
   /** 
    * 데이터베이스 연결의 카탈로그 정보를 설정합니다.
    *
-  * @param catalogName 카탈로그 이름
-  */
+   * @param catalogName 카탈로그 이름
+   */
   setCatalog(catalogName: string): void;
 
 }

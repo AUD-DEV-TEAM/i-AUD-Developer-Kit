@@ -1,7 +1,7 @@
 /**
-* TreeCell 선택 영역
-* @enum
-*/
+ * TreeCell 선택 영역
+ * @enum
+ */
 export enum enTreeCellArea{
 
   /** Normal */

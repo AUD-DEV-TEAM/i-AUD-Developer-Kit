@@ -1,7 +1,7 @@
 /**
-* 내보내기 유형
-* @enum
-*/
+ * 내보내기 유형
+ * @enum
+ */
 export enum enExportType{
 
   /** CSV */
@@ -33,5 +33,10 @@ export enum enExportType{
 
   /** Excel 2003 */
   "XLS" = 9,
+
+  /** 
+   * HWPX (※ i-AUD App version.7.0.600.0-202603241800 초과)
+   * 
+   */  "HWPX" = 10,
 
 }

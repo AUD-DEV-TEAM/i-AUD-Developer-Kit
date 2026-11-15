@@ -1,7 +1,7 @@
 /**
-* enLineDashType
-* @enum
-*/
+ * enLineDashType
+ * @enum
+ */
 export enum enLineDashType{
 
   /** 긴 파선-점선-점선 */

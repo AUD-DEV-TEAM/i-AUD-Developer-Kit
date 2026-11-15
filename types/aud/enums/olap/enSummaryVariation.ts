@@ -1,7 +1,7 @@
 /**
-* i-OLAP 2차 집계 방식
-* @enum
-*/
+ * i-OLAP 2차 집계 방식
+ * @enum
+ */
 export enum enSummaryVariation{
 
   /** None */

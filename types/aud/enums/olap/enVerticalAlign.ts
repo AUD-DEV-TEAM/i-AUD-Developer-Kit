@@ -1,7 +1,7 @@
 /**
-* i-OLAP 세로 정렬 방식
-* @enum
-*/
+ * i-OLAP 세로 정렬 방식
+ * @enum
+ */
 export enum enVerticalAlign{
 
   /** Top */

@@ -1,7 +1,7 @@
 /**
-* 필터 조건 operator 유형
-* @enum
-*/
+ * 필터 조건 operator 유형
+ * @enum
+ */
 export enum enMetaConditionOperator{
 
   /** opEqual */

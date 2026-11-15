@@ -1,5 +1,5 @@
-import { DataRow } from "../../../aud/data/DataRow";
-import { enCheckBoxValueType } from "../../../aud/enums/grid/enCheckBoxValueType";
+import { DataRow } from "@AUD_CLIENT/data/DataRow";
+import { enCheckBoxValueType } from "@AUD_CLIENT/enums/grid/enCheckBoxValueType";
 /**
  * 트리 그리드의 트리 부분 레코드에 대한 정보를 제공합니다.
  */

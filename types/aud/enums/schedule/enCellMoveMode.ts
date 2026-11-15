@@ -1,7 +1,7 @@
 /**
-* 행열 축 유형
-* @enum
-*/
+ * 행열 축 유형
+ * @enum
+ */
 export enum enCellMoveMode{
 
   /** 새로운 줄에 생성 */

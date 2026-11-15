@@ -1,7 +1,7 @@
-import { Control } from "../../aud/control/Control";
-import { TabItem } from "../../aud/control/tabs/TabItem";
-import { NamedDictionary } from "../../aud/data/NamedDictionary";
-import { ContextMenu } from "../../aud/control/ContextMenu";
+import { Control } from "@AUD_CLIENT/control/Control";
+import { TabItem } from "@AUD_CLIENT/control/tabs/TabItem";
+import { NamedDictionary } from "@AUD_CLIENT/data/NamedDictionary";
+import { ContextMenu } from "@AUD_CLIENT/control/ContextMenu";
 /**
  * 탭 컨트롤로 다양한 종류의 컨트롤을 탭 아이템별로 묶을 수 있습니다.
  */
@@ -30,27 +30,53 @@ export interface Tab extends Control {
   /**
    * 탭 아이템을 추가합니다. 기존에 존재하는 탭 아이템 이름의 경우 추가하지 않고 기존 탭 아이템을 반환합니다.
    *
+   * @example
+   * ```js
+   * var newTabItem = Tab.AddTabItem("Tab" + Matrix.getUniqueKey(""));
+   * if(!newTabItem) return; // 정상적으로 탭 아이템이 만들어지지 않았으면 return
+   * Tab.UpdateTabItem(newTabItem.Name);
+   * ```
    * @param name 탭 아이템 이름
-   * @hidden
-   * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
    */
   AddTabItem(name: string): TabItem;
 
   /**
    * 탭 아이템을 삭제합니다.
    *
+   * @example
+   * ```js
+   * var cnt = Tab.TabItems.Count();
+   * var lastIdx = cnt - 1;
+   * if(lastIdx == Tab.ActiveTabItemIndex){
+   *     Matrix.Alert("활성화된 탭 아이템은 지울 수 없습니다. 활성화 탭 아이템을 변경해주세요.");
+   *     return;
+   * }
+   * if(cnt > 2) { // 탭 아이템은 2개 이상 유지
+   *     var lastTabItem = Tab.TabItems.GetByIndex(lastIdx);
+   *     if(lastTabItem) Tab.DeleteTabItem(lastTabItem.Name);
+   * }
+   * ```
    * @param name 탭 아이템 이름
-   * @hidden
-   * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
    */
   DeleteTabItem(name: string): void;
 
   /**
    * 탭 아이템을 삭제합니다.
    *
+   * @example
+   * ```js
+   * var cnt = Tab.TabItems.Count();
+   * var lastIdx = cnt - 1;
+   * if(lastIdx == Tab.ActiveTabItemIndex){
+   *     Matrix.Alert("활성화된 탭 아이템은 지울 수 없습니다. 활성화 탭 아이템을 변경해주세요.");
+   *     return;
+   * }
+   * if(cnt > 2) { // 탭 아이템은 2개 이상 유지
+   *     var lastTabItem = Tab.TabItems.GetByIndex(lastIdx);
+   *     if(lastTabItem) Tab.DeleteTabItem(lastTabItem);
+   * }
+   * ```
    * @param tabItem 탭 아이템 객체
-   * @hidden
-   * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
    */
   DeleteTabItem(tabItem: TabItem): void;
 
@@ -80,18 +106,30 @@ export interface Tab extends Control {
   /**
    * 탭 아이템 정보를 반영하여 다시 그립니다. 탭 아이템 내 컨트롤 모두가 업데이트됩니다.
    *
+   * @example
+   * ```js
+   * var tab = Matrix.getObject('TAB_MAIN');
+   * var item = tab.TabItems.Get('Dashboard');
+   * item.Text = '대시보드 (' + rowCount + ')'; // rowCount: 탭 내 그리드의 row 개수
+   * item.Tooltip = '마지막 갱신: ' + Matrix.GetDate().ToString('yyyy-MM-dd');
+   * tab.UpdateTabItem(item); // 객체로 전달
+   * ```
    * @param tabItem 탭 아이템 객체
-   * @hidden
-   * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
    */
   UpdateTabItem(tabItem: TabItem): void;
 
   /**
    * 탭 아이템 정보를 반영하여 다시 그립니다. 탭 아이템 내 컨트롤 모두가 업데이트됩니다.
    *
+   * @example
+   * ```js
+   * var tab = Matrix.getObject('TAB_MAIN');
+   * var item = tab.TabItems.Get('Dashboard');
+   * item.Text = '대시보드 (' + rowCount + ')'; // rowCount: 탭 내 그리드의 row 개수
+   * item.Tooltip = '마지막 갱신: ' + Matrix.GetDate().ToString('yyyy-MM-dd');
+   * tab.UpdateTabItem(item.Name); // 이름으로 전달
+   * ```
    * @param name 탭 아이템 이름
-   * @hidden
-   * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
    */
   UpdateTabItem(name: string): void;
 
@@ -99,9 +137,6 @@ export interface Tab extends Control {
    * @event
    *
    * 현재 활성화된 탭이 변경될 때 발생합니다.
-   *
-   * @param sender 이벤트가 발생한 탭 컨트롤
-   * @param args 이벤트 인자
    *
    * @example
    * ```js
@@ -122,6 +157,9 @@ export interface Tab extends Control {
    *     }
    * }
    * ```
+   * 
+   * @param sender 이벤트가 발생한 탭 컨트롤
+   * @param args 이벤트 인자
    *
    * Target : {@link Tab}
    */
@@ -139,6 +177,14 @@ export interface Tab extends Control {
        * 활성화된 탭의 인덱스
        */
       TabIndex: number
+      /**
+       * 이전 활성화된 탭의 현재 이름
+       */
+      PrevTabName: string
+      /**
+       * 이전 활성화된 탭의 현재 인덱스
+       */
+      PrevTabIndex: number      
     }
   ) => void;
 
@@ -147,10 +193,7 @@ export interface Tab extends Control {
    * @event
    *
    * 컨텍스트 메뉴가 열리기 전에 발생합니다.
-   *
-   * @param sender 이벤트가 발생한 탭 컨트롤
-   * @param args 이벤트 인자
-   *
+   * 
    * @example
    * ```js
    * var Tab = Matrix.getObject('Tab');
@@ -167,6 +210,9 @@ export interface Tab extends Control {
    *     }
    * }
    * ```
+   *
+   * @param sender 이벤트가 발생한 탭 컨트롤
+   * @param args 이벤트 인자
    *
    * Target : {@link Tab}
    */

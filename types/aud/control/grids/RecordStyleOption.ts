@@ -1,4 +1,4 @@
-import { Color } from "../../../aud/drawing/Color";
+import { Color } from "@AUD_CLIENT/drawing/Color";
 /**
  * DataGrid/TreeGrid 레코드 스타일 옵션
  */

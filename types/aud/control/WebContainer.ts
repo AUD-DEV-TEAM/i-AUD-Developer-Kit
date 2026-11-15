@@ -1,4 +1,4 @@
-import { Control } from "../../aud/control/Control";
+import { Control } from "@AUD_CLIENT/control/Control";
 /**
  * HTML, JSP 등의 웹페이지를 담을 수 있는 컨트롤입니다.
  */

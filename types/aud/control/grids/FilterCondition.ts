@@ -1,4 +1,4 @@
-import { enGridFilterType } from "../../../aud/enums/grid/enGridFilterType";
+import { enGridFilterType } from "@AUD_CLIENT/enums/grid/enGridFilterType";
 /**
  * 그리드의 필터를 설정해주는 클래스
  */

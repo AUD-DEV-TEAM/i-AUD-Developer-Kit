@@ -1,7 +1,7 @@
 /**
-* 키 코드 유형
-* @enum
-*/
+ * 키 코드 유형
+ * @enum
+ */
 export enum enKeyCodeType{
 
   /** C */

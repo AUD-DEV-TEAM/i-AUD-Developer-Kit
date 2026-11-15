@@ -1,7 +1,7 @@
 /**
-* 새로고침 유형
-* @enum
-*/
+ * 새로고침 유형
+ * @enum
+ */
 export enum enRefreshType{
 
   /** None */

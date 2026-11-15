@@ -1,6 +1,6 @@
-import { Control } from "../../aud/control/Control";
-import { enInputType } from "../../aud/enums/comm/enInputType";
-import { Event } from "../../aud/data/Event";
+import { Control } from "@AUD_CLIENT/control/Control";
+import { enInputType } from "@AUD_CLIENT/enums/comm/enInputType";
+import { Event } from "@AUD_CLIENT/data/Event";
 /**
  * 텍스트박스 컨트롤입니다.
  *
@@ -140,9 +140,6 @@ export interface TextBox extends Control {
    *
    * 텍스트박스 컨트롤의 키를 누르는 동안 발생합니다.
    *
-   * @param sender 이벤트가 발생한 텍스트박스 컨트롤
-   * @param args 이벤트 인자
-   *
    * @example
    * ```js
    * // 텍스트박스에 Enter 입력 시 조회하기
@@ -153,6 +150,9 @@ export interface TextBox extends Control {
    *     }
    * };
    * ```
+   * 
+   * @param sender 이벤트가 발생한 텍스트박스 컨트롤
+   * @param args 이벤트 인자
    *
    * Target : {@link TextBox}
    */

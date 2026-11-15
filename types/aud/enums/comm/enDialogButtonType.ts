@@ -1,7 +1,7 @@
 /**
-* 버튼 유형
-* @enum
-*/
+ * 버튼 유형
+ * @enum
+ */
 export enum enDialogButtonType{
 
   /** OK */

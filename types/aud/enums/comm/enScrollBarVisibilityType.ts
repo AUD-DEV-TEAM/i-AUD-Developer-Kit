@@ -1,7 +1,7 @@
 /**
-* 스크롤바 보기 유형
-* @enum
-*/
+ * 스크롤바 보기 유형
+ * @enum
+ */
 export enum enScrollBarVisibilityType{
 
   /** Auto */

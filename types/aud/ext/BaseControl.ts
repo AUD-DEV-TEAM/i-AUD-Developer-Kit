@@ -1,4 +1,4 @@
-import { ContextMenu } from "../../aud/control/ContextMenu";
+import { ContextMenu } from "@AUD_CLIENT/control/ContextMenu";
 
 /**
  * Base 컨트롤 - HTML과 CSS로 제작 가능한 사용자 정의 컨트롤입니다.
@@ -95,7 +95,7 @@ export interface BaseControl {
    * };
    * ```
    */
-  OnContextMenuOpening: ((control: BaseControl, args: { Id: string; Menu: ContextMenu }) => void) | null;
+  OnContextMenuOpening: ((control: BaseControl, args: { Id: string; Menu: ContextMenu, Event:MouseEvent, Handled:boolean }) => void) | null;
 
   /**
    * 컨트롤의 크기를 재조정합니다. Width, Height 속성 변경 후 호출하면 반영됩니다.
@@ -139,7 +139,7 @@ export interface BaseControl {
 
   /**
    * 컨트롤에 CSS 스타일을 추가합니다.
-   * {@code <style>} 태그를 생성하여 {@code <head>}에 삽입하며, 컨트롤 Dispose 시 자동 제거됩니다.
+   * `<style>` 태그를 생성하여 `<head>` 태그에 삽입하며, 컨트롤 Dispose 시 자동 제거됩니다.
    *
    * @example
    * ```ts

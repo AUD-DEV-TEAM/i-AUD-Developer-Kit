@@ -1,7 +1,7 @@
 /**
-* 요일 구분
-* @enum
-*/
+ * 요일 구분
+ * @enum
+ */
 export enum DayOfWeek{
 
   /** 일요일 */

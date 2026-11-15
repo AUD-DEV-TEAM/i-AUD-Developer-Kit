@@ -1,6 +1,7 @@
 /**
-* MetaDataSource
-*/
+ * MetaDataSource
+ * @internal
+ */
 export interface MetaDataSource{
 
 }

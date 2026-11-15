@@ -1,7 +1,7 @@
 /**
-* Column 키 유형
-* @enum
-*/
+ * Column 키 유형
+ * @enum
+ */
 export enum enKeyType{
 
   /** None */

@@ -1,7 +1,7 @@
 /**
-* 스타일 타입(Skin: 0, BoxStyle: 1, Custom: 2)
-* @enum
-*/
+ * 스타일 타입(Skin: 0, BoxStyle: 1, Custom: 2)
+ * @enum
+ */
 export enum enPropStyleType{
 
   /** 스킨(테마) */

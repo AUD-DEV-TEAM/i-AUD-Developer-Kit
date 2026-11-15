@@ -1,4 +1,4 @@
-import { Control } from "../../aud/control/Control";
+import { Control } from "@AUD_CLIENT/control/Control";
 /**
  * 라디오 버튼 컨트롤입니다.
  *
@@ -18,52 +18,52 @@ export interface RadioButton extends Control{
 
   /**
    * 선택 여부를 가져오거나 설정합니다.
-  */
+   */
   Checked: boolean;
 
   /**
    * 선택된 상태의 값을 가져오거나 설정합니다.
-  */
+   */
   CheckedValue: string;
 
   /**
    * Radio 버튼 Element
-   * @hidden
+   * @internal
    * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
-  */
+   */
   ElementRadio: HTMLDivElement;
 
   /**
    * 그룹 이름을 가져오거나 설정합니다.
-  */
+   */
   GroupName: string;
 
   /**
    * 선택 여부를 가져오거나 설정합니다.
-  */
+   */
   IsChecked: boolean;
 
   /**
    * 다국어 코드를 가져오거나 설정합니다.
-  */
+   */
   LanguageCode: string;
 
   /**
    * 표시 텍스트를 가져오거나 설정합니다.
-  */
+   */
   Text: string;
 
   /**
    * 텍스트 위치를 가져오거나 설정합니다. (front, back)
-  */
+   */
   TextPosition: string;
 
   /**
    * 툴팁을 지정합니다.
    *
-   * @hidden
+   * @internal
    * @deprecated 신규 코드에서 사용 금지. 내부 API입니다.
-  */
+   */
   SetTooltip(): void;
 
   /**
@@ -95,19 +95,19 @@ export interface RadioButton extends Control{
   , args : {
     /**
      * 컨트롤 이름
-    */
+     */
     Id: string
     /**
      * 그룹 이름
-    */
+     */
     GroupName: string
     /**
      * 표시 텍스트
-    */
+     */
     Text: string
     /**
      * 체크 여부
-    */
+     */
     IsChecked: boolean
   }
   ) => void;

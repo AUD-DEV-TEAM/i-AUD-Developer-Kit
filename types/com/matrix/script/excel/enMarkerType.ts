@@ -1,7 +1,7 @@
 /**
-* enMarkerType
-* @enum
-*/
+ * enMarkerType
+ * @enum
+ */
 export enum enMarkerType{
 
   /** None */

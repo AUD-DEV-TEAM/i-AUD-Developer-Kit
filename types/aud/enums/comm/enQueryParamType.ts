@@ -1,7 +1,7 @@
 /**
-* 파라메터 데이터 유형
-* @enum
-*/
+ * 파라메터 데이터 유형
+ * @enum
+ */
 export enum enQueryParamType{
 
   /** 숫자형 */

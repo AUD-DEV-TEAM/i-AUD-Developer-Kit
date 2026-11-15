@@ -1,7 +1,7 @@
 /**
-* 레포트 유형
-* @enum
-*/
+ * 레포트 유형
+ * @enum
+ */
 export enum enReportType{
 
   /** List */

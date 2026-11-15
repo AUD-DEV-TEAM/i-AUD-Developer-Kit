@@ -1,7 +1,7 @@
 /**
-* Export 유형
-* @enum
-*/
+ * Export 유형
+ * @enum
+ */
 export enum enOlapExportsType{
 
   /** Excel */

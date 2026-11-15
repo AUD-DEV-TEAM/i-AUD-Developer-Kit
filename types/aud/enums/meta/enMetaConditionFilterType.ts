@@ -1,7 +1,7 @@
 /**
-* 조회 조건 입력 유형
-* @enum
-*/
+ * 조회 조건 입력 유형
+ * @enum
+ */
 export enum enMetaConditionFilterType{
 
   /** vldNullable */

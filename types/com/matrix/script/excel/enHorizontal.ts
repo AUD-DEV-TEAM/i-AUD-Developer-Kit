@@ -1,7 +1,7 @@
 /**
-* enHorizontal
-* @enum
-*/
+ * enHorizontal
+ * @enum
+ */
 export enum enHorizontal{
 
   /** left */

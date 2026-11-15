@@ -1,7 +1,7 @@
 /**
-* 멀티 콤보 보기 유형
-* @enum
-*/
+ * 멀티 콤보 보기 유형
+ * @enum
+ */
 export enum enDisplayType{
 
   /** PopUpview */

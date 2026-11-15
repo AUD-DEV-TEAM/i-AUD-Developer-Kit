@@ -1,7 +1,7 @@
 /**
-* 차트 계열 유형
-* @enum
-*/
+ * 차트 계열 유형
+ * @enum
+ */
 export enum enChartType{
 
   /** Chart-묶은 가로 막대형 */

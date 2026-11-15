@@ -1,7 +1,7 @@
 /**
-* i-OLAP 필드의 카테고리 구분
-* @enum
-*/
+ * i-OLAP 필드의 카테고리 구분
+ * @enum
+ */
 export enum enCategory{
 
   /** Default */
