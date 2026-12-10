@@ -256,6 +256,12 @@ export interface iGrid extends Control{
   getExcelExportType(): string;
 
   /**
+   * HTML 내보내기 시 엑셀 차트의 출력 방식을 반환합니다. (`0`: 이미지, `1`: 스크립트 차트)
+   *
+   */
+  getHtmlChartMode(): number;
+
+  /**
    * 특정 주소의 셀을 반환합니다.
    *
    * @param rangeName 주소 값 (예: A1)
@@ -299,6 +305,29 @@ export interface iGrid extends Control{
    * @param type 내보내기 방식 (Default, AllSheets, AllSheetsWithoutAUDFunction)
    */
   setExcelExportType(type: string): void;
+
+  /**
+   * HTML 내보내기 시 엑셀 차트의 출력 방식을 설정합니다.
+   *
+   * - `0`: 이미지 (기본값). 엑셀 차트를 화면에서 만든 이미지로 출력합니다.
+   * - `1`: 스크립트 차트. 엑셀 차트를 이미지 대신 동작하는 차트(툴팁, 범례 클릭)로 출력합니다. 차트 라이브러리(Apache ECharts)를 HTML 파일 안에 넣으므로 파일 하나로 동작하며, 파일 크기는 약 1.1MB 늘어납니다.
+   *
+   * `0`, `1` 이외의 값은 `0`으로 처리합니다. HTML 이외의 형식으로 내보낼 때는 적용되지 않습니다.
+   *
+   * @param mode 차트 출력 방식 (`0`: 이미지, `1`: 스크립트 차트)
+   *
+   * @example
+   * ```js
+   * var mx = Matrix.getObject("MXGrid1");
+   * // 엑셀 차트를 동작하는 차트로 출력
+   * mx.setHtmlChartMode(1);
+   * // 8: HTML
+   * mx.ExportServiceCall(8, function (p) {
+   *     Matrix.DownloadFile(p.FolderName, p.FileName, "report.htm", true);
+   * });
+   * ```
+   */
+  setHtmlChartMode(mode: number): void;
 
   /**
    * @event

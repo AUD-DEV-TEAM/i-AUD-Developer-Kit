@@ -22,7 +22,7 @@ import { Chart } from "@AUD_CLIENT/control/Chart";
  *     // 보조 데이터로 차트 등록
  *     chat.setChart(Matrix.getObject("chartSales") as Chart);
  *     // LLM 프로필 지정
- *     chat.setLLMName("GPT_OSS_120B");
+ *     chat.setLLMName("DATA_COPILOT");
  * };
  * ```
  */
