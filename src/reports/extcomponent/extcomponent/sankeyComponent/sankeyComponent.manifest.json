@@ -7,7 +7,7 @@
         "<path d='M2 18h4c4 0 4-6 8-6h8'/>",
         "</svg>"
     ],
-    "version": 1,
+    "version": 2,
     "category": "Chart",
     "description": "Sankey(흐름) 차트 컴포넌트. ECharts 기반. setGrid()로 DataGrid를 연결하면 SOURCE→TARGET→VALUE 기반 흐름도를 자동 렌더링합니다.",
     "className": "SankeyComponent",
@@ -29,15 +29,17 @@
         { "name": "FontSize", "type": "Number", "group": "Style", "default": 12, "description": "라벨 글꼴 크기(px)" },
         { "name": "Title", "type": "Text", "group": "Display", "default": "", "description": "차트 제목" },
         { "name": "BackgroundColor", "type": "Color", "group": "Style", "default": "#ffffff", "description": "배경색" },
+        { "name": "Colors", "type": "Text", "group": "Style", "default": "", "description": "색 목록(세미콜론 구분, 예: #20558A;#6F99E9) — 비우면 기본 색" },
+        { "name": "UseThousandSep", "type": "Boolean", "group": "Display", "default": false, "description": "툴팁 값의 천 단위 콤마 표시 여부" },
         { "name": "AnimationDuration", "type": "Number", "group": "Animation", "default": 800, "description": "애니메이션 시간(ms)" }
     ],
 
     "sample": [
         "// DataGrid 바인딩 (권장)",
-        "let grd = Matrix.getObject(\"DataGrid1\") as DataGrid;",
-        "let ec = Matrix.getObject(\"ExternalComponent1\") as any;",
+        "var grd = Matrix.getObject(\"DataGrid1\");",
+        "var ec = Matrix.getObject(\"ExternalComponent1\");",
         "ec.OnComponentReady = function() {",
-        "    let model = ec.getModel();",
+        "    var model = ec.getModel();",
         "    model.setConfig({",
         "        SourceField: 'SOURCE',",
         "        TargetField: 'TARGET',",

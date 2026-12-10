@@ -116,7 +116,7 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
         private _loadFromGrid(): void {
             if (!this.grid || !this.chart) return;
             var rowCount: number = this.grid.GetRowCount();
-            if (rowCount === 0) return;
+            if (rowCount === 0) { this._clearChart(); return; }
 
             var idField: string = this.config.IdField || 'ID';
             var parentField: string = this.config.ParentIdField || 'PARENT_ID';
@@ -159,7 +159,7 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
         private _loadFromDataTable(dt: DataTable): void {
             if (!dt || !this.chart) return;
             var rowCount: number = dt.GetRowCount();
-            if (rowCount === 0) return;
+            if (rowCount === 0) { this._clearChart(); return; }
 
             var idField: string = this.config.IdField || 'ID';
             var parentField: string = this.config.ParentIdField || 'PARENT_ID';
@@ -195,6 +195,25 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
             this._renderChart(roots);
         }
 
+        /** 조회 결과가 없을 때 — 앞서 그린 그림을 지운다 (남겨 두면 이전 조회 값이 현재 값처럼 보인다) */
+        private _clearChart(): void {
+            if (this.chart) this.chart.clear();
+        }
+
+        /** 색 목록 옵션 (예: "#20558A;#6F99E9") — 비어 있으면 null (기본 색을 쓴다) */
+        private _colors(): string[] | null {
+            const list: string[] = String(this.config.Colors || '').split(/[;,]/).map(function (c: string) { return c.trim(); }).filter(function (c: string) { return c !== ''; });
+            return list.length > 0 ? list : null;
+        }
+
+        /** 툴팁 값 — UseThousandSep 이면 천 단위 콤마 (소수는 둘째 자리까지) */
+        private _valueText(value: any): string {
+            if (this.config.UseThousandSep !== true || typeof value !== 'number' || isNaN(value)) return String(value);
+            const parts: string[] = String(Math.round(value * 100) / 100).split('.');
+            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            return parts.join('.');
+        }
+
         /** 부모 노드의 value가 0이면 자식 합산 (재귀) */
         private _calcParentValues(nodes: any[]): number {
             var total = 0;
@@ -219,6 +238,8 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
             var showLabel: boolean = this.config.ShowLabel !== false;
             var labelSize: number = this.config.FontSize || 11;
             var animDuration: number = this.config.AnimationDuration || 800;
+            var labelMinAngle: number = Number(this.config.LabelMinAngle) || 0;
+            var self = this;
 
             var option: any = {
                 tooltip: {
@@ -226,7 +247,7 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
                     formatter: function (params: any) {
                         var name = params.data.name || '';
                         var val = params.data.value || 0;
-                        return name + ': ' + val;
+                        return name + ': ' + self._valueText(val);
                     }
                 },
                 series: [{
@@ -238,7 +259,8 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
                     label: {
                         show: showLabel,
                         fontSize: labelSize,
-                        rotate: 'radial'
+                        rotate: 'radial',
+                        minAngle: labelMinAngle
                     },
                     itemStyle: {
                         borderRadius: 4,
@@ -249,6 +271,9 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
                     animationDurationUpdate: 750
                 }]
             };
+
+            var colors: string[] | null = this._colors();
+            if (colors) option.color = colors;
 
             if (this.config.Title) {
                 option.title = {

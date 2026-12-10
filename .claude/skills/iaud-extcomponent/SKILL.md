@@ -12,7 +12,7 @@ description: ExternalComponent 개발 가이드. 외부 JS 라이브러리(EChar
 ## 1. 개요 및 라이프사이클
 
 **ExternalComponent**는 i-AUD Platform의 플러그인 컴포넌트 시스템입니다.
-개발자는 **3개 파일**(`.ts`, `.css`, `.manifest`)을 만들어 서버에 업로드하면 됩니다.
+개발자는 **3개 파일**(`.ts`, `.css`, `.manifest.json`)을 만들어 서버에 업로드하면 됩니다.
 
 ```
 [보고서 로드]
@@ -51,7 +51,7 @@ src/reports/extcomponent/
 └── {name}Component/
     ├── {name}Component.ts                 # 컴포넌트 구현
     ├── {name}Component.css                # Shadow DOM 스타일
-    └── {name}Component.manifest           # 메타데이터 + 옵션
+    └── {name}Component.manifest.json      # 메타데이터 + 옵션
 
 src/reports/extcomponent_samples/          # 샘플 보고서
 └── {SampleName}/
@@ -68,7 +68,7 @@ src/reports/extcomponent_samples/          # 샘플 보고서
 /extention/AUD/extcomponent/
 ├── _catalog.json
 ├── lib/echarts.min.js, ...
-├── {name}Component.manifest               ← 개발: {name}Component/{name}Component.manifest
+├── {name}Component.manifest.json          ← 개발: {name}Component/{name}Component.manifest.json
 ├── {name}Component.js                     ← 개발: {name}Component/{name}Component.ts (tsc 빌드)
 └── {name}Component.css                    ← 개발: {name}Component/{name}Component.css
 ```
@@ -76,7 +76,7 @@ src/reports/extcomponent_samples/          # 샘플 보고서
 ### 배포 절차
 
 1. `npx tsc --noEmit` — 빌드 오류 없음 확인
-2. `.js`(빌드 결과), `.css`, `.manifest` → 서버 `/extention/AUD/extcomponent/`에 업로드
+2. `.js`(빌드 결과), `.css`, `.manifest.json` → 서버 `/extention/AUD/extcomponent/`에 업로드
 3. 의존 라이브러리(`lib/`)가 서버에 있는지 확인
 4. `_catalog.json`에 새 컴포넌트 항목 추가
 5. 기존 컴포넌트 수정 시 manifest `version` 번호 증가 (→ 브라우저 캐시 자동 무효화)
@@ -257,7 +257,9 @@ Shadow DOM 내부이므로 외부 CSS와 충돌 없음. `:host`로 컨테이너 
 
 ---
 
-## 4. Manifest 작성 (.manifest)
+## 4. Manifest 작성 (.manifest.json)
+
+> 파일명은 반드시 `{name}Component.manifest.json`입니다. `.manifest` 확장자는 MIME 타입이 등록되지 않은 WAS에서 서비스되지 않으므로 `.json`으로 끝나게 합니다. 런타임 로더도 `{componentId}.manifest.json`을 요청합니다.
 
 ```json
 {
@@ -301,7 +303,7 @@ Shadow DOM 내부이므로 외부 CSS와 충돌 없음. `:host`로 컨테이너 
 { "id": "myComponent", "name": "My Chart", "category": "Chart", "icon": "<svg>...</svg>" }
 ```
 
-`id`는 manifest 파일명 접두사 = 배포 경로의 파일명 접두사입니다.
+`id`는 manifest 파일명에서 `.manifest.json`을 뺀 접두사 = 배포 경로의 파일명 접두사입니다.
 
 ---
 
@@ -392,15 +394,15 @@ chkLabel.OnValueChange = ...;      // CheckBox, RadioButton (Changed 아님!)
 
 ### 새 컴포넌트 생성
 
-- [ ] `extcomponent/{name}Component/` 폴더 + `.ts`, `.css`, `.manifest` 3개 파일
+- [ ] `extcomponent/{name}Component/` 폴더 + `.ts`, `.css`, `.manifest.json` 3개 파일
 - [ ] `.ts`: IIFE 래핑, Create/Dispose/Resize 구현, `global.AUD.{ClassName}` 등록
-- [ ] `.manifest`: className이 `.ts`의 등록명과 일치, version 설정
+- [ ] `.manifest.json`: className이 `.ts`의 등록명과 일치, version 설정
 - [ ] `_catalog.json`에 항목 추가
 - [ ] `tsc --noEmit` 빌드 확인
 
 ### 서버 배포
 
-- [ ] `.js`(빌드), `.css`, `.manifest` → `/extention/AUD/extcomponent/`에 플랫 업로드
+- [ ] `.js`(빌드), `.css`, `.manifest.json` → `/extention/AUD/extcomponent/`에 플랫 업로드
 - [ ] 의존 라이브러리(`lib/`)가 서버에 있는지 확인
 - [ ] `_catalog.json` 갱신
 - [ ] 수정 시 manifest `version` 증가

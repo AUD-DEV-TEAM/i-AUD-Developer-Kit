@@ -2,6 +2,16 @@
     const global = (typeof window !== 'undefined' ? window : {}) as any;
     const echarts = global.echarts;
 
+    /** boolean / 'true' / 'false' / 숫자 문자열을 boolean 으로 변환 (null·undefined·'' 는 기본값) */
+    function parseBool(v: any, defaultValue: boolean): boolean {
+        if (v === null || v === undefined || v === '') return defaultValue;
+        if (typeof v === 'boolean') return v;
+        var s = String(v).trim().toLowerCase();
+        if (s === 'false' || s === '0' || s === 'no' || s === 'off') return false;
+        if (s === 'true' || s === '1' || s === 'yes' || s === 'on') return true;
+        return defaultValue;
+    }
+
     class HeatmapComponent {
         private container: HTMLDivElement | null = null;
         private chart: any = null;
@@ -178,7 +188,8 @@
             var title = this.config.Title || '';
             var minColor = this.config.MinColor || '#ffffff';
             var maxColor = this.config.MaxColor || '#304ffe';
-            var showLabel = this.config.ShowLabel !== false;
+            // ShowLabel: 설정창(ComboBox) 저장값은 'true'/'false' 문자열, 스크립트 setConfig 는 boolean 이 올 수 있다
+            var showLabel = parseBool(this.config.ShowLabel, true);
             var fontSize = Number(this.config.FontSize) || 12;
             var borderWidth = Number(this.config.BorderWidth) || 1;
             var borderColor = this.config.BorderColor || '#ffffff';

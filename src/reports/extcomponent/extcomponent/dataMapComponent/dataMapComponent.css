@@ -1,0 +1,393 @@
+:host {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* ── 테마 변수 ── */
+.dm-root {
+    --dm-text: #e2e8f0;
+    --dm-text-sub: #94a3b8;
+    --dm-surface: rgba(15, 23, 42, 0.78);
+    --dm-surface-solid: #0f172a;
+    --dm-border: rgba(148, 163, 184, 0.28);
+    --dm-hover: rgba(148, 163, 184, 0.14);
+    --dm-accent: #60a5fa;
+    --dm-input: rgba(2, 6, 23, 0.55);
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    /* text-align 은 Shadow DOM 밖(보고서 컨트롤)에서 상속된다 — 가운데 정렬이 넘어오지 않게 고정한다 */
+    text-align: left;
+    color: var(--dm-text);
+    font-family: "Pretendard", "Malgun Gothic", "맑은 고딕", "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.dm-root *,
+.dm-root *::before,
+.dm-root *::after {
+    box-sizing: border-box;
+}
+
+.dm-theme-dark {
+    background:
+        radial-gradient(1px 1px at 12% 22%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+        radial-gradient(1px 1px at 31% 71%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 54% 14%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+        radial-gradient(1px 1px at 68% 58%, rgba(255, 255, 255, 0.35) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 83% 31%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+        radial-gradient(1px 1px at 91% 82%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+        radial-gradient(1px 1px at 22% 88%, rgba(255, 255, 255, 0.35) 50%, transparent 51%),
+        radial-gradient(1px 1px at 45% 45%, rgba(255, 255, 255, 0.3) 50%, transparent 51%),
+        radial-gradient(60% 55% at 22% 18%, rgba(59, 130, 246, 0.2), transparent 70%),
+        radial-gradient(55% 50% at 82% 78%, rgba(168, 85, 247, 0.18), transparent 70%),
+        radial-gradient(45% 40% at 70% 15%, rgba(20, 184, 166, 0.1), transparent 70%),
+        linear-gradient(160deg, #070b1a 0%, #0b1020 45%, #110a24 100%);
+}
+
+.dm-theme-light {
+    --dm-text: #1e293b;
+    --dm-text-sub: #64748b;
+    --dm-surface: rgba(255, 255, 255, 0.88);
+    --dm-surface-solid: #ffffff;
+    --dm-border: rgba(100, 116, 139, 0.3);
+    --dm-hover: rgba(100, 116, 139, 0.12);
+    --dm-accent: #2563eb;
+    --dm-input: rgba(255, 255, 255, 0.9);
+    background:
+        radial-gradient(60% 55% at 20% 15%, rgba(59, 130, 246, 0.1), transparent 70%),
+        radial-gradient(55% 50% at 85% 80%, rgba(168, 85, 247, 0.08), transparent 70%),
+        linear-gradient(160deg, #f8fafc 0%, #ffffff 50%, #f5f3ff 100%);
+}
+
+.dm-chart {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ── 위쪽 도구 모음 ── */
+.dm-toolbar {
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px 6px 12px;
+    border: 1px solid var(--dm-border);
+    border-radius: 10px;
+    background: var(--dm-surface);
+    backdrop-filter: blur(8px);
+    max-width: calc(100% - 28px);
+}
+
+.dm-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+    padding-right: 4px;
+}
+
+.dm-search-input {
+    width: 210px;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--dm-border);
+    border-radius: 7px;
+    outline: none;
+    color: var(--dm-text);
+    background: var(--dm-input);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.dm-search-input::placeholder {
+    color: var(--dm-text-sub);
+}
+
+.dm-search-input:focus {
+    border-color: var(--dm-accent);
+}
+
+.dm-btn {
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--dm-border);
+    border-radius: 7px;
+    color: var(--dm-text);
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.dm-btn:hover {
+    background: var(--dm-hover);
+}
+
+.dm-stats {
+    position: absolute;
+    left: 16px;
+    top: 58px;
+    color: var(--dm-text-sub);
+    font-size: 11px;
+    pointer-events: none;
+}
+
+.dm-empty {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 40px 40px;
+    color: var(--dm-text-sub);
+    font-size: 13px;
+    text-align: center;
+    pointer-events: none;
+}
+
+/* ── 상세 패널 ── */
+.dm-panel {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: 320px;
+    max-width: calc(100% - 24px);
+    display: flex;
+    flex-direction: column;
+    padding: 12px 0 0;
+    border: 1px solid var(--dm-border);
+    border-radius: 12px;
+    background: var(--dm-surface);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateX(24px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.dm-panel.dm-open {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.dm-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px 0 14px;
+}
+
+.dm-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.dm-panel-close {
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 6px;
+    color: var(--dm-text-sub);
+    background: transparent;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.dm-panel-close:hover {
+    background: var(--dm-hover);
+    color: var(--dm-text);
+}
+
+.dm-panel-title {
+    padding: 8px 14px 0;
+    font-size: 15px;
+    font-weight: 700;
+    word-break: break-all;
+}
+
+.dm-panel-sub {
+    padding: 2px 14px 0;
+    color: var(--dm-text-sub);
+    font-size: 11px;
+    word-break: break-all;
+}
+
+.dm-panel-body {
+    flex: 1;
+    min-height: 0;
+    margin-top: 10px;
+    padding: 0 14px 14px;
+    overflow-y: auto;
+}
+
+.dm-panel-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dm-panel-body::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background: var(--dm-border);
+}
+
+.dm-section {
+    margin-top: 14px;
+}
+
+.dm-section-title {
+    margin-bottom: 6px;
+    color: var(--dm-text-sub);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.dm-text {
+    margin-top: 6px;
+    word-break: break-word;
+}
+
+.dm-pre {
+    white-space: pre-wrap;
+}
+
+.dm-note {
+    margin-top: 6px;
+    color: var(--dm-text-sub);
+    font-size: 11px;
+}
+
+.dm-back {
+    display: inline-block;
+    margin-bottom: 4px;
+    color: var(--dm-accent);
+    font-size: 11px;
+}
+
+.dm-click {
+    cursor: pointer;
+}
+
+.dm-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+}
+
+.dm-chip {
+    display: inline-block;
+    max-width: 100%;
+    padding: 1px 8px;
+    border: 1px solid var(--dm-border);
+    border-radius: 999px;
+    font-size: 11px;
+    word-break: break-all;
+}
+
+.dm-chip.dm-click:hover {
+    background: var(--dm-hover);
+}
+
+.dm-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 8px;
+    margin: 0 -8px;
+    border-radius: 8px;
+}
+
+.dm-row.dm-click:hover {
+    background: var(--dm-hover);
+}
+
+.dm-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 5px;
+    border-radius: 50%;
+}
+
+.dm-row-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.dm-row-title {
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.dm-row-desc {
+    color: var(--dm-text-sub);
+    font-size: 11px;
+    word-break: break-word;
+}
+
+.dm-row-meta {
+    width: 100%;
+    padding-left: 16px;
+    color: var(--dm-text-sub);
+    font-size: 11px;
+}
+
+.dm-row-text .dm-row-meta {
+    padding-left: 0;
+}
+
+.dm-hit {
+    color: var(--dm-text-sub);
+    font-size: 11px;
+    word-break: break-word;
+}
+
+.dm-hit-tag {
+    margin-right: 6px;
+    font-weight: 700;
+}
+
+.dm-action {
+    flex: none;
+    margin-top: 8px;
+    padding: 4px 10px;
+    border: 1px solid var(--dm-accent);
+    border-radius: 7px;
+    color: var(--dm-accent);
+    background: transparent;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dm-row .dm-action {
+    margin-top: 0;
+}
+
+.dm-action:hover {
+    color: #ffffff;
+    background: var(--dm-accent);
+}

@@ -9,7 +9,7 @@
         "<text x='17' y='20' font-size='8' fill='#9b59b6' stroke='none'>E</text>",
         "</svg>"
     ],
-    "version": 1,
+    "version": 2,
     "category": "Chart",
     "description": "워드 클라우드 컴포넌트. ECharts + echarts-wordcloud 플러그인 기반. setGrid()로 DataGrid를 연결하면 WORD/COUNT 기반 워드 클라우드를 자동 렌더링합니다.",
     "className": "WordCloudComponent",
@@ -31,15 +31,17 @@
         { "name": "MinRotation",  "type": "Number",   "group": "Style",     "default": -45,          "description": "최소 회전 각도" },
         { "name": "MaxRotation",  "type": "Number",   "group": "Style",     "default": 45,           "description": "최대 회전 각도" },
         { "name": "FontFamily",   "type": "Text",     "group": "Style",     "default": "sans-serif", "description": "글꼴" },
+        { "name": "Colors", "type": "Text", "group": "Style", "default": "", "description": "색 목록(세미콜론 구분, 예: #20558A;#6F99E9) — 비우면 기본 색" },
+        { "name": "UseThousandSep", "type": "Boolean", "group": "Display", "default": false, "description": "툴팁 값의 천 단위 콤마 표시 여부" },
         { "name": "Title",        "type": "Text",     "group": "Display",   "default": "",           "description": "차트 제목" }
     ],
 
     "sample": [
         "// DataGrid 바인딩 (권장)",
-        "let grd = Matrix.getObject(\"DataGrid1\") as DataGrid;",
-        "let ec = Matrix.getObject(\"ExternalComponent1\") as ExternalComponent;",
+        "var grd = Matrix.getObject(\"DataGrid1\");",
+        "var ec = Matrix.getObject(\"ExternalComponent1\");",
         "ec.OnComponentReady = function() {",
-        "    let model = ec.getModel();",
+        "    var model = ec.getModel();",
         "    model.setConfig({",
         "        WordField: 'WORD',",
         "        CountField: 'COUNT',",

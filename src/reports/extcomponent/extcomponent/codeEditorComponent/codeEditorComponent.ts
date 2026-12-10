@@ -4,37 +4,90 @@ import { DataSet } from "@AUD_CLIENT/data/DataSet";
     'use strict';
 
     interface SyntaxRules {
-        keywords: RegExp | null;
-        strings: RegExp | null;
-        comments: RegExp | null;
-        numbers: RegExp | null;
+        keywordMap: Record<string, boolean>;
+        keywordsCaseSensitive: boolean;
+        lineComment: string | null;
+        blockOpen: string | null;
+        blockClose: string | null;
+        stringQuotes: string;
+        tripleQuotes: boolean;
+        jsonKeyOnly: boolean;
     }
+
+    function buildKeywordMap(words: string[]): Record<string, boolean> {
+        const map: Record<string, boolean> = {};
+        for (let i = 0; i < words.length; i++) { map[words[i]] = true; }
+        return map;
+    }
+
+    const JS_KEYWORDS: string[] = [
+        'var', 'let', 'const', 'function', 'return', 'if', 'else', 'for', 'while', 'do',
+        'switch', 'case', 'break', 'continue', 'new', 'this', 'typeof', 'instanceof',
+        'try', 'catch', 'finally', 'throw', 'class', 'extends', 'import', 'export',
+        'default', 'from', 'async', 'await', 'yield', 'null', 'undefined', 'true',
+        'false', 'void', 'delete', 'in', 'of'
+    ];
+
+    const SQL_KEYWORDS: string[] = [
+        'SELECT', 'FROM', 'WHERE', 'AND', 'OR', 'NOT', 'IN', 'IS', 'NULL', 'INSERT',
+        'INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE', 'CREATE', 'ALTER', 'DROP', 'TABLE',
+        'INDEX', 'JOIN', 'LEFT', 'RIGHT', 'INNER', 'OUTER', 'ON', 'AS', 'ORDER', 'BY',
+        'GROUP', 'HAVING', 'UNION', 'ALL', 'DISTINCT', 'TOP', 'LIMIT', 'OFFSET',
+        'BETWEEN', 'LIKE', 'EXISTS', 'CASE', 'WHEN', 'THEN', 'ELSE', 'END', 'COUNT',
+        'SUM', 'AVG', 'MAX', 'MIN', 'COALESCE', 'ISNULL', 'CAST', 'CONVERT', 'DECLARE',
+        'BEGIN', 'COMMIT', 'ROLLBACK', 'EXEC', 'EXECUTE', 'PROCEDURE', 'VIEW'
+    ];
+
+    const JSON_KEYWORDS: string[] = ['true', 'false', 'null'];
+
+    const PY_KEYWORDS: string[] = [
+        'def', 'class', 'if', 'elif', 'else', 'for', 'while', 'return', 'import',
+        'from', 'as', 'try', 'except', 'finally', 'raise', 'with', 'yield', 'lambda',
+        'pass', 'break', 'continue', 'and', 'or', 'not', 'in', 'is', 'None', 'True',
+        'False', 'self', 'print', 'global', 'nonlocal', 'assert', 'del'
+    ];
 
     const KEYWORDS: Record<string, SyntaxRules | null> = {
         'javascript': {
-            keywords: /\b(var|let|const|function|return|if|else|for|while|do|switch|case|break|continue|new|this|typeof|instanceof|try|catch|finally|throw|class|extends|import|export|default|from|async|await|yield|null|undefined|true|false|void|delete|in|of)\b/g,
-            strings: /(["'`])(?:(?=(\\?))\2.)*?\1/g,
-            comments: /(\/\/.*$|\/\*[\s\S]*?\*\/)/gm,
-            numbers: /\b(\d+\.?\d*)\b/g
+            keywordMap: buildKeywordMap(JS_KEYWORDS),
+            keywordsCaseSensitive: true,
+            lineComment: '//',
+            blockOpen: '/*',
+            blockClose: '*/',
+            stringQuotes: '"\'`',
+            tripleQuotes: false,
+            jsonKeyOnly: false
         },
         'typescript': null,
         'sql': {
-            keywords: /\b(SELECT|FROM|WHERE|AND|OR|NOT|IN|IS|NULL|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TABLE|INDEX|JOIN|LEFT|RIGHT|INNER|OUTER|ON|AS|ORDER|BY|GROUP|HAVING|UNION|ALL|DISTINCT|TOP|LIMIT|OFFSET|BETWEEN|LIKE|EXISTS|CASE|WHEN|THEN|ELSE|END|COUNT|SUM|AVG|MAX|MIN|COALESCE|ISNULL|CAST|CONVERT|DECLARE|BEGIN|COMMIT|ROLLBACK|EXEC|EXECUTE|PROCEDURE|VIEW)\b/gi,
-            strings: /('(?:[^'\\]|\\.)*')/g,
-            comments: /(--.*$|\/\*[\s\S]*?\*\/)/gm,
-            numbers: /\b(\d+\.?\d*)\b/g
+            keywordMap: buildKeywordMap(SQL_KEYWORDS),
+            keywordsCaseSensitive: false,
+            lineComment: '--',
+            blockOpen: '/*',
+            blockClose: '*/',
+            stringQuotes: "'",
+            tripleQuotes: false,
+            jsonKeyOnly: false
         },
         'json': {
-            keywords: /\b(true|false|null)\b/g,
-            strings: /("(?:[^"\\]|\\.)*")\s*(?=:)/g,
-            comments: null,
-            numbers: /\b(\d+\.?\d*)\b/g
+            keywordMap: buildKeywordMap(JSON_KEYWORDS),
+            keywordsCaseSensitive: true,
+            lineComment: null,
+            blockOpen: null,
+            blockClose: null,
+            stringQuotes: '"',
+            tripleQuotes: false,
+            jsonKeyOnly: true
         },
         'python': {
-            keywords: /\b(def|class|if|elif|else|for|while|return|import|from|as|try|except|finally|raise|with|yield|lambda|pass|break|continue|and|or|not|in|is|None|True|False|self|print|global|nonlocal|assert|del)\b/g,
-            strings: /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g,
-            comments: /(#.*$)/gm,
-            numbers: /\b(\d+\.?\d*)\b/g
+            keywordMap: buildKeywordMap(PY_KEYWORDS),
+            keywordsCaseSensitive: true,
+            lineComment: '#',
+            blockOpen: null,
+            blockClose: null,
+            stringQuotes: '"\'',
+            tripleQuotes: true,
+            jsonKeyOnly: false
         }
     };
     KEYWORDS['typescript'] = KEYWORDS['javascript'];
@@ -47,6 +100,7 @@ import { DataSet } from "@AUD_CLIENT/data/DataSet";
         private highlightEl: HTMLPreElement | null = null;
         private lineNumbersEl: HTMLDivElement | null = null;
         private codeValue: string = '';
+        private resizeObserver: ResizeObserver | null = null;
 
         Create(container: HTMLDivElement, config: any): void {
             this.container = container;
@@ -65,6 +119,10 @@ import { DataSet } from "@AUD_CLIENT/data/DataSet";
                 this.lineNumbersEl.className = 'code-line-numbers';
                 this.lineNumbersEl.textContent = '1';
                 this.wrapperEl.appendChild(this.lineNumbersEl);
+                const self0 = this;
+                this.lineNumbersEl.addEventListener('wheel', function (e: WheelEvent) {
+                    if (self0.textareaEl) { self0.textareaEl.scrollTop += e.deltaY; }
+                });
             }
 
             const editArea: HTMLDivElement = document.createElement('div');
@@ -93,6 +151,18 @@ import { DataSet } from "@AUD_CLIENT/data/DataSet";
             this.textareaEl.addEventListener('input', function () { self._onInput(); });
             this.textareaEl.addEventListener('scroll', function () { self._syncScroll(); });
             this.textareaEl.addEventListener('keydown', function (e: KeyboardEvent) { self._onKeyDown(e); });
+
+            /*
+             * 호스트가 팝업/탭처럼 처음엔 숨겨진 상태로 컴포넌트를 생성하는 경우(예: 비활성 Form 안의
+             * ExternalComponent), Create() 시점의 container 크기가 0이거나 실제 표시 크기와 다를 수 있고
+             * 이후 호스트가 Resize()를 다시 호출해 주지 않으면 wrapperEl이 그 크기로 굳어버려 내용이
+             * 화면보다 커도 스크롤 영역 자체가 어긋난다. ResizeObserver로 container의 실제 렌더 크기를
+             * 직접 관찰해 wrapperEl을 항상 맞춰준다.
+             */
+            if (typeof ResizeObserver !== 'undefined') {
+                this.resizeObserver = new ResizeObserver(function () { self._syncSize(); });
+                this.resizeObserver.observe(container);
+            }
         }
 
         Resize(width: number, height: number): void {
@@ -102,7 +172,17 @@ import { DataSet } from "@AUD_CLIENT/data/DataSet";
             }
         }
 
+        private _syncSize(): void {
+            if (!this.container || !this.wrapperEl) return;
+            const rect = this.container.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+                this.wrapperEl.style.width = rect.width + 'px';
+                this.wrapperEl.style.height = rect.height + 'px';
+            }
+        }
+
         Dispose(): void {
+            if (this.resizeObserver) { this.resizeObserver.disconnect(); this.resizeObserver = null; }
             if (this.container) { this.container.innerHTML = ''; }
             this.container = null;
             this.wrapperEl = null;
@@ -112,7 +192,7 @@ import { DataSet } from "@AUD_CLIENT/data/DataSet";
             this.codeValue = '';
         }
         ApplyDataSource(ds:DataSet):void{
-            
+
         }
         SetData(data: any): void {
             if (!data) return;
@@ -154,15 +234,26 @@ import { DataSet } from "@AUD_CLIENT/data/DataSet";
             if (this.textareaEl) { this.textareaEl.readOnly = readOnly; }
         }
 
+        /*
+         * \r\n(또는 단독 \r)이 codeValue에 그대로 남아있으면, 하이라이트 결과를 innerHTML로 주입할 때
+         * 브라우저의 HTML 입력 스트림 전처리 단계에서 <span> 안에 갇힌 \r가 \n으로 다시 변환되어
+         * 실제 줄바꿈(뒤따르는 진짜 \n)과 합쳐지지 않고 별도의 줄바꿈으로 렌더링된다. 그 결과 해당 줄이
+         * 화면에는 2줄로 보이는데 줄번호는 1개만 매겨져 있어, 그 아래 모든 줄번호가 밀려버린다.
+         * 소스를 저장하는 시점에 전부 \n으로 정규화해 이 문제를 원천 차단한다.
+         */
+        private _normalizeNewlines(text: string): string {
+            return text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        }
+
         private _setCode(code: string): void {
-            this.codeValue = code || '';
+            this.codeValue = this._normalizeNewlines(code || '');
             if (this.textareaEl) { this.textareaEl.value = this.codeValue; }
             this._highlight();
             this._updateLineNumbers();
         }
 
         private _onInput(): void {
-            this.codeValue = this.textareaEl!.value;
+            this.codeValue = this._normalizeNewlines(this.textareaEl!.value);
             this._highlight();
             this._updateLineNumbers();
         }
@@ -194,16 +285,122 @@ import { DataSet } from "@AUD_CLIENT/data/DataSet";
 
         private _highlight(): void {
             if (!this.highlightEl) return;
-            let code: string = this._escapeHtml(this.codeValue);
             const lang: string = (this.config.Language || 'text').toLowerCase();
+            this.highlightEl.innerHTML = this._tokenize(this.codeValue, lang) + '\n';
+        }
+
+        private _tokenize(code: string, lang: string): string {
             const rules: SyntaxRules | null | undefined = KEYWORDS[lang];
-            if (rules) {
-                if (rules.comments) { code = code.replace(rules.comments, '<span class="hl-comment">$1</span>'); }
-                if (rules.strings) { code = code.replace(rules.strings, '<span class="hl-string">$1</span>'); }
-                if (rules.keywords) { code = code.replace(rules.keywords, '<span class="hl-keyword">$1</span>'); }
-                if (rules.numbers) { code = code.replace(rules.numbers, '<span class="hl-number">$1</span>'); }
+            if (!rules) return this._escapeHtml(code);
+
+            let out: string = '';
+            const n: number = code.length;
+            let i: number = 0;
+
+            while (i < n) {
+                const ch: string = code.charAt(i);
+
+                if (rules.blockOpen && code.substring(i, i + rules.blockOpen.length) === rules.blockOpen) {
+                    const closeIdx: number = code.indexOf(rules.blockClose!, i + rules.blockOpen.length);
+                    const end: number = closeIdx < 0 ? n : closeIdx + rules.blockClose!.length;
+                    out += '<span class="hl-comment">' + this._escapeHtml(code.substring(i, end)) + '</span>';
+                    i = end;
+                    continue;
+                }
+
+                if (rules.lineComment && code.substring(i, i + rules.lineComment.length) === rules.lineComment) {
+                    const nl: number = code.indexOf('\n', i);
+                    const end: number = nl < 0 ? n : nl;
+                    out += '<span class="hl-comment">' + this._escapeHtml(code.substring(i, end)) + '</span>';
+                    i = end;
+                    continue;
+                }
+
+                if (rules.stringQuotes.indexOf(ch) >= 0) {
+                    const end: number = this._scanString(code, i, ch, rules.tripleQuotes);
+                    const text: string = code.substring(i, end);
+                    if (rules.jsonKeyOnly) {
+                        let k: number = end;
+                        while (k < n && (code.charAt(k) === ' ' || code.charAt(k) === '\t')) k++;
+                        if (code.charAt(k) === ':') {
+                            out += '<span class="hl-string">' + this._escapeHtml(text) + '</span>';
+                        } else {
+                            out += this._escapeHtml(text);
+                        }
+                    } else {
+                        out += '<span class="hl-string">' + this._escapeHtml(text) + '</span>';
+                    }
+                    i = end;
+                    continue;
+                }
+
+                if (ch >= '0' && ch <= '9') {
+                    let j: number = i;
+                    while (j < n) {
+                        const c: string = code.charAt(j);
+                        if ((c >= '0' && c <= '9') || c === '.') j++;
+                        else break;
+                    }
+                    out += '<span class="hl-number">' + this._escapeHtml(code.substring(i, j)) + '</span>';
+                    i = j;
+                    continue;
+                }
+
+                if (this._isWordStart(ch)) {
+                    let j: number = i;
+                    while (j < n && this._isWordPart(code.charAt(j))) j++;
+                    const word: string = code.substring(i, j);
+                    const lookupKey: string = rules.keywordsCaseSensitive ? word : word.toUpperCase();
+                    if (rules.keywordMap[lookupKey]) {
+                        out += '<span class="hl-keyword">' + this._escapeHtml(word) + '</span>';
+                    } else {
+                        out += this._escapeHtml(word);
+                    }
+                    i = j;
+                    continue;
+                }
+
+                out += this._escapeHtml(ch);
+                i++;
             }
-            this.highlightEl.innerHTML = code + '\n';
+
+            return out;
+        }
+
+        private _scanString(code: string, start: number, quote: string, supportsTriple: boolean): number {
+            const n: number = code.length;
+            if (supportsTriple && code.charAt(start + 1) === quote && code.charAt(start + 2) === quote) {
+                let j: number = start + 3;
+                while (j < n) {
+                    if (code.charAt(j) === quote && code.charAt(j + 1) === quote && code.charAt(j + 2) === quote) {
+                        return j + 3;
+                    }
+                    j++;
+                }
+                return n;
+            }
+            let j: number = start + 1;
+            while (j < n) {
+                const c: string = code.charAt(j);
+                if (c === '\\') { j += 2; continue; }
+                if (c === quote) { return j + 1; }
+                if (c === '\n' && quote !== '`') { return j; }
+                j++;
+            }
+            return n;
+        }
+
+        private _isWordStart(ch: string): boolean {
+            if (ch === '_') return true;
+            if (ch >= 'a' && ch <= 'z') return true;
+            if (ch >= 'A' && ch <= 'Z') return true;
+            return false;
+        }
+
+        private _isWordPart(ch: string): boolean {
+            if (this._isWordStart(ch)) return true;
+            if (ch >= '0' && ch <= '9') return true;
+            return false;
         }
 
         private _updateLineNumbers(): void {

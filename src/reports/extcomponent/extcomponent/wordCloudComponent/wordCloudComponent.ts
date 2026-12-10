@@ -119,15 +119,35 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
             return this.chart.getDataURL({ type: 'png', backgroundColor: '#fff' });
         }
 
+        /** 조회 결과가 없을 때 — 앞서 그린 그림을 지운다 (남겨 두면 이전 조회 값이 현재 값처럼 보인다) */
+        private _clearChart(): void {
+            if (this.chart) this.chart.clear();
+        }
+
+        /** 색 목록 옵션 (예: "#20558A;#6F99E9") — 비어 있으면 null (기본 색을 쓴다) */
+        private _colors(): string[] | null {
+            const list: string[] = String(this.config.Colors || '').split(/[;,]/).map(function (c: string) { return c.trim(); }).filter(function (c: string) { return c !== ''; });
+            return list.length > 0 ? list : null;
+        }
+
+        /** 툴팁 값 — UseThousandSep 이면 천 단위 콤마 (소수는 둘째 자리까지) */
+        private _valueText(value: any): string {
+            if (this.config.UseThousandSep !== true || typeof value !== 'number' || isNaN(value)) return String(value);
+            const parts: string[] = String(Math.round(value * 100) / 100).split('.');
+            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            return parts.join('.');
+        }
+
         /** 그리드의 Row 기준으로 워드 클라우드 데이터 구성 */
         private _loadFromGrid(): void {
             if (!this.grid || !this.chart) return;
             const rowCount: number = this.grid.GetRowCount();
-            if (rowCount === 0) return;
+            if (rowCount === 0) { this._clearChart(); return; }
 
             const wordField: string = this.config.WordField || 'WORD';
             const countField: string = this.config.CountField || 'COUNT';
 
+            const colors: string[] = this._colors() || COLORS;
             const data: Array<{ name: string, value: number, textStyle: { color: string } }> = [];
 
             for (let r = 0; r < rowCount; r++) {
@@ -139,7 +159,7 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
                     data.push({
                         name: word,
                         value: count,
-                        textStyle: { color: COLORS[r % COLORS.length] }
+                        textStyle: { color: colors[r % colors.length] }
                     });
                 }
             }
@@ -151,11 +171,12 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
         private _loadFromDataTable(dt: DataTable): void {
             if (!dt || !this.chart) return;
             const rowCount: number = dt.GetRowCount();
-            if (rowCount === 0) return;
+            if (rowCount === 0) { this._clearChart(); return; }
 
             const wordField: string = this.config.WordField || 'WORD';
             const countField: string = this.config.CountField || 'COUNT';
 
+            const colors: string[] = this._colors() || COLORS;
             const data: Array<{ name: string, value: number, textStyle: { color: string } }> = [];
 
             for (let r = 0; r < rowCount; r++) {
@@ -166,7 +187,7 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
                     data.push({
                         name: word,
                         value: count,
-                        textStyle: { color: COLORS[r % COLORS.length] }
+                        textStyle: { color: colors[r % colors.length] }
                     });
                 }
             }
@@ -178,11 +199,12 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
         private _renderChart(data: Array<{ name: string, value: number, textStyle: { color: string } }>): void {
             if (!this.chart || data.length === 0) return;
 
+            const self = this;
             const option: any = {
                 tooltip: {
                     show: true,
                     formatter: function (params: any) {
-                        return params.name + ': ' + params.value;
+                        return params.name + ': ' + self._valueText(params.value);
                     }
                 },
                 series: [{

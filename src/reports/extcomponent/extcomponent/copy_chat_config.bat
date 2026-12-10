@@ -25,6 +25,10 @@ if not exist "%SRC_CONFIG_DIR%\aud_llm_service_config.json" (
     echo [ERROR] Source config not found: %SRC_CONFIG_DIR%\aud_llm_service_config.json
     goto :error
 )
+if not exist "%SRC_CONFIG_DIR%\aud_llm_design_config.json" (
+    echo [ERROR] Source config not found: %SRC_CONFIG_DIR%\aud_llm_design_config.json
+    goto :error
+)
 if not exist "%SRC_CONFIG_DIR%\aud_llm_skills" (
     echo [ERROR] Source skills folder not found: %SRC_CONFIG_DIR%\aud_llm_skills
     goto :error

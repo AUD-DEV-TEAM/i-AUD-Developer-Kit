@@ -29,15 +29,15 @@
 
     "sample": [
         "// 코드 설정",
-        "let ec = Matrix.getObject(\"ExternalComponent1\") as any;",
+        "var ec = Matrix.getObject(\"ExternalComponent1\");",
         "ec.OnComponentReady = function() {",
         "    ec.SetValue(['SELECT * FROM EMPLOYEES\\nWHERE DEPT = \\'HR\\'']);",
         "",
         "    // 코드 가져오기",
-        "    let code = ec.GetValue()[0];",
+        "    var code = ec.GetValue()[0];",
         "",
         "    // 모델 접근",
-        "    let model = ec.getModel();",
+        "    var model = ec.getModel();",
         "    model.setLanguage('sql');",
         "    model.setTheme('light');",
         "};"

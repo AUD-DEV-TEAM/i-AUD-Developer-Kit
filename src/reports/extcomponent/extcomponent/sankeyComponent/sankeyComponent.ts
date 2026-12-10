@@ -116,11 +116,48 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
             return this.chart.getDataURL({ type: 'png', backgroundColor: '#fff' });
         }
 
+        /** 조회 결과가 없을 때 — 앞서 그린 그림을 지운다 (남겨 두면 이전 조회 값이 현재 값처럼 보인다) */
+        private _clearChart(): void {
+            if (this.chart) this.chart.clear();
+        }
+
+        /** 색 목록 옵션 (예: "#20558A;#6F99E9") — 비어 있으면 null (기본 색을 쓴다) */
+        private _colors(): string[] | null {
+            const list: string[] = String(this.config.Colors || '').split(/[;,]/).map(function (c: string) { return c.trim(); }).filter(function (c: string) { return c !== ''; });
+            return list.length > 0 ? list : null;
+        }
+
+        /** 툴팁 값 — UseThousandSep 이면 천 단위 콤마 (소수는 둘째 자리까지) */
+        private _valueText(value: any): string {
+            if (this.config.UseThousandSep !== true || typeof value !== 'number' || isNaN(value)) return String(value);
+            const parts: string[] = String(Math.round(value * 100) / 100).split('.');
+            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            return parts.join('.');
+        }
+
+        /** 색 목록 · 툴팁 서식 (옵션이 있을 때만) */
+        private _applyOptions(option: any): void {
+            const colors: string[] | null = this._colors();
+            if (colors) {
+                // Sankey 는 노드 값으로 색을 섞는다 — 노드마다 정해 주어야 팔레트 색 그대로 나온다
+                option.color = colors;
+                option.series[0].data.forEach(function (node: any, i: number) { node.itemStyle = { color: colors[i % colors.length] }; });
+            }
+            if (this.config.UseThousandSep === true) {
+                const self = this;
+                option.tooltip.formatter = function (params: any) {
+                    const val: string = self._valueText(params.value);
+                    if (params.dataType === 'edge') return params.data.source + ' → ' + params.data.target + ': ' + val;
+                    return params.name + ': ' + val;
+                };
+            }
+        }
+
         /** 그리드의 Row 기준으로 Sankey 데이터 구성 */
         private _loadFromGrid(): void {
             if (!this.grid || !this.chart) return;
             const rowCount: number = this.grid.GetRowCount();
-            if (rowCount === 0) return;
+            if (rowCount === 0) { this._clearChart(); return; }
 
             const sourceField: string = this.config.SourceField || 'SOURCE';
             const targetField: string = this.config.TargetField || 'TARGET';
@@ -191,6 +228,7 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
                 };
             }
 
+            this._applyOptions(option);
             this.chart.setOption(option, true);
         }
 
@@ -198,7 +236,7 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
         private _loadFromDataTable(dt: DataTable): void {
             if (!dt || !this.chart) return;
             const rowCount: number = dt.GetRowCount();
-            if (rowCount === 0) return;
+            if (rowCount === 0) { this._clearChart(); return; }
 
             const sourceField: string = this.config.SourceField || 'SOURCE';
             const targetField: string = this.config.TargetField || 'TARGET';
@@ -256,6 +294,7 @@ import { DataTable } from "@AUD_CLIENT/data/DataTable";
                 option.title = { text: this.config.Title, left: 'center', textStyle: { fontSize: 14 } };
             }
 
+            this._applyOptions(option);
             this.chart.setOption(option, true);
         }
     }

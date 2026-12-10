@@ -47,10 +47,10 @@
 
     "sample": [
         "// DataGrid 바인딩 (raw 모드 - 자동 통계 계산)",
-        "let grd = Matrix.getObject(\"DataGrid1\") as DataGrid;",
-        "let ec = Matrix.getObject(\"ExternalComponent1\") as any;",
+        "var grd = Matrix.getObject(\"DataGrid1\");",
+        "var ec = Matrix.getObject(\"ExternalComponent1\");",
         "ec.OnComponentReady = function() {",
-        "    let model = ec.getModel();",
+        "    var model = ec.getModel();",
         "    model.setGrid(grd);",
         "};",
         "",

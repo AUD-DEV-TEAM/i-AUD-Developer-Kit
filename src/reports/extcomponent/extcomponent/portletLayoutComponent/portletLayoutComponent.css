@@ -1,0 +1,927 @@
+/* ═══════════════════════════════════════════════════
+   PortletLayoutComponent Styles
+   Shadow DOM 내부에 주입되므로 전역 CSS와 격리됩니다.
+   ═══════════════════════════════════════════════════ */
+
+:host {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Malgun Gothic", sans-serif;
+    font-size: 13px;
+    color: #333;
+}
+
+/* ═══════════════════════════════════════════════════
+   루트 컨테이너
+   ═══════════════════════════════════════════════════ */
+
+.portlet-root {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ═══════════════════════════════════════════════════
+   Grid Toolbar
+   ═══════════════════════════════════════════════════ */
+
+.portlet-toolbar {
+    display: flex;
+    align-items: center;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 10px;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    gap: 6px;
+    user-select: none;
+    z-index: 10;
+}
+
+.toolbar-sep { width: 1px; height: 20px; background: #e0e0e0; margin: 0 4px; flex-shrink: 0; }
+.toolbar-info { margin-left: auto; font-size: 11px; color: #888; white-space: nowrap; }
+
+.tb-btn-group { display: flex; gap: 2px; }
+
+.tb-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    height: 28px; padding: 0 8px;
+    border: 1px solid #ddd; border-radius: 4px;
+    background: #fff; color: #555; font-size: 11px;
+    cursor: pointer; white-space: nowrap;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.tb-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+.tb-btn:hover { background: #e3f2fd; border-color: #90caf9; color: #1976d2; }
+.tb-btn:disabled { opacity: 0.35; cursor: default; background: #fafafa; }
+.tb-btn:disabled:hover { background: #fafafa; border-color: #ddd; color: #555; }
+
+/* ═══════════════════════════════════════════════════
+   Grid Picker (PPT 스타일)
+   ═══════════════════════════════════════════════════ */
+
+.grid-picker-wrap { position: relative; }
+
+.grid-picker-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 28px; padding: 0 10px;
+    border: 1px solid #ddd; border-radius: 4px;
+    background: #fff; color: #555; font-size: 11px;
+    cursor: pointer; transition: background 0.15s, border-color 0.15s;
+}
+.grid-picker-btn:hover { background: #e3f2fd; border-color: #90caf9; }
+.grid-picker-btn svg { width: 14px; height: 14px; }
+.picker-label { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50px; }
+
+.grid-picker-popup {
+    display: none; position: absolute; top: calc(100% + 6px); left: 0;
+    background: #fff; border: 1px solid #ddd; border-radius: 8px;
+    padding: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    z-index: 100; user-select: none;
+}
+.grid-picker-popup.active { display: block; }
+.picker-title { font-size: 11px; color: #999; margin-bottom: 8px; text-align: center; }
+.grid-picker-grid { display: grid; gap: 3px; margin-bottom: 8px; justify-content: center; }
+.grid-picker-cell { width: 28px; height: 28px; border: 1px solid #ddd; border-radius: 3px; background: #fafafa; cursor: pointer; transition: all 0.08s; }
+.grid-picker-cell.highlight { background: #2a4b78; border-color: #1e3a5f; }
+.grid-picker-size { text-align: center; font-size: 12px; font-weight: 600; color: #1976d2; height: 18px; line-height: 18px; }
+.grid-picker-divider { border: none; border-top: 1px solid #eee; margin: 8px 0; }
+.grid-picker-menu-btn { display: block; width: 100%; padding: 6px 8px; border: none; border-radius: 4px; background: none; color: #555; font-size: 12px; text-align: left; cursor: pointer; transition: background 0.15s; }
+.grid-picker-menu-btn:hover { background: #f0f0f0; }
+
+/* ═══════════════════════════════════════════════════
+   보드 컨테이너
+   ═══════════════════════════════════════════════════ */
+
+.portlet-board {
+    flex: 1; position: relative; box-sizing: border-box;
+    overflow: hidden; background: #f0f2f5; padding: 16px;
+    min-height: 0;
+}
+
+/* ═══════════════════════════════════════════════════
+   CSS Grid 에디터
+   ═══════════════════════════════════════════════════ */
+
+/* ── 그리드 + 추가 버튼 래퍼 ── */
+
+.grid-with-add {
+    display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; overflow: hidden;
+}
+.grid-row-wrap {
+    display: flex; flex: 1; min-height: 0; overflow: hidden;
+}
+.grid-row-wrap > .portlet-grid { flex: 1; min-width: 0; min-height: 0; }
+
+.grid-add-col {
+    width: 36px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 300; color: #bbb;
+    cursor: pointer; border: 1px dashed #ccc; border-radius: 4px;
+    margin-left: 8px; transition: all 0.15s; background: transparent;
+}
+.grid-add-col:hover { border-color: #4a90d9; color: #4a90d9; background: #f0f7ff; }
+
+.grid-add-row {
+    height: 36px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 300; color: #bbb;
+    cursor: pointer; border: 1px dashed #ccc; border-radius: 4px;
+    margin-top: 4px; transition: all 0.15s; background: transparent;
+}
+.grid-add-row:hover { border-color: #4a90d9; color: #4a90d9; background: #f0f7ff; }
+
+.portlet-grid { display: grid; width: 100%; height: 100%; box-sizing: border-box; min-height: 0; }
+
+/* ── 에디터 셀 (빈 셀) ── */
+
+.editor-cell {
+    position: relative; box-sizing: border-box;
+    background: #f7f8fa;
+    border: 1.5px solid #e0e3e8; border-radius: 8px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    overflow: hidden; min-height: 0;
+    contain: layout style;
+}
+.editor-cell:hover { border-color: #c0c8d4; background: #f0f2f5; }
+.editor-cell.selected { background: #f0f7ff; border: 1.5px solid #4a90d9; box-shadow: 0 0 0 3px rgba(74,144,217,0.15); }
+
+.cell-label { font-size: 11px; color: #bbb; pointer-events: none; }
+
+/* ── 배치된 셀 ── */
+
+.editor-cell.occupied {
+    background: #fff; border: 1.5px solid #e0e3e8; border-radius: 8px;
+    cursor: default; justify-content: flex-start;
+    align-items: stretch;
+}
+.editor-cell.occupied:hover { border-color: #c0c8d4; }
+.editor-cell.occupied.selected { border: 1.5px solid #4a90d9; box-shadow: 0 0 0 3px rgba(74,144,217,0.15); }
+
+/* ── 5. 비활성화된 셀 ── */
+
+.editor-cell.cell-disabled .cell-header,
+.editor-cell.cell-disabled .cell-body {
+    opacity: 0.4;
+    filter: grayscale(0.8);
+}
+.editor-cell.cell-disabled .cell-header {
+    border-left-color: #999 !important;
+}
+
+/* ── 1. 드래그 중 셀 ── */
+
+/* ── 셀 잡힌 상태 (mousedown 즉시) ── */
+.editor-cell.cell-grabbing {
+    border: 1.5px solid #4a90d9 !important;
+    box-shadow: 0 0 0 3px rgba(74,144,217,0.2);
+    cursor: grabbing;
+}
+.editor-cell.dragging { opacity: 0.4; }
+.editor-cell.drag-over { border-color: #4a90d9 !important; background: #e3f2fd !important; }
+
+/* ── 드래그 중 빈 셀 강조 (외부 드롭 + 셀 간 드래그 공통) ── */
+.portlet-grid.external-drop-active .editor-cell:not(.occupied),
+.portlet-grid.cell-dragging-active .editor-cell:not(.occupied) {
+    border-color: #90caf9; border-style: dashed;
+}
+
+/* ── 셀 복제 고스트 (드래그 중 마우스 따라다님) ── */
+.cell-drag-ghost-clone {
+    position: fixed; z-index: 9999;
+    pointer-events: none;
+    opacity: 0.85;
+    transform: scale(0.85);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2), 0 0 0 2px rgba(74,144,217,0.4);
+    overflow: hidden;
+    transition: opacity 0.1s;
+}
+.cell-drag-ghost-clone * {
+    pointer-events: none !important;
+}
+
+/* ── 셀 헤더 ── */
+
+.cell-header {
+    width: 100%; padding: 6px 10px; box-sizing: border-box;
+    display: flex; align-items: center; gap: 6px;
+    border-bottom: 1px solid #eee; flex-shrink: 0;
+    border-radius: 8px 8px 0 0;
+    user-select: none;
+}
+.cell-icon { font-size: 14px; flex-shrink: 0; line-height: 1; }
+.cell-sc-name { flex: 1; font-weight: 600; font-size: 12px; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+
+/* ── 셀 바디 ── */
+
+.cell-body { flex: 1; padding: 0; overflow: hidden; font-size: 12px; color: #555; line-height: 1.5; min-height: 0; position: relative; }
+
+/* ── 3. 셀 메뉴 버튼 (⋮) ── */
+
+.cell-menu-btn {
+    position: absolute; top: 4px; right: 4px; z-index: 7;
+    width: 22px; height: 22px; border-radius: 3px;
+    background: rgba(0,0,0,0.45); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.2s;
+}
+.editor-cell:hover .cell-menu-btn { opacity: 1; }
+.cell-menu-btn:hover { background: rgba(0,0,0,0.65); }
+.cell-menu-btn svg { width: 12px; height: 12px; color: #fff; }
+
+/* ── 3. 셀 액션 오버레이 (poc_editor 스타일) ── */
+
+.cell-actions-overlay {
+    position: absolute; inset: 0; z-index: 5;
+    background: rgba(30,42,60,0.6); backdrop-filter: blur(4px);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    border-radius: 6px;
+}
+
+.cell-actions-group {
+    display: flex; flex-direction: row;
+    gap: 4px; padding: 4px;
+}
+
+.cell-action-item {
+    position: relative; z-index: 1;
+    border: 1px solid rgba(255,255,255,0.15); cursor: pointer; color: #fff;
+    width: 56px; height: 52px;
+    border-radius: 3px;
+    font-size: 10px; font-weight: 700; background: rgba(255,255,255,0.08);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    transition: background 0.15s, border-color 0.15s;
+}
+.cell-action-item:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.3); }
+.cell-action-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+.cell-action-item span { font-size: 10px; }
+
+.cell-action-item.action-remove { color: #ff8a80; }
+.cell-action-item.action-remove:hover { color: #fff; background: rgba(255,100,100,0.3); }
+.cell-action-item.action-disable { color: #ffcc80; }
+.cell-action-item.action-disable:hover { color: #fff; background: rgba(255,183,77,0.3); }
+
+/* ── 2. 빈 셀 hover 오버레이 (추가 버튼) ── */
+
+.cell-actions-overlay.hover-show {
+    visibility: hidden; pointer-events: none;
+}
+/* visible 상태에서도 오버레이 자체는 pointer-events를 받지 않게 두고, 내부 버튼만 받게 한다.
+   오버레이가 hit target이 되면 셀 경계와 1px 차이에서 :hover 토글이 반복되어 떨림이 발생할 수 있음. */
+.editor-cell:hover .cell-actions-overlay.hover-show {
+    visibility: visible;
+}
+.editor-cell:hover .cell-actions-overlay.hover-show .cell-actions-group,
+.editor-cell:hover .cell-actions-overlay.hover-show .cell-action-item {
+    pointer-events: auto;
+}
+
+/* ── 셀 리사이즈 핸들 ── */
+
+.cell-resize-handle {
+    position: absolute; right: 0; bottom: 0; width: 16px; height: 16px;
+    cursor: nwse-resize; z-index: 6; opacity: 0; transition: opacity 0.2s;
+}
+.cell-resize-handle::after {
+    content: "";
+    position: absolute; right: 0; bottom: 0;
+    width: 16px; height: 16px;
+    background: rgba(80,85,92,0.7);
+    clip-path: polygon(100% 0%, 100% 100%, 0% 100%);
+    border-radius: 0 0 6px 0;
+}
+.editor-cell:hover .cell-resize-handle { opacity: 1; }
+.cell-resize-handle:hover::after { background: rgba(60,63,70,0.85); }
+
+/* ── 리사이즈 중 빗금 패턴 ── */
+.editor-cell.resize-anchor {
+    outline: 2px solid rgba(42,75,120,0.55);
+    outline-offset: -2px;
+    box-shadow: inset 0 1px 4px rgba(42,75,120,0.08);
+}
+.editor-cell.resize-target {
+    outline: 1.5px solid rgba(42,75,120,0.22);
+    outline-offset: -1.5px;
+}
+.editor-cell.resize-anchor::before,
+.editor-cell.resize-target::before {
+    content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+    border-radius: inherit;
+}
+.editor-cell.resize-anchor::before {
+    background: repeating-linear-gradient(
+        -45deg,
+        rgba(42,75,120,0.12), rgba(42,75,120,0.12) 4px,
+        rgba(42,75,120,0.24) 4px, rgba(42,75,120,0.24) 8px
+    );
+}
+.editor-cell.resize-target::before {
+    background: repeating-linear-gradient(
+        -45deg,
+        rgba(42,75,120,0.06), rgba(42,75,120,0.06) 4px,
+        rgba(42,75,120,0.14) 4px, rgba(42,75,120,0.14) 8px
+    );
+}
+
+/* ── 리사이즈 프리뷰 오버레이 ── */
+
+.resize-preview {
+    position: absolute; box-sizing: border-box;
+    border: 2px solid rgba(42,75,120,0.35); border-radius: 10px;
+    background: linear-gradient(180deg, rgba(42,75,120,0.06) 0%, rgba(42,75,120,0.02) 100%);
+    box-shadow: 0 2px 8px rgba(42,75,120,0.08), 0 8px 24px rgba(42,75,120,0.05), inset 0 1px 0 rgba(255,255,255,0.4);
+    z-index: 20; pointer-events: none;
+    transition: left 0.25s ease, top 0.25s ease, width 0.25s ease, height 0.25s ease;
+}
+.resize-preview-label {
+    position: absolute; bottom: 8px; right: 10px;
+    font-size: 11px; font-weight: 700; color: #fff;
+    background: rgba(42,75,120,0.85); padding: 4px 12px; border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(42,75,120,0.2);
+    letter-spacing: 0.5px;
+}
+
+/* ═══════════════════════════════════════════════════
+   6. 프리셋 선택 화면
+   ═══════════════════════════════════════════════════ */
+
+.preset-select {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; height: 100%; padding: 40px;
+}
+.preset-select h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; color: #333; }
+.preset-select p { margin: 0 0 24px; font-size: 13px; color: #888; }
+.preset-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+.preset-btn {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 10px; padding: 16px 20px;
+    border: 2px solid #e0e0e0; border-radius: 12px;
+    background: #fff; cursor: pointer; min-width: 100px;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.preset-btn:hover { border-color: #90caf9; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transform: translateY(-2px); }
+.preset-btn.recommended { border-color: #ffd54f; background: #fffde7; }
+.preset-btn.recommended:hover { border-color: #ffb300; }
+
+.preset-icon {
+    display: grid; gap: 3px; width: 48px; height: 48px;
+}
+.preset-icon span {
+    background: #bbdefb; border-radius: 2px;
+}
+.preset-text { text-align: center; font-size: 12px; color: #555; line-height: 1.5; }
+.preset-star { color: #f59e0b; font-size: 11px; }
+
+/* ═══════════════════════════════════════════════════
+   레이아웃 설정 오버레이
+   ═══════════════════════════════════════════════════ */
+
+.layout-form-overlay {
+    display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.25); z-index: 50;
+    align-items: center; justify-content: center;
+}
+.layout-form-overlay.active { display: flex; }
+
+.layout-form-card {
+    background: #fff; border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    padding: 24px; min-width: 260px;
+}
+.layout-form-card h4 { margin: 0 0 16px 0; font-size: 14px; font-weight: 700; color: #333; }
+.layout-form-card .form-row { display: flex; align-items: center; margin-bottom: 12px; gap: 10px; }
+.layout-form-card .form-row label { width: 36px; font-size: 12px; font-weight: 600; color: #555; flex-shrink: 0; }
+.layout-form-card .form-row select { flex: 1; height: 30px; padding: 0 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; color: #333; background: #fff; cursor: pointer; }
+.layout-form-card .form-row select:focus { outline: none; border-color: #1976d2; box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.15); }
+.layout-form-card .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.layout-form-card .form-actions button { height: 32px; padding: 0 16px; border: 1px solid #ddd; border-radius: 6px; background: #fff; color: #555; font-size: 12px; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+.layout-form-card .form-actions button:hover { background: #f5f5f5; }
+.layout-form-card .form-actions .btn-apply { background: #1976d2; border-color: #1976d2; color: #fff; font-weight: 600; }
+.layout-form-card .form-actions .btn-apply:hover { background: #1565c0; }
+
+/* ═══════════════════════════════════════════════════
+   확대 오버레이
+   ═══════════════════════════════════════════════════ */
+
+.expand-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5); z-index: 10000;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.expand-card {
+    background: #fff; border-radius: 3px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    width: 80%; height: 80%;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+}
+
+.expand-header {
+    padding: 10px 16px; border-bottom: 1px solid #eee;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-shrink: 0; gap: 8px; user-select: none;
+}
+
+.expand-title {
+    flex: 1; font-weight: 700; font-size: 14px; color: #1e3a5f;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin: 0;
+}
+
+.expand-close {
+    width: 24px; height: 24px; border: none; background: none;
+    cursor: pointer; color: #999; font-size: 18px; border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+}
+.expand-close:hover { background: #f0f0f0; color: #333; }
+
+.expand-body {
+    flex: 1; overflow: hidden;
+}
+.expand-body iframe { width: 100%; height: 100%; border: none; }
+
+/* ═══════════════════════════════════════════════════
+   1. 포틀릿 교체 모달
+   ═══════════════════════════════════════════════════ */
+
+.replace-overlay {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4); z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    animation: fadeIn 0.15s ease;
+}
+
+.replace-card {
+    background: #fff; border-radius: 12px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.2);
+    width: 360px; max-height: 70%; display: flex; flex-direction: column;
+    overflow: hidden; animation: scaleIn 0.2s ease;
+}
+
+.replace-header {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 44px; min-height: 44px; padding: 0 16px;
+    background: #fafbfc; border-bottom: 1px solid #eaecef;
+    font-weight: 700; font-size: 14px; color: #333;
+}
+
+.replace-current {
+    padding: 10px 16px; background: #f8f9fa; border-bottom: 1px solid #eee;
+    font-size: 12px; color: #555; display: flex; align-items: center; gap: 6px;
+}
+.replace-label { color: #999; font-size: 11px; }
+
+.replace-list {
+    flex: 1; overflow-y: auto; padding: 8px;
+}
+
+.replace-empty {
+    padding: 24px; text-align: center; color: #999; font-size: 13px;
+}
+
+.replace-item {
+    display: flex; align-items: center; gap: 8px;
+    width: 100%; padding: 10px 12px; margin-bottom: 4px;
+    border: 1px solid #eee; border-left: 3px solid #1565c0;
+    border-radius: 6px; background: #fff; cursor: pointer;
+    text-align: left; font-size: 12px;
+    transition: background 0.12s, border-color 0.12s, box-shadow 0.12s;
+}
+.replace-item:hover { background: #e3f2fd; border-color: #90caf9; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.replace-item-title { flex: 1; font-weight: 600; color: #333; }
+.replace-item-id { font-size: 10px; color: #aaa; }
+
+/* ═══════════════════════════════════════════════════
+   4. 확인 다이얼로그 (poc_editor 스타일)
+   ═══════════════════════════════════════════════════ */
+
+.confirm-overlay {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(20,35,60,0.35); z-index: 100;
+    display: flex; justify-content: center; align-items: center;
+    backdrop-filter: blur(3px);
+}
+
+.confirm-dialog {
+    background: #fff; border-radius: 3px; width: 380px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    overflow: hidden;
+    animation: confirmSlideIn 0.2s ease;
+    border: 1px solid #d5d5d5;
+}
+
+@keyframes confirmSlideIn {
+    from { opacity: 0; transform: translateY(-12px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.confirm-dialog-header {
+    padding: 20px 24px 0; display: flex; align-items: center; gap: 10px;
+}
+.confirm-dialog-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(42,75,120,0.08); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.confirm-dialog-icon svg { width: 20px; height: 20px; }
+.confirm-dialog-title { font-size: 16px; font-weight: 700; color: #1e3a5f; }
+
+.confirm-dialog-body { padding: 14px 24px 8px; }
+.confirm-dialog-msg { font-size: 13px; color: #555; line-height: 1.5; margin: 0 0 10px; }
+
+.confirm-dialog-items {
+    display: flex; flex-direction: column; gap: 6px;
+    max-height: 180px; overflow-y: auto; padding-right: 4px;
+}
+.confirm-dialog-items::-webkit-scrollbar { width: 4px; }
+.confirm-dialog-items::-webkit-scrollbar-thumb { background: rgba(42,75,120,0.2); border-radius: 2px; }
+
+.confirm-item-card {
+    background: rgba(42,75,120,0.03); border-radius: 8px; padding: 8px 12px;
+    border: 1px solid rgba(42,75,120,0.07);
+    display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+.confirm-item-icon {
+    width: 28px; height: 28px; border-radius: 6px;
+    background: rgba(42,75,120,0.08); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.confirm-item-icon svg { width: 14px; height: 14px; }
+.confirm-item-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.confirm-item-name { font-size: 13px; font-weight: 600; color: #1e3a5f; }
+
+.confirm-dialog-footer {
+    padding: 14px 24px 20px; display: flex; justify-content: flex-end; gap: 8px;
+}
+.confirm-dialog-footer button {
+    padding: 8px 20px; border-radius: 3px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s; border: none;
+}
+.confirm-btn-cancel { background: #f0f1f3; color: #555; }
+.confirm-btn-cancel:hover { background: #e2e4e8; }
+.confirm-btn-ok { background: #2a4b78; color: #fff; }
+.confirm-btn-ok:hover { background: #1e3a5f; }
+
+/* ── 스왑 확인 카드 (OLD ↕ NEW) ── */
+.confirm-replace-card {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; background: #f8f9fb; border: 1px solid #eee;
+    border-radius: 3px; margin-bottom: 4px;
+}
+.confirm-replace-card .replace-ico {
+    width: 32px; height: 32px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0; background: rgba(42,75,120,0.06);
+}
+.confirm-replace-card .replace-info { flex: 1; min-width: 0; }
+.confirm-replace-card .replace-name {
+    font-size: 13px; font-weight: 700; color: #333;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.confirm-replace-card .replace-code {
+    font-size: 9px; color: #999; font-family: 'SF Mono', Consolas, monospace;
+    margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.confirm-replace-card .replace-label {
+    font-size: 8px; font-weight: 700; padding: 2px 8px; border-radius: 2px;
+    flex-shrink: 0; text-transform: uppercase; letter-spacing: 0.3px;
+}
+.confirm-replace-card .replace-label.old { background: #ffebee; color: #c62828; }
+.confirm-replace-card .replace-label.new { background: #e8f5e9; color: #2e7d32; }
+.confirm-replace-arrow {
+    text-align: center; color: #bbb; font-size: 16px; margin: 2px 0;
+    line-height: 1;
+}
+
+/* ═══════════════════════════════════════════════════
+   2+3. 셀 iframe 미리보기
+   ═══════════════════════════════════════════════════ */
+
+.cell-body-preview {
+    position: relative; overflow: hidden; padding: 0 !important;
+}
+
+.cell-preview-iframe {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none; pointer-events: none;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes cellFadeIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+
+/* ── 8. 셀 등장 애니메이션 ── */
+/* 편집 중(병합/분할 등) 재렌더링 시에는 애니메이션을 적용하지 않는다.
+   scale(0.96)→scale(1) 변환이 :hover 박스와 어긋나 셀 가장자리가 떨려 보이는 원인이 됨. */
+.portlet-grid.no-cell-anim .editor-cell { animation: none !important; }
+.editor-cell { animation: cellFadeIn 0.3s ease 0.05s both; }
+.editor-cell:nth-child(2) { animation-delay: 0.08s; }
+.editor-cell:nth-child(3) { animation-delay: 0.11s; }
+.editor-cell:nth-child(4) { animation-delay: 0.14s; }
+.editor-cell:nth-child(5) { animation-delay: 0.17s; }
+.editor-cell:nth-child(6) { animation-delay: 0.20s; }
+.editor-cell:nth-child(7) { animation-delay: 0.23s; }
+.editor-cell:nth-child(8) { animation-delay: 0.26s; }
+.editor-cell:nth-child(9) { animation-delay: 0.29s; }
+.editor-cell:nth-child(n+10) { animation-delay: 0.32s; }
+
+/* ── 뷰 모드 (편집 요소 숨김) ── */
+.portlet-root.view-mode .portlet-toolbar { display: none; }
+.portlet-root.view-mode .cell-header { display: none; }
+.portlet-root.view-mode .cell-label { display: none; }
+.portlet-root.view-mode .cell-menu-btn { display: none; }
+.portlet-root.view-mode .cell-resize-handle { display: none; }
+.portlet-root.view-mode .grid-add-col { display: none; }
+.portlet-root.view-mode .grid-add-row { display: none; }
+.portlet-root.view-mode .cell-actions-overlay { display: none; }
+.portlet-root.view-mode .editor-cell { border-color: transparent; background: #fff; }
+.portlet-root.view-mode .editor-cell:hover { border-color: transparent; background: #fff; }
+.portlet-root.view-mode .editor-cell { pointer-events: none; }
+.portlet-root.view-mode .editor-cell iframe { pointer-events: auto; }
+
+.portlet-root.view-mode .grid-add-col { display: none; width: 0; min-width: 0; margin: 0; padding: 0; }
+.portlet-root.view-mode .grid-add-row { display: none; height: 0; min-height: 0; margin: 0; padding: 0; }
+
+/* ── 투명 셀 (옵션 TransparentCells) ──
+   보기 모드에서 보드·격자·빈 셀·채워진 셀·셀 몸통을 투명하게 — 호스트가 깐 배경(BoardBackground 나 뷰어 문서의 그림)이 그대로 비친다.
+   편집 모드에서는 적용하지 않아 칸이 구분된다. 보드 배경(BoardBackground)은 인라인 스타일이라 이 투명 규칙보다 앞선다. */
+.portlet-root.transparent-cells.view-mode .portlet-board,
+.portlet-root.transparent-cells.view-mode .portlet-grid { background: transparent; }
+.portlet-root.transparent-cells.view-mode .editor-cell,
+.portlet-root.transparent-cells.view-mode .editor-cell:hover,
+.portlet-root.transparent-cells.view-mode .editor-cell.occupied { background: transparent; border-color: transparent; box-shadow: none; }
+.portlet-root.transparent-cells.view-mode .cell-body { background: transparent; }
+
+/* ── 액션 버튼 그룹 (초기화/저장/View) ── */
+.tb-action-group {
+    margin-left: 0 !important;
+}
+.tb-action-group .tb-btn#tbSave {
+    color: #1565c0;
+}
+.tb-action-group .tb-btn#tbReset {
+    color: #e65100;
+}
+.tb-action-group .tb-btn#tbRefresh {
+    color: #2e7d32;
+}
+.tb-action-group .tb-btn#tbRefresh.tb-active {
+    background: #2e7d32; color: #fff; border-color: #1b5e20;
+}
+.cell-action-item.action-refresh-on { color: inherit; }
+
+/* ── 툴바 개인화 상태 배지 ── */
+.tb-user-layout-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    margin-left: 6px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+.tb-user-layout-badge.tb-badge-on {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+.tb-user-layout-badge.tb-badge-on::before {
+    content: '';
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #2e7d32;
+    margin-right: 5px;
+    flex-shrink: 0;
+}
+.tb-user-layout-badge.tb-badge-off {
+    background: #f5f5f5;
+    color: #9e9e9e;
+    border: 1px solid #e0e0e0;
+}
+.tb-user-layout-badge.tb-badge-off::before {
+    content: '';
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1.5px solid #bdbdbd;
+    box-sizing: border-box;
+    margin-right: 5px;
+    flex-shrink: 0;
+}
+
+/* ── View 모드 Edit 버튼 (Floating Chip) ── */
+.portlet-edit-trigger, .portlet-view-trigger {
+    position: absolute; bottom: 0; left: 0;
+    width: 100%; height: 10px;
+    z-index: 100; cursor: pointer;
+}
+.portlet-edit-hint {
+    position: absolute; bottom: 3px; left: 50%;
+    transform: translateX(-50%);
+    width: 24px; height: 3px;
+    border-radius: 1.5px;
+    background: #b0bec5;
+    opacity: 0.35;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+.portlet-edit-bar {
+    position: absolute; bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    height: 36px; padding: 0 18px;
+    background: rgba(38, 50, 56, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 7px;
+    color: rgba(255,255,255,0.92); font-size: 12px; font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    font-family: inherit;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+.portlet-edit-bar svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.85; }
+.portlet-edit-trigger:hover .portlet-edit-hint, .portlet-view-trigger:hover .portlet-edit-hint { opacity: 0; transform: translateX(-50%) translateY(4px); }
+.portlet-edit-trigger:hover .portlet-edit-bar, .portlet-view-trigger:hover .portlet-edit-bar {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+.portlet-edit-bar:hover { background: rgba(38, 50, 56, 0.92); }
+.portlet-edit-trigger:hover .portlet-edit-bar.pressed, .portlet-view-trigger:hover .portlet-edit-bar.pressed {
+    transform: translateX(-50%) translateY(1px) scale(0.97);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+    background: rgba(38, 50, 56, 0.95);
+    transition: none;
+}
+.portlet-root.view-mode .portlet-edit-trigger { pointer-events: auto; }
+
+/* ═══════════════════════════════════════════════════
+   보고서 선택 모달
+   ═══════════════════════════════════════════════════ */
+
+.select-modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(20,35,60,0.35); z-index: 10000;
+    display: flex; justify-content: center; align-items: center;
+    backdrop-filter: blur(2px);
+}
+.select-modal {
+    background: #fff; border-radius: 3px; width: 80%; height: 80%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    overflow: hidden; display: flex; flex-direction: column;
+    border: 1px solid #d5d5d5;
+}
+.select-modal-header {
+    padding: 12px 16px; border-bottom: 1px solid #eee;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-shrink: 0;
+}
+.select-modal-header h3 {
+    margin: 0; font-size: 15px; color: #1e3a5f; font-weight: 700;
+}
+.select-modal-header-actions {
+    display: flex; align-items: center; gap: 8px;
+}
+.select-modal-select-btn {
+    padding: 6px 16px; border-radius: 3px; border: none;
+    background: #ccc; color: #fff; cursor: default;
+    font-size: 12px; font-weight: 600; transition: all 0.15s;
+}
+.select-modal-select-btn.active {
+    background: #2a4b78; cursor: pointer;
+}
+.select-modal-select-btn.active:hover { background: #1e3a5f; }
+.select-modal-close {
+    width: 28px; height: 28px; border-radius: 3px; border: none;
+    background: rgba(42,75,120,0.06); cursor: pointer;
+    font-size: 16px; color: #7a8ea8; transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+}
+.select-modal-close:hover { background: rgba(42,75,120,0.12); color: #2a4b78; }
+
+/* 콘텐츠 */
+.select-modal-content {
+    display: flex; flex: 1; min-height: 0; overflow: hidden;
+}
+
+/* 좌측: 트리 */
+.select-modal-left {
+    width: 280px; min-width: 280px; border-right: 1px solid #eee;
+    display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
+}
+.select-modal-search {
+    padding: 6px 8px; flex-shrink: 0; border-bottom: 1px solid #eee;
+    position: relative;
+}
+.select-modal-search input {
+    width: 100%; padding: 6px 10px 6px 28px; border: 1px solid #dde3ea;
+    border-radius: 4px; font-size: 11px; color: #333; outline: none;
+    background: #f8f9fa; box-sizing: border-box;
+}
+.select-modal-search input:focus { border-color: #90caf9; background: #fff; }
+.select-modal-search input::placeholder { color: #bbb; }
+.select-modal-search-ico {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    width: 14px; height: 14px; stroke: #999; fill: none; stroke-width: 2;
+}
+.select-modal-tree {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 4px 0;
+}
+.select-modal-tree::-webkit-scrollbar { width: 4px; }
+.select-modal-tree::-webkit-scrollbar-thumb { background: rgba(42,75,120,0.15); border-radius: 2px; }
+
+/* 폴더 항목 */
+.select-modal-folder {
+    display: flex; align-items: center; gap: 4px;
+    padding: 4px 8px; cursor: pointer; border: none; background: none;
+    width: 100%; text-align: left; transition: background 0.1s;
+    font-size: 12px; font-weight: 600; color: #1e3a5f;
+}
+.select-modal-folder:hover { background: #f3f4f6; }
+.select-modal-folder img { width: 16px; height: 16px; object-fit: contain; }
+.select-modal-folder-arrow {
+    width: 10px; height: 10px; stroke: #999; fill: none; stroke-width: 3;
+    transition: transform 0.2s; flex-shrink: 0;
+}
+.select-modal-folder-arrow.open { transform: rotate(90deg); }
+
+/* 보고서 항목 */
+.select-modal-report {
+    display: flex; align-items: center; gap: 6px;
+    padding: 4px 8px; cursor: pointer; border: none; background: none;
+    width: 100%; text-align: left; transition: background 0.1s;
+    font-size: 11px; color: #374151; border-radius: 3px;
+}
+.select-modal-report:hover { background: #f0f4f8; }
+.select-modal-report.selected { background: #e8f0fe; color: #1a56db; }
+.select-modal-report img { width: 16px; height: 16px; object-fit: contain; }
+
+/* 우측: 미리보기 */
+.select-modal-right {
+    flex: 1; min-width: 0; display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+    background: #fafbfc;
+}
+.select-modal-right iframe {
+    width: 100%; height: 100%; border: none;
+}
+.select-modal-preview-header {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-bottom: 1px solid #eee; background: #fff;
+    flex-shrink: 0;
+}
+.select-modal-preview-header img { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
+.select-modal-preview-header > div { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.select-modal-preview-title { font-size: 13px; font-weight: 700; color: #1e3a5f; line-height: 1.3; margin: 0; padding: 0; text-indent: 0; }
+.select-modal-preview-code { font-size: 9px; color: #999; font-family: SF Mono, Consolas, monospace; line-height: 1.3; margin: 0; padding: 0; text-indent: 0; }
+.select-modal-preview-empty {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px;
+}
+.select-modal-preview-empty .empty-title { font-size: 15px; font-weight: 700; color: #2a4b78; }
+.select-modal-preview-empty .empty-sub { font-size: 11px; color: #8a9bb2; text-align: center; line-height: 1.5; }
+
+/* 하단 정보 바 */
+.select-modal-info-bar {
+    padding: 8px 14px; border-top: 1px solid #eee; background: #fafbfc;
+    flex-shrink: 0; display: flex; align-items: center; gap: 8px;
+}
+.select-modal-info-bar img { width: 16px; height: 16px; object-fit: contain; }
+.select-modal-info-name { font-size: 13px; font-weight: 600; color: #1e3a5f; }
+.select-modal-info-code { font-size: 10px; color: #999; font-family: SF Mono, Consolas, monospace; margin-left: auto; }
+.select-modal-info-btn {
+    padding: 6px 14px; border-radius: 3px; border: none;
+    background: #2a4b78; color: #fff; cursor: pointer;
+    font-size: 11px; font-weight: 600; flex-shrink: 0;
+}
+.select-modal-info-btn:hover { background: #1e3a5f; }
+
+/* 폴더 내용 래퍼 (접기/펼치기) */
+.select-modal-folder-children {
+    overflow: hidden; transition: max-height 0.25s ease-out;
+}
+
+/* ── 편집 모드 바닥 띠 (편집 종료) — 보기 모드 진입 띠(.portlet-edit-trigger)와 대칭. 보기 모드에서는 숨긴다 ── */
+.portlet-root.view-mode .portlet-view-trigger { display: none; }

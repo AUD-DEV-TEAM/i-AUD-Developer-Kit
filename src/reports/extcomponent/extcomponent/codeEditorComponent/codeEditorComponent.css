@@ -37,6 +37,8 @@
 /* ── 편집 영역 ── */
 .code-edit-area {
     flex: 1;
+    min-width: 0;
+    min-height: 0;
     position: relative;
     overflow: hidden;
 }
@@ -137,4 +139,13 @@
 .code-theme-light .code-highlight::-webkit-scrollbar-thumb {
     background: #ccc;
     border-radius: 4px;
+}
+
+.code-textarea::selection {
+    background: rgba(60, 130, 246, .35);
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+.code-theme-dark .code-textarea::selection {
+    background: rgba(120, 170, 255, .30);
 }

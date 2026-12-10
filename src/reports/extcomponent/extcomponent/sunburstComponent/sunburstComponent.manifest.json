@@ -8,7 +8,7 @@
         "<path d='M12 8a4 4 0 0 1 0 8'/>",
         "</svg>"
     ],
-    "version": 1,
+    "version": 2,
     "category": "Chart",
     "description": "선버스트(Sunburst) 차트 컴포넌트. ECharts 기반. setGrid()로 DataGrid를 연결하면 ID/PARENT_ID/NAME/VALUE 계층 구조를 선버스트 차트로 자동 렌더링합니다.",
     "className": "SunburstComponent",
@@ -27,16 +27,19 @@
         { "name": "Sort", "type": "ComboBox", "group": "Display", "default": "desc", "items": ["desc","asc","null"], "description": "정렬 (desc: 내림차순, asc: 오름차순, null: 정렬 없음)" },
         { "name": "ShowLabel", "type": "Boolean", "group": "Display", "default": true, "description": "라벨 표시 여부" },
         { "name": "FontSize", "type": "Number", "group": "Style", "default": 11, "description": "라벨 글꼴 크기(px)" },
+        { "name": "Colors", "type": "Text", "group": "Style", "default": "", "description": "색 목록(세미콜론 구분, 예: #20558A;#6F99E9) — 비우면 기본 색" },
+        { "name": "UseThousandSep", "type": "Boolean", "group": "Display", "default": false, "description": "툴팁 값의 천 단위 콤마 표시 여부" },
+        { "name": "LabelMinAngle", "type": "Number", "group": "Display", "default": 0, "description": "라벨을 표시할 조각의 최소 각도(도) — 작은 조각의 라벨이 겹치지 않게" },
         { "name": "AnimationDuration", "type": "Number", "group": "Style", "default": 800, "description": "애니메이션 시간(ms)" },
         { "name": "Title", "type": "Text", "group": "Display", "default": "", "description": "차트 제목" }
     ],
 
     "sample": [
         "// DataGrid 바인딩 (권장)",
-        "let grd = Matrix.getObject(\"DataGrid1\") as DataGrid;",
-        "let ec = Matrix.getObject(\"ExternalComponent1\") as ExternalComponent;",
+        "var grd = Matrix.getObject(\"DataGrid1\");",
+        "var ec = Matrix.getObject(\"ExternalComponent1\");",
         "ec.OnComponentReady = function() {",
-        "    let model = ec.getModel();",
+        "    var model = ec.getModel();",
         "    model.setConfig({",
         "        IdField: 'ID',",
         "        ParentIdField: 'PARENT_ID',",

@@ -8,8 +8,12 @@ import { DataSet } from "@AUD_CLIENT/data/DataSet";
         color: string;
     }
 
+    /**
+     * ColorScheme 정의 — manifest 의 ColorScheme items(default/blue/green/red/orange/gradient) 와 1:1 로 맞춘다.
+     * (green-red/rainbow/monochrome 은 setColorScheme() 으로 직접 지정하던 이전 보고서 호환용)
+     */
     const COLOR_SCHEMES: Record<string, ColorStop[]> = {
-        'green-red': [
+        'default': [
             { offset: 0,   color: '#4caf50' },
             { offset: 0.5, color: '#ffeb3b' },
             { offset: 1,   color: '#f44336' }
@@ -19,7 +23,22 @@ import { DataSet } from "@AUD_CLIENT/data/DataSet";
             { offset: 0.5, color: '#42a5f5' },
             { offset: 1,   color: '#0d47a1' }
         ],
-        'rainbow': [
+        'green': [
+            { offset: 0,   color: '#e8f5e9' },
+            { offset: 0.5, color: '#66bb6a' },
+            { offset: 1,   color: '#1b5e20' }
+        ],
+        'red': [
+            { offset: 0,   color: '#ffebee' },
+            { offset: 0.5, color: '#ef5350' },
+            { offset: 1,   color: '#b71c1c' }
+        ],
+        'orange': [
+            { offset: 0,   color: '#fff3e0' },
+            { offset: 0.5, color: '#ffa726' },
+            { offset: 1,   color: '#e65100' }
+        ],
+        'gradient': [
             { offset: 0,    color: '#2196f3' },
             { offset: 0.25, color: '#4caf50' },
             { offset: 0.5,  color: '#ffeb3b' },
@@ -32,6 +51,14 @@ import { DataSet } from "@AUD_CLIENT/data/DataSet";
             { offset: 1,   color: '#212121' }
         ]
     };
+    // 이전 키 호환
+    COLOR_SCHEMES['green-red'] = COLOR_SCHEMES['default'];
+    COLOR_SCHEMES['rainbow'] = COLOR_SCHEMES['gradient'];
+
+    function resolveScheme(name: any): ColorStop[] {
+        const key: string = name != null ? String(name).trim().toLowerCase() : '';
+        return COLOR_SCHEMES[key] || COLOR_SCHEMES['default'];
+    }
 
     const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -223,7 +250,7 @@ import { DataSet } from "@AUD_CLIENT/data/DataSet";
         }
 
         private _appendGradientStops(grad: Element): void {
-            const scheme: ColorStop[] = COLOR_SCHEMES[this.config.ColorScheme] || COLOR_SCHEMES['green-red'];
+            const scheme: ColorStop[] = resolveScheme(this.config.ColorScheme);
             while (grad.firstChild) { grad.removeChild(grad.firstChild); }
             for (let i = 0; i < scheme.length; i++) {
                 const stop: SVGStopElement = document.createElementNS(SVG_NS, 'stop') as SVGStopElement;

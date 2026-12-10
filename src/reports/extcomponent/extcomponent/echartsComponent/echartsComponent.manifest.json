@@ -7,7 +7,7 @@
         "<rect x='17' y='2' width='4' height='19' rx='1'/>",
         "</svg>"
     ],
-    "version": 1,
+    "version": 2,
     "category": "Chart",
     "description": "Apache ECharts 기반 차트 컴포넌트. bar, line, pie, scatter, radar, heatmap 등 다양한 차트 유형을 지원합니다. 데이터 패킷(MafPacket)을 전달하면 자동으로 시리즈를 구성합니다.",
     "className": "EChartsComponent",
@@ -33,21 +33,27 @@
     ],
 
     "sample": [
-        "// DataGrid 바인딩 (권장)",
-        "let grd = Matrix.getObject(\"DataGrid1\") as DataGrid;",
-        "let ec = Matrix.getObject(\"ExternalComponent1\") as any;",
+        "// DataGrid 바인딩 (권장) — 컨트롤 이름은 보고서에 맞게 변경",
+        "var grd = Matrix.getObject(\"DataGrid1\");",
+        "var ec = Matrix.getObject(\"ExternalComponent1\");",
         "ec.OnComponentReady = function() {",
-        "    let model = ec.getModel();",
+        "    var model = ec.getModel();",
         "    model.setGrid(grd);  // OnDataChanged 자동 연동",
+        "",
+        "    // 차트 유형 변경 + 다시 렌더링 (bar/line/area/pie/scatter/radar/funnel/heatmap/treemap ...)",
+        "    // model.setChartType('line');",
+        "",
+        "    // 직접 ECharts 옵션 추가 (고급) — title, tooltip 등 ECharts option 그대로 전달",
+        "    // 전달한 옵션은 보관되어 데이터가 다시 조회되어도 유지된다",
+        "    // model.setEChartsOption({ title: { text: '제목', left: 'center' } });",
+        "",
+        "    // 이미지로 내보내기 (PNG data URL)",
+        "    // var dataUrl = model.exportImage();",
         "};",
         "",
-        "// 차트 유형 변경 + 다시 렌더링",
-        "// model.setChartType('line');",
-        "",
-        "// 이미지로 내보내기",
-        "// let dataUrl = model.exportImage();",
-        "",
-        "// 직접 ECharts 옵션 설정 (고급)",
-        "// model.setEChartsOption({ title: { text: '제목' } });"
+        "// 데이터 형식",
+        "//  - 문자열 컬럼 1개 + 숫자 컬럼 N개: 카테고리별 시리즈 (bar/line/pie/funnel/radar ...)",
+        "//  - scatter: 숫자 컬럼 1번째 = X, 2번째 = Y 인 (X,Y) 산점도",
+        "//  - heatmap/treemap: 문자열 컬럼 2개(행/열) + 숫자 컬럼 1개(값), 또는 문자열 1개 + 숫자 N개"
     ]
 }

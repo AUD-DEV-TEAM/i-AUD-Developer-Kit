@@ -7,7 +7,7 @@
         "<circle cx='12' cy='12' r='1.5' fill='#f57c00'/>",
         "</svg>"
     ],
-    "version": 1,
+    "version": 2,
     "category": "Widget",
     "description": "SVG 기반 Gauge 미터 컴포넌트. 백분율 또는 수치를 시각적으로 표시합니다. SetData로 값을 전달하면 게이지가 애니메이션과 함께 갱신됩니다.",
     "className": "GaugeComponent",
@@ -31,9 +31,9 @@
 
     "sample": [
         "// 데이터 설정",
-        "let ec = Matrix.getObject(\"ExternalComponent1\") as any;",
+        "var ec = Matrix.getObject(\"ExternalComponent1\");",
         "ec.OnComponentReady = function() {",
-        "    let model = ec.getModel();",
+        "    var model = ec.getModel();",
         "    // 동적 변경",
         "    model.setValue(85);",
         "    model.setTitle('CPU 사용률');",

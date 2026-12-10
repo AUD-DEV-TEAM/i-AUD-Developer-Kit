@@ -35,11 +35,11 @@
 
     "sample": [
         "// DataGrid 연결 (OnDataChanged 시 자동 렌더링)",
-        "let ec = Matrix.getObject(\"ExternalComponent1\") as any;",
-        "let grd = Matrix.getObject(\"DataGrid\") as DataGrid;",
+        "var ec = Matrix.getObject(\"ExternalComponent1\");",
+        "var grd = Matrix.getObject(\"DataGrid\");",
         "",
         "ec.OnComponentReady = function() {",
-        "    let model = ec.getModel();",
+        "    var model = ec.getModel();",
         "    model.setConfig({",
         "        IdField: 'ID',",
         "        ParentIdField: 'PARENT_ID',",

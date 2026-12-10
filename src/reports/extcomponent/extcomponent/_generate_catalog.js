@@ -1,7 +1,7 @@
 /**
  * _generate_catalog.js
  *
- * 서브폴더에서 .manifest 파일들을 읽어 _catalog.json을 생성합니다.
+ * 서브폴더에서 .manifest.json 파일들을 읽어 _catalog.json을 생성합니다.
  * manifest의 icon/sample이 string[]인 경우 단일 string으로 join합니다.
  *
  * Usage: node _generate_catalog.js [sourceDir] [outputPath]
@@ -14,9 +14,12 @@ var path = require('path');
 var sourceDir = process.argv[2] || __dirname;
 var outputPath = process.argv[3] || path.join(sourceDir, '_catalog.json');
 
+// manifest 파일 확장자 — .manifest 는 MIME 미등록 WAS 에서 서비스되지 않아 .json 으로 끝나게 한다
+var MANIFEST_EXT = '.manifest.json';
+
 var components = [];
 
-// 서브폴더 순회하여 .manifest 파일 검색
+// 서브폴더 순회하여 .manifest.json 파일 검색
 var entries = fs.readdirSync(sourceDir);
 for (var i = 0; i < entries.length; i++) {
     var entry = entries[i];
@@ -24,19 +27,19 @@ for (var i = 0; i < entries.length; i++) {
     var stat = fs.statSync(entryPath);
     if (!stat.isDirectory()) continue;
 
-    // 폴더 내 .manifest 파일 찾기
+    // 폴더 내 .manifest.json 파일 찾기
     var subFiles = fs.readdirSync(entryPath);
     for (var j = 0; j < subFiles.length; j++) {
         var file = subFiles[j];
-        if (!file.endsWith('.manifest') || file.includes('.sample.')) continue;
+        if (!file.endsWith(MANIFEST_EXT) || file.includes('.sample.')) continue;
 
         var filePath = path.join(entryPath, file);
         try {
             var content = fs.readFileSync(filePath, 'utf8');
             var manifest = JSON.parse(content);
 
-            // id: 파일명에서 .manifest 제거
-            var id = file.replace('.manifest', '');
+            // id: 파일명에서 .manifest.json 제거
+            var id = file.slice(0, file.length - MANIFEST_EXT.length);
 
             // icon: string[] → string (join with '')
             var icon = manifest.icon;
