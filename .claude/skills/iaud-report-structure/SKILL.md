@@ -62,9 +62,13 @@ i-AUD의 보고서(프로그램)는 하나의 폴더로 구성되며, UI 배치,
   "Modules": [ ... ],              // 모듈
   "ResponsiveLayout": [ ... ],     // 반응형 레이아웃
   "Langs": [ ... ],                // 다국어
-  "PersonalConditions": { ... }    // 개인 조건
+  "PersonalConditions": { ... },   // 개인 조건
+  "AI_OPTION": { ... }             // 문서 단위 AI 옵션 (선언한 보고서에만 있음, 아래 4.6)
 }
 ```
+
+> ⚠️ **모르는 키는 지우지 않습니다.** `AI_OPTION`, `schModel`, `Forms[].DesignGroups`, 컨트롤의 `StdControlId` · `Link` 처럼
+> 디자이너가 저장한 키는 `.design.json` 에 그대로 남겨 둡니다. 지우면 저장할 때 서버 문서에서도 사라집니다.
 
 ### 4.2 ReportInfo (보고서 정보)
 
@@ -115,7 +119,7 @@ i-AUD의 보고서(프로그램)는 하나의 폴더로 구성되며, UI 배치,
 | `Id` | 데이터소스 고유 ID |
 | `Name` | 데이터소스 이름 |
 | `ConnectionCode` | DB 연결 코드 |
-| `DSType` | 데이터소스 유형 (0: SQL, 1: 서비스, 2: 스크립트) |
+| `DSType` | 데이터소스 유형 (0: 메타 템플릿, 1: 메타 쿼리, 2: 일반 SQL, 3: OLAP Drill to Detail, 4: 공통데이터소스, 5: 메타 필터). 일반 SQL 데이터소스는 2 이며, `.design.json` 에서 생략하면 2 로 저장된다 |
 | `SQL` | 쿼리 (암호화됨) |
 | `Params` | 파라미터 목록 |
 
@@ -172,8 +176,9 @@ i-AUD의 보고서(프로그램)는 하나의 폴더로 구성되며, UI 배치,
 }
 ```
 
-> **참고**: `Visible: true`, `Enabled: true`, `TabStop: true`, 기본 `Style`, `ZIndex: 0` 등 기본값은 생략 가능합니다.
+> **참고**: `Visible: true`, `Enabled: true`, `TabStop: true`, 기본 `Style`, `ZIndex: 1` 등 기본값은 생략 가능합니다.
 > 기본값과 다른 속성만 명시하면 됩니다. 서버에서 `expandDesignJson()`이 자동으로 복원합니다.
+> (`ZIndex` 는 생략하면 1 로 복원됩니다 — 0 이 필요하면 명시합니다.)
 
 **컨트롤 공통 속성:**
 
@@ -183,12 +188,69 @@ i-AUD의 보고서(프로그램)는 하나의 폴더로 구성되며, UI 배치,
 | `Id` | 컨트롤 고유 ID | (필수) |
 | `Name` | 컨트롤 이름 (스크립트에서 참조) | (필수) |
 | `Visible` | 표시 여부 | `true` (생략 가능) |
-| `Enabled` | 활성화 여부 | `true` (생략 가능) |
+| `Enabled` | 활성화 여부. 프레임워크의 실제 저장 키는 `IsEnabled` 이며, `Enabled: false` 로 적으면 저장 시 `IsEnabled: false` 로 옮겨집니다 | `true` (생략 가능) |
+| `StdControlId` | 연결된 표준 컨트롤 ID (디자이너가 저장, 연결 안 됐으면 `""`) — 수정하지 않음 | - |
+| `Link` | 연결 컨트롤 참조 정보 (연결하여 붙여넣은 사본에만 있음) — 수정하지 않음 | - |
 | `Position` | 위치 및 크기 | (필수) |
 | `Style` | 스타일 정의 | 기본 스타일 (변경 시만 명시) |
 | `DataSource` | 바인딩된 데이터소스 ID | `""` (생략 가능) |
 
 ---
+
+### 4.6 AI_OPTION (문서 단위 AI 옵션)
+
+`ReportInfo` 와 같은 레벨의 루트 블록입니다. 디자이너 「보고서 검색어 설정」의 「AI Chat 옵션」 탭에서 편집하며,
+선언한 보고서에만 저장됩니다 (블록이 없으면 전역 설정이 적용됨). 모든 키는 선택이고 빠진 키는 기본값으로 읽습니다.
+
+```json
+{
+  "AI_OPTION": {
+    "EnableChat": true,
+    "Controls": ["GRD_MAIN"],
+    "CrossReportCodes": "",
+    "CrossReportAccess": "CONFIRM",
+    "FindReportScope": "ALL",
+    "FindReportCodes": "",
+    "SourceOpenMode": "Popup",
+    "Instructions": ""
+  }
+}
+```
+
+| 키 | 설명 | 기본값 |
+|----|------|--------|
+| `EnableChat` | 자동 AI 어시스트(챗) 사용 여부 | `true` |
+| `Controls` | 챗을 붙일 그리드 컨트롤 이름 목록. 비어 있으면 보고서의 모든 그리드 | `[]` |
+| `CrossReportCodes` | 가져올 다른 보고서 데이터의 코드 (쉼표 구분, `!execute` 접미사 허용) | `""` |
+| `CrossReportAccess` | 타 보고서 데이터 접근 방식: `CONFIRM`(승인 후 실행) / `EXECUTE` | `"CONFIRM"` |
+| `FindReportScope` | 보고서 안내 범위: `IN`(FindReportCodes 로 제한) / `ALL` | `"ALL"` |
+| `FindReportCodes` | `FindReportScope` 가 `IN` 일 때의 폴더·보고서 코드 | `""` |
+| `SourceOpenMode` | 출처 보고서를 여는 방식: `Popup` / `Dialog` | `"Popup"` |
+| `Instructions` | AI 지침 — 이 보고서의 챗에만 덧붙는 추가 규칙 (최대 4,096자) | `""` |
+
+### 4.7 DesignGroups (디자인 그룹 — 디자인 모드의 컨트롤 그룹화)
+
+디자이너에서 여러 컨트롤을 묶어 함께 선택·이동하는 기능입니다. `Group` 컨트롤(컨테이너)과 달리 부모·좌표는 그대로이고,
+폼 단위로 **멤버 컨트롤의 Name 목록**만 저장됩니다. 그룹이 하나 이상 있을 때만 키가 생깁니다.
+
+```json
+{
+  "Forms": [
+    {
+      "Name": "Form1",
+      "Elements": [ ... ],
+      "DesignGroups": [
+        { "Id": "DG-mv8u9msh-1cx0", "Controls": ["LBL_TITLE", "TXT_KEYWORD"] }
+      ]
+    }
+  ]
+}
+```
+
+- ⚠️ **컨트롤 `Name` 을 바꾸면 `DesignGroups[].Controls` 의 이름도 함께 바꿉니다.** 로드할 때 폼에 없는 이름은 제거되고,
+  남은 멤버가 2개 미만이면 그룹이 조용히 사라집니다.
+- 컨트롤을 삭제하면 해당 이름도 목록에서 뺍니다.
+- 스크립트에서는 `Matrix.CreateDesignGroup(controlNames, formName?)`, `RemoveDesignGroup`, `GetDesignGroups`, `GetDesignGroupMembers` 를 씁니다.
 
 ## 5. 주요 컨트롤 유형
 
@@ -319,6 +381,8 @@ import { QueryRepository } from "../ServerScript/@DATA_MASTER";
 - `.design.json` 수정 시 기본값과 동일한 속성은 생략해도 됨 (서버에서 자동 복원)
 - `.mtsd`는 서버 원본(모든 기본값 + 인라인 콘텐츠, 암호화됨) — 직접 수정하지 않음
 - `.design.json`이 없으면 `save_report` 또는 `pull_report` 실행 시 자동 생성
+- **저장 전에 반드시 `pull_report`**: `save_report` 는 서버 문서를 로컬 문서로 통째로 바꿉니다. pull 없이 저장하면 그 사이 디자이너에서 바꾼 내용(AI 옵션, 디자인 그룹, 표준 컨트롤 연결 포함)이 사라집니다
+- **기존 보고서를 `build_mtsd` 로 다시 만들지 않습니다**: 빌더는 정해진 루트 키만 내보내므로 `AI_OPTION`, `DesignGroups`, `StdControlId`, `schModel`, `PersonalConditions` 가 없어집니다. 기존 보고서는 `.design.json` 을 부분 수정합니다
 
 ### 스크립트 파일
 - `DataSource/`, `ServerScript/` 폴더의 파일은 직접 편집 가능

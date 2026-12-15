@@ -24,6 +24,10 @@ MTSD는 i-AUD 보고서의 화면 UI 배치, 데이터소스, 서비스를 정�
 | **개별 MCP 도구** (2순위) | `generate_element` 등 | Element/DataSource를 하나씩 생성 | **기존 MTSD 부분 수정/추가** |
 
 > **신규 문서는 `build_mtsd`를 우선 사용합니다.** 스크립트 1회 호출로 ID 자동 생성, 스키마 자동 준수, Group/DataGrid 중첩 처리가 모두 해결됩니다.
+>
+> ⚠️ **이미 있는 보고서를 `build_mtsd` 로 다시 만들지 않습니다.** 빌더는 정해진 루트 키만 내보내므로 디자이너가 저장한
+> `AI_OPTION`(AI 옵션), `Forms[].DesignGroups`(디자인 그룹), 컨트롤의 `StdControlId`(표준 컨트롤 연결), `schModel`, `PersonalConditions` 가 사라집니다.
+> 기존 보고서는 `pull_report` 후 `.design.json` 을 부분 수정합니다 (개별 MCP 도구).
 
 ### MCP 도구 목록
 
@@ -57,6 +61,19 @@ AI → JS 스크립트 작성 (MtsdBuilder API 사용) → build_mtsd MCP 도구
 - Group 내 Element의 `InGroup`/`ChildElements` **자동 설정**
 - DataGrid 컬럼 **인라인 빌드** (addColumn 체이닝)
 - SQL 파라미터 **자동 추출** (`@:PARAM`, `:PARAM`, `%:PARAM`)
+
+### 2.1.1 프리셋부터 시작 (get_preset)
+
+CRUD 화면·검색/선택 팝업·트리+그리드·메일 폼·KPI 대시보드는 MCP `get_preset(name)` 이 돌려주는 검증된 MtsdBuilder 스크립트에서 시작한다.
+스크립트 상단 `P` 객체(테이블·컬럼·연결코드·이름)만 채워 `build_mtsd` 에 그대로 전달하면 데이터소스·컨트롤·클라이언트 스크립트·서버 스크립트까지 한 번에 나온다.
+
+| 프리셋 | 내용 |
+|---|---|
+| `crud` | 조회조건 + 편집 그리드 + 조회/신규/삭제/저장 + 서버 스크립트 SAVE(getDMLCommand·트랜잭션) |
+| `selection-popup` | 필터 + 그리드 + 확인/취소, ShowReportDialog 콜백으로 선택 행 반환 |
+| `tree-grid` | 좌측 Tree(CODE/NAME/PCODE) + 우측 그리드(:VS_CAT_CODE) 더블클릭 연동 |
+| `mail-form` | 메일 입력 폼 + 서버 스크립트 SEND_MAIL |
+| `executive-dashboard` | 조회조건 바 + KPI 카드 4(숨김 GRD_KPI 운반체) + 차트 2 + 상세 그리드 |
 
 ### 2.2 기본 스크립트 예시
 
@@ -115,6 +132,7 @@ new MtsdBuilder(보고서명, opts?)
   ├── addDataSource(name, connection, sql, opts?)  → this
   ├── addVariable(name, value?, type?)             → this
   ├── setScript(text)                              → this
+  ├── addServerScript(key, code, {name?, encrypted?}) → this   // ServerScriptText 항목 (RunScript/RunScriptEx 의 Key)
   ├── getReportCode()                              → string
   │
   │  ── Element 추가 메서드 (공통) ──
@@ -333,11 +351,18 @@ generate_grid_column({
     { name: "CHK", header: "선택", type: "checkbox", width: 50 },
     { name: "SALES_ID", header: "판매ID", width: 100, align: "center" },
     { name: "CUST_NAME", header: "고객명", width: 150 },
-    { name: "UNIT_PRICE", header: "단가", width: 100, format: "#,##0", align: "right" }
+    { name: "UNIT_PRICE", header: "단가", width: 100, format: "#,##0", align: "end" },
+    { name: "USE_YN", header: "사용", type: "combo", definedItems: "Y;사용|N;미사용" }
   ],
   compact: true    // .design.json용 간소화 출력 (Validator, 기본 Width/KeyType 등 제거)
 })
 ```
+
+- `type` → `ColumnType`: `text` 1, `checkbox` 2, `number` 3, `combo` 4, `date` 5, `mask` 6, `image` 8, `multiline` 9, `trendline` 10, `singlebarchart` 11, `colorpicker` 12, `time` 15
+- `definedItems` 형식은 `"값;표시|값;표시"` 입니다 (항목 구분 `|`, 값·표시 구분 `;`)
+- 정렬은 `start`(왼쪽) / `center` / `end`(오른쪽) 로 저장됩니다. `left` / `right` 로 넘겨도 자동 변환됩니다
+- 숫자 서식(`#,##0` 등)을 주면 `DataType: 0`(Numeric)과 오른쪽 정렬이 자동 설정됩니다
+- `keyType`: 0 None, 1 NotNull, 2 Nullable, 3 Primary
 
 ### 3.3 generate_datasource — DataSource 생성
 
@@ -350,7 +375,7 @@ generate_datasource({
     { name: "SALES_ID", type: "string" },
     { name: "SALES_DATE", type: "string" }
   ],
-  compact: true    // .design.json용 간소화 출력 (DSType=0, 빈 SQL 등 기본값 제거)
+  compact: true    // .design.json용 간소화 출력 (빈 SQL 등 기본값 제거)
 })
 ```
 
@@ -847,6 +872,8 @@ save_boxstyle {
 2. **ID/Name 규칙**: Id는 `{타입접두사}` + 32자리 UUID HEX. Name은 `{타입약어}_{용도}` 형식의 의미 있는 이름 (예: `LBL_TTL`, `BTN_SEARCH`, `GRD_MAIN`). **build_mtsd 사용 시 ID는 자동 생성**됩니다.
 3. **Group 내 Element**: `build_mtsd` 사용 시 GroupBuilder가 `InGroup`/`ChildElements` 자동 처리. 개별 MCP 도구 사용 시에는 수동으로 Group의 `ChildElements[]`에 넣고, 자식 Element에 `"InGroup": "그룹ID"` 설정.
 4. **DataGrid.DataSource**: DataSource의 `Id` 값이 아닌 `Name` 값을 사용
+4-1. **DataGrid.SelectRule 은 명시**: 새 그리드의 기본값은 2(SingleRange)이지만, 저장 문서에 키가 없으면 0(SingleRow)으로 해석됩니다. 범위 선택이 필요하면 `"SelectRule": 2` 를 반드시 적습니다.
+4-2. **컨트롤 Name 변경 시 `DesignGroups` 동기화**: 폼에 `DesignGroups` 가 있으면 `Controls` 목록의 이름도 함께 바꿉니다. 안 바꾸면 그 컨트롤이 디자인 그룹에서 빠집니다 (`/iaud-report-structure` 4.7).
 5. **MCP 검증 + 자동 보정 필수**: MTSD 파일을 **생성 또는 수정할 때마다** `fix_mtsd` → `validate_part`(또는 `validate_mtsd`) 순서로 실행합니다.
 6. **속성 타입 확인**: 속성 타입이 불확실할 때는 `get_schema_info`로 정확한 타입을 확인한 후 값을 설정합니다.
 7. **WriteDate/EditDate 패턴**: `YYYY-MM-DD HH:MM:SS` 형식이어야 하며, 빈 문자열은 허용되지 않음. **build_mtsd는 자동으로 현재 시간을 설정**합니다.

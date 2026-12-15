@@ -35,8 +35,7 @@ description: ExternalComponent 개발 가이드. 외부 JS 라이브러리(EChar
 
 **참고 파일**:
 - 인터페이스: `types/aud/extcomponent/IComponentBridge.d.ts`
-- 기존 컴포넌트 소스: `src/reports/extcomponent/`
-- 샘플 보고서: `src/reports/extcomponent_samples/`
+- 기본 제공 컴포넌트(6장 표)의 소스 `src/reports/extcomponent/` 와 샘플 보고서 `src/reports/extcomponent_samples/` 는 공개 seed 프로젝트에는 들어 있지 않습니다. 폴더가 있으면 참고하고, 없으면 아래 "개발 구조"대로 새로 만듭니다.
 
 ---
 
@@ -46,7 +45,6 @@ description: ExternalComponent 개발 가이드. 외부 JS 라이브러리(EChar
 
 ```
 src/reports/extcomponent/
-├── _catalog.json                          # 컴포넌트 카탈로그
 ├── lib/                                   # 공유 라이브러리 (echarts.min.js 등)
 └── {name}Component/
     ├── {name}Component.ts                 # 컴포넌트 구현
@@ -66,7 +64,7 @@ src/reports/extcomponent_samples/          # 샘플 보고서
 
 ```
 /extention/AUD/extcomponent/
-├── _catalog.json
+├── _catalog.jsp                          # 컴포넌트 목록 서비스 (제품 제공. 직접 만들거나 고치지 않음)
 ├── lib/echarts.min.js, ...
 ├── {name}Component.manifest.json          ← 개발: {name}Component/{name}Component.manifest.json
 ├── {name}Component.js                     ← 개발: {name}Component/{name}Component.ts (tsc 빌드)
@@ -78,7 +76,7 @@ src/reports/extcomponent_samples/          # 샘플 보고서
 1. `npx tsc --noEmit` — 빌드 오류 없음 확인
 2. `.js`(빌드 결과), `.css`, `.manifest.json` → 서버 `/extention/AUD/extcomponent/`에 업로드
 3. 의존 라이브러리(`lib/`)가 서버에 있는지 확인
-4. `_catalog.json`에 새 컴포넌트 항목 추가
+4. 컴포넌트 목록은 따로 등록하지 않음 — 서버의 `_catalog.jsp`가 폴더의 `*.manifest.json`을 읽어 자동으로 목록에 표시
 5. 기존 컴포넌트 수정 시 manifest `version` 번호 증가 (→ 브라우저 캐시 자동 무효화)
 
 ---
@@ -297,13 +295,25 @@ Shadow DOM 내부이므로 외부 CSS와 충돌 없음. `:host`로 컨테이너 
 | `files` | `order`로 로딩 순서 보장 (같은 order는 병렬). `lib/` 접두사 = 공유 라이브러리 |
 | `options` | `Create(container, config)`의 config로 전달. type: `Text` 또는 `ComboBox`(+`items`) |
 
-### _catalog.json 등록
+### 컴포넌트 목록 (_catalog.jsp)
+
+컴포넌트 목록 파일(`_catalog.json`)은 만들지 않습니다. 서버의 `/extention/AUD/extcomponent/_catalog.jsp`가 같은 폴더의 `*.manifest.json`을 읽어 목록을 돌려주므로, manifest 파일을 올리면 설정 창 목록에 자동으로 나타납니다.
 
 ```json
-{ "id": "myComponent", "name": "My Chart", "category": "Chart", "icon": "<svg>...</svg>" }
+{ "components": [ { "id": "myComponent", "name": "My Chart", "category": "Chart", "icon": "<svg>...</svg>" } ], "errors": [] }
 ```
 
-`id`는 manifest 파일명에서 `.manifest.json`을 뺀 접두사 = 배포 경로의 파일명 접두사입니다.
+| 항목 | 값 |
+|------|------|
+| `id` | manifest 파일명에서 `.manifest.json`을 뺀 접두사 = 배포 경로의 파일명 접두사 |
+| `name` | manifest `name` (없으면 `id`) |
+| `category` | manifest `category` (없으면 `ETC`) |
+| `icon` | manifest `icon` (배열이면 이어 붙인 문자열) |
+
+- 목록은 `id` 오름차순입니다. 파일명에 `.sample.`이 들어간 manifest는 제외됩니다.
+- JSON으로 읽지 못한 manifest는 목록에서 빠지고 `errors`에 파일명이 담깁니다. 컴포넌트가 목록에 보이지 않으면 manifest의 JSON 문법부터 확인합니다.
+- 로그인하지 않은 요청에는 HTTP 401로 응답합니다.
+- `_catalog.jsp`가 아직 배포되지 않은 서버에서는 설정 창이 예전 `_catalog.json`을 대신 읽습니다. 그런 서버에서만 `_catalog.json`에 항목을 직접 추가합니다.
 
 ---
 
@@ -397,12 +407,11 @@ chkLabel.OnValueChange = ...;      // CheckBox, RadioButton (Changed 아님!)
 - [ ] `extcomponent/{name}Component/` 폴더 + `.ts`, `.css`, `.manifest.json` 3개 파일
 - [ ] `.ts`: IIFE 래핑, Create/Dispose/Resize 구현, `global.AUD.{ClassName}` 등록
 - [ ] `.manifest.json`: className이 `.ts`의 등록명과 일치, version 설정
-- [ ] `_catalog.json`에 항목 추가
 - [ ] `tsc --noEmit` 빌드 확인
 
 ### 서버 배포
 
 - [ ] `.js`(빌드), `.css`, `.manifest.json` → `/extention/AUD/extcomponent/`에 플랫 업로드
 - [ ] 의존 라이브러리(`lib/`)가 서버에 있는지 확인
-- [ ] `_catalog.json` 갱신
+- [ ] 설정 창 목록에 컴포넌트가 나타나는지 확인 (`_catalog.jsp`가 manifest를 읽어 자동 표시)
 - [ ] 수정 시 manifest `version` 증가

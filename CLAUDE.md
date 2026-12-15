@@ -63,6 +63,15 @@ raw HTML/CSS/DOM 조작은 **아래 세 곳에서만** 허용됩니다:
 3. 유사한 샘플이 `src/reports/samples/`에 있는가? → 있으면 그 패턴을 따름
 4. 해당 영역 Skill(SKILL.md)을 읽었는가? → 안 읽었으면 코드 작성 금지
 
+### 표준 자동 검사 Hook
+
+보고서 소스(`src/reports` 아래의 `.script.ts`, `ServerScript/*.ts`, `.sql`)를 Write/Edit 하면 `.claude/settings.json` 에 등록된 PostToolUse hook(`.claude/hooks/check-aud-standards.js`)이 그 파일을 자동으로 검사합니다.
+
+- 위반이 보고되면 **무시하지 말고 지적된 줄을 AUD 방식으로 고칩니다.** 검사를 피하려고 hook 설정이나 검사 스크립트를 수정하지 않습니다.
+- 컴포넌트 API 가 정말 없어서 예외가 필요한 줄에만 `// aud-allow: 사유` 주석을 답니다. 사유 없이 달지 않습니다.
+- 파일 전체를 검사하므로 이번에 손대지 않은 기존 줄이 지적될 수 있습니다. 요청 범위 밖의 기존 코드는 임의로 고치지 말고 사용자에게 알립니다.
+- 폴더 단위 검사: `node .claude/hooks/check-aud-standards.js --scan "<보고서 폴더 경로>"`
+
 ---
 
 ## 화면 개발 역할 분담 (Sub-Agents)
@@ -99,7 +108,10 @@ raw HTML/CSS/DOM 조작은 **아래 세 곳에서만** 허용됩니다:
 i-AUD-Developer-Kit/
 ├── .vscode/
 │   └── settings.json          # AUD 서버 연결 설정
+├── .mcp.json                  # MCP 서버 설정 (aud_mcp_server, chrome-devtools)
+├── install.cmd / install.ps1  # 개발 환경 설치 관리자 (설치·업데이트·점검)
 ├── .claude/
+│   ├── agents/                # 화면 개발 Sub-Agents (UI, 클라이언트/서버 스크립트, 표준 검토)
 │   └── skills/                # Claude Skills (프로젝트 가이드)
 │       ├── iaud-project-guide/        # 프로젝트 구조 가이드
 │       ├── iaud-client-script/        # 클라이언트 스크립트 가이드
@@ -116,7 +128,11 @@ i-AUD-Developer-Kit/
 │       ├── iaud-grid-html-view/       # GridHtmlView 템플릿 가이드
 │       ├── iaud-base-control/        # BaseControl HTML/CSS 커스텀 UI 가이드
 │       ├── iaud-grid-guide/          # DataGrid/GroupGrid/TreeGrid 개발 가이드
-│       └── iaud-olapgrid-guide/      # OlapGrid(OLAP 피벗 그리드) 개발 가이드
+│       ├── iaud-olapgrid-guide/      # OlapGrid(OLAP 피벗 그리드) 개발 가이드
+│       ├── iaud-schedulegrid-guide/  # ScheduleGrid(간트 차트) 개발 가이드
+│       ├── iaud-processbot-guide/    # ProcessBot(WorkFlow) 가이드
+│       ├── iaud-knowledge-search/    # 지식 문서 검색·API 존재 확인 가이드
+│       └── iaud-report-browser-check/ # 배포한 보고서 브라우저 점검 (chrome-devtools MCP)
 ├── types/                     # API 타입 정의
 │   ├── aud/                   # 클라이언트 스크립트 API
 │   │   ├── control/           # UI 컨트롤 (51개 파일 + 20개 하위 폴더)
@@ -227,6 +243,10 @@ MX-GRID(엑셀 기반 그리드) 보고서는 `MX_GRID/` 하위 폴더에 3파�
 | `/iaud-extcomponent` | ExternalComponent 개발 가이드 (외부 라이브러리 래핑) | ECharts/CodeMirror 등 외부 JS 라이브러리를 래핑한 플러그인 컴포넌트를 만들 때 |
 | `/iaud-grid-guide` | DataGrid/GroupGrid/TreeGrid 개발 가이드 | 그리드 CRUD, 행 추가/삭제, 셀 값 접근, 필터/정렬, 멀티헤더, 셀 서식, 페이징, 트리, 그룹 소계, 서버 데이터 전송이 필요할 때 |
 | `/iaud-olapgrid-guide` | OlapGrid(OLAP 피벗 그리드) 개발 가이드 | OlapGrid 필드 관리, 필터/정렬, Write-Back(CRUD 저장), 이벤트, 멀티헤더, 디멘젼 그룹, 계층 그룹, 커스텀 디멘젼, 스타일링, 내보내기, 서버 스크립트 데이터 처리가 필요할 때 |
+| `/iaud-schedulegrid-guide` | ScheduleGrid(간트 차트 / 스케줄 그리드) 개발 가이드 | 간트 차트 초기화, 데이터 바인딩, 시간축 설정, 셀 이벤트·조작이 필요할 때 |
+| `/iaud-processbot-guide` | ProcessBot(WorkFlow) 가이드 | 모듈을 flow 로 연결하는 프로세스 봇, 이벤트 트리거, 분기 처리가 필요할 때 |
+| `/iaud-knowledge-search` | 지식 문서 검색·API 존재 확인 (MCP search_docs / read_doc / get_api_info) | "어떻게 하나?" 류 질문, 스크립트에 API 를 쓰기 전 존재 확인, 비슷한 샘플·실무 패턴·컨트롤 JSON 속성·모듈 파라미터를 찾을 때 |
+| `/iaud-report-browser-check` | 배포한 보고서 브라우저 점검 (chrome-devtools MCP) | 배포한 보고서를 브라우저에서 열어 배치, 클릭 반응, 알림창, 서버 서비스 동작을 확인하거나 화면을 캡처할 때 |
 
 ### 수식 Skill 구분 가이드
 
@@ -295,6 +315,18 @@ MX-GRID(엑셀 기반 그리드) 보고서는 `MX_GRID/` 하위 폴더에 3파�
 
 질문: "OlapGrid 필터 설정" / "Write-Back 저장" / "OLAP 배분" / "피벗 필드 이동" / "디멘젼 그룹" / "OlapGrid 이벤트" / "OLAP 멀티헤더"
 → /iaud-olapgrid-guide 스킬 참조
+
+질문: "간트 차트 만들어줘" / "ScheduleGrid 시간축 설정" / "스케줄 셀 드래그 이벤트"
+→ /iaud-schedulegrid-guide 스킬 참조
+
+질문: "프로세스 봇으로 모듈을 연결하려면?" / "WorkFlow 분기 처리"
+→ /iaud-processbot-guide 스킬 참조
+
+질문: "DataGrid 에 이런 메서드가 있나?" / "비슷한 샘플 찾아줘" / "이 기능은 어떻게 구현하나?"
+→ /iaud-knowledge-search 스킬 참조 (search_docs / read_doc / get_api_info)
+
+질문: "배포한 보고서를 브라우저로 열어서 확인해줘" / "버튼 눌러서 테스트해줘" / "스크린샷 찍어줘"
+→ /iaud-report-browser-check 스킬 참조 (chrome-devtools MCP)
 ```
 
 ---
@@ -328,6 +360,7 @@ AUD: Pull Report
 7. 스크립트 개발
 8. `save_report`로 서버에 배포 (또는 `AUD: Publish Script` Ctrl+Alt+S)
 9. `run_designer`로 브라우저에서 테스트 (또는 `AUD: Run Designer` Ctrl+Alt+D)
+10. 동작 확인이 필요하면 `/iaud-report-browser-check` 절차로 브라우저에서 직접 점검 (chrome-devtools MCP)
 
 ### 2. 기존 보고서 수정
 
@@ -335,6 +368,7 @@ AUD: Pull Report
 2. 스크립트 수정
 3. `save_report`로 서버에 배포 (또는 `AUD: Publish Script`)
 4. `run_designer`로 브라우저에서 테스트 (또는 `AUD: Run Designer`)
+5. 동작 확인이 필요하면 `/iaud-report-browser-check` 절차로 브라우저에서 직접 점검 (chrome-devtools MCP)
 
 ### 3. 주요 VS Code 명령어
 
@@ -355,9 +389,12 @@ AUD: Pull Report
 
 ### MTSD 신규 생성 시 build_mtsd 우선 사용
 
+> 요청이 CRUD 화면·선택 팝업·트리+그리드·메일 폼·KPI 대시보드와 비슷하면 **`get_preset` 로 프리셋 스크립트를 받아 P 객체만 채워 `build_mtsd`** 에 넘긴다. 빈 손으로 짜지 않는다.
+
 > 신규 MTSD 문서를 처음부터 만들 때는 **`build_mtsd`**(MtsdBuilder 스크립트)를 1순위로 사용합니다.
 > MtsdBuilder는 ID 자동 생성, 스키마 자동 준수, Group/InGroup 자동 처리, DataGrid 컬럼 인라인 빌드 등을 지원합니다.
 > 기존 MTSD에 Element/DataSource를 추가할 때는 `generate_element`, `generate_datasource` 등 개별 MCP 도구를 사용합니다.
+> **이미 있는 보고서를 `build_mtsd` 로 다시 만들지 않습니다** — 디자이너가 저장한 `AI_OPTION`, `DesignGroups`, `StdControlId` 등이 사라집니다.
 > 상세 가이드는 `/iaud-mtsd-create` Skill 참조.
 
 ### .design.json vs .mtsd
@@ -394,6 +431,8 @@ AUD: Pull Report
 > - **변경된 속성만 명시** — 예를 들어 버튼의 배경색을 파란색으로 변경하면 `Style.Background.Color`만 작성
 > - **서버가 기본값을 자동 복원** — `save_report` 시 서버의 `expandDesignJson()`이 누락된 기본값을 자동으로 채움
 > - **파일 경로 참조 유지** — ScriptText, SQL, ServerScriptText는 인라인 콘텐츠 대신 파일 경로(`"./DataSource/DS1.sql"`) 사용
+> - **디자이너가 저장한 키는 지우지 않음** — 루트의 `AI_OPTION`(문서 단위 AI 옵션), `Forms[].DesignGroups`(디자인 그룹), 컨트롤의 `StdControlId` · `Link` 는 그대로 둡니다. 컨트롤 `Name` 을 바꾸면 `DesignGroups[].Controls` 의 이름도 함께 바꿉니다 (`/iaud-report-structure` 4.6~4.7)
+> - **DataGrid `SelectRule` 은 명시** — 키가 없으면 0(SingleRow)으로 해석됩니다 (새 그리드의 Designer 기본값은 2)
 > - **GridHtmlView HTML/CSS는 `string[]`** — AddIn(GridHtmlView)의 `ComponentElement.HTML`과 `ComponentElement.CSS`는 줄 단위 배열(`string[]`)로 저장됩니다. 서버 저장 시 `expandDesignJson()`이 자동으로 단일 string으로 복원합니다. AI가 HTML/CSS를 수정할 때는 배열 형태를 유지합니다
 > - **RichTextBox Value는 `string[]`** — RichTextBox의 `Value` 속성이 멀티라인 문자열인 경우 줄 단위 배열(`string[]`)로 저장됩니다. 서버 저장 시 `expandDesignJson()`이 자동으로 단일 string으로 복원합니다
 >
@@ -427,6 +466,8 @@ AUD: Pull Report
 > **주의**: `validate_mtsd`(전체 검증)는 대용량 문서에서 AJV 성능 이슈로 타임아웃될 수 있습니다. 이 경우 `validate_part`로 파트별 검증을 권장합니다.
 
 ### 스크립트 수정 후 필수 빌드 점검
+
+> 빌드 점검 전에 MCP `validate_script` 로 환각 API·호출 순서를 먼저 거른다 (`.script.ts` 는 `tsFile: true`, 서버 스크립트는 `target: "server"`). 쓰려는 메서드는 `get_api_info` 로 존재를 확인한다.
 
 > 클라이언트 스크립트(`.script.ts`) 또는 서버 스크립트(`ServerScript/*.ts`)를 수정한 경우, **반드시 `tsc`를 실행하여 빌드 오류가 없는지 점검**해야 합니다.
 
@@ -742,6 +783,8 @@ TypeScript 인터페이스 정의: `types/com/`
 
 ### 1. 코드 작성 시
 
+- **API 존재 확인**: 메서드·속성을 쓰기 전에 MCP `get_api_info(className, member)` 로 실재 여부를 확인 (없으면 `suggestions` 에서 고른다. 지어내지 않는다)
+- **사용법·패턴 검색**: MCP `search_docs(query)` → `read_doc(id)` (약 940건 내장 문서, 벡터 DB 불필요). 상세는 `/iaud-knowledge-search`
 - **API 인터페이스 참조**: `types/aud/`, `types/com/` 폴더의 TypeScript 인터페이스를 참조
 - **샘플 코드 참조**: `src/reports/samples/` 폴더의 실제 예제 참조
 - **Skills 활용**: 각 영역별 전문 가이드(/iaud-client-script, /iaud-server-script, /iaud-mxgrid-guide 등) 참조
@@ -755,6 +798,7 @@ TypeScript 인터페이스 정의: `types/com/`
 
 ### 3. 질문 답변 시
 
+- "어떻게 하나?" / "이런 기능 있나?" → MCP `search_docs` 로 먼저 찾고 `/iaud-knowledge-search` 규칙대로 답변
 - 프로젝트 구조 질문 → `/iaud-project-guide` 참조
 - 클라이언트 개발 질문 → `/iaud-client-script` 참조
 - 서버 개발 질문 → `/iaud-server-script` 참조
@@ -771,6 +815,9 @@ TypeScript 인터페이스 정의: `types/com/`
 - ExternalComponent/외부 라이브러리 차트/컴포넌트 개발 질문 → `/iaud-extcomponent` 참조
 - DataGrid/GroupGrid/TreeGrid 그리드 CRUD/이벤트/필터/정렬/셀 서식 질문 → `/iaud-grid-guide` 참조
 - OlapGrid 필드/필터/정렬/Write-Back/이벤트/멀티헤더/디멘젼 그룹/스타일 질문 → `/iaud-olapgrid-guide` 참조
+- ScheduleGrid/간트 차트 질문 → `/iaud-schedulegrid-guide` 참조
+- ProcessBot/WorkFlow 모듈 연결 질문 → `/iaud-processbot-guide` 참조
+- 배포한 보고서의 브라우저 점검/화면 캡처 요청 → `/iaud-report-browser-check` 참조
 
 ### 4. 일반적인 작업 패턴
 
@@ -901,6 +948,7 @@ tsc --w
 - **MCP를 통한 배포**: `save_report` 도구 사용 (AI가 직접 보고서를 서버에 배포)
 - **MCP를 통한 Pull**: `pull_report` 도구 사용 (AI가 서버에서 최신 보고서를 로컬로 동기화)
 - **MCP를 통한 Designer 실행**: `run_designer` 도구 사용 (AI가 브라우저에서 Designer를 열어 결과 확인)
+- **배포 후 브라우저 점검**: `chrome-devtools` MCP 로 배포한 보고서를 직접 열어 동작 확인 (`/iaud-report-browser-check` 절차를 따른다)
 
 ---
 
@@ -1071,6 +1119,25 @@ BoxStyle은 CSS처럼 서버에서 공통으로 관리되는 스타일 세트입
 | `get_table_list` | 메타 테이블에서 테이블/뷰 목록 조회 | `connectionCode`, `filter`(선택), `limitRows`(기본500) |
 | `get_table_columns` | 특정 테이블의 컬럼 상세 정보 조회 | `connectionCode`, `tableId`(get_table_list의 TABLE_ID) |
 
+#### 지식 검색 도구 (패키지 내장, 벡터 DB 없음)
+
+| 도구 | 설명 | 주요 파라미터 |
+|------|------|--------------|
+| `get_api_info` | 스크립트 API 카탈로그(307 클래스)에서 클래스/멤버 정확 조회. 없으면 비슷한 이름 제안 | `className`, `member`(선택), `category`(control/server, 동명 클래스 구분), `search`(이름 일부) |
+| `search_docs` | 지식 문서 약 940건 키워드/문장 검색 (keywords+본문 BM25) | `query`, `docType`(reference/howto/model/module/sample…), `module`(clientscript/serverscript/…), `limit` |
+| `read_doc` | 검색 결과 id 로 본문 읽기 | `id`, `offset`, `maxChars` |
+| `validate_script` | 스크립트 사전 검증 — ES5/TS 문법 규칙, 환각 API(카탈로그 대조·상속·대소문자), Connect/Transaction 순서 | `target`(client/server), `code`, `existingSource`, `tsFile` |
+| `get_preset` | 검증된 화면 골격(MtsdBuilder 스크립트) — crud, selection-popup, tree-grid, mail-form, executive-dashboard | `name`(생략 시 목록) |
+
+```
+# 스크립트 작성 전 표준 순서
+1. get_api_info("DataGrid", "AppendRow")      → 존재 확인 (memberFound)
+2. search_docs("DataGrid 행 추가")             → 사용법/패턴 문서 id
+3. read_doc("reference/client_grid_rows_cells") → 코드 블록 참고
+```
+
+> ⚑ `note` 가 붙은 문서는 웹 코파일럿 기준 문장이 섞여 있다. 속성 표·코드만 취하고 적용 채널은 Developer Kit 방식으로 바꿔 읽는다 (`/iaud-knowledge-search` §4).
+
 ### 쿼리 도구 사용 흐름
 
 ```
@@ -1093,6 +1160,10 @@ BoxStyle은 CSS처럼 서버에서 공통으로 관리되는 스타일 세트입
     "aud_mcp_server": {
       "command": "npx",
       "args": ["-y", "@bimatrix-aud-platform/aud_mcp_server@latest"]
+    },
+    "chrome-devtools": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "chrome-devtools-mcp@latest"]
     }
   }
 }
@@ -1102,15 +1173,33 @@ BoxStyle은 CSS처럼 서버에서 공통으로 관리되는 스타일 세트입
 
 ---
 
+## MCP Server (chrome-devtools)
+
+`chrome-devtools-mcp`는 Chrome 을 직접 조작하는 MCP 서버입니다. 배포한 보고서를 브라우저에서 열어 실제 동작을 확인할 때 사용하며, 프로젝트 루트 `.mcp.json` 에 등록되어 있습니다 (Chrome 과 Node.js 20.19 이상 필요).
+
+- **사용 절차**: 반드시 `/iaud-report-browser-check` Skill 의 절차와 스니펫을 따른다.
+- **로그인은 사람이 한다**: 자동화 Chrome 창에 로그인 화면이 뜨면 사용자에게 로그인을 부탁하고 기다린다. 계정·비밀번호를 받아 대신 넣지 않는다.
+- **사용자의 탭은 건드리지 않는다**: 점검은 별도 탭에서 하고 끝나면 닫는다.
+- **데이터를 바꾸는 동작은 먼저 묻는다**: 저장·삭제·승인 버튼은 시험용 데이터에만 누른다.
+- **`ApiKey` 는 출력하지 않는다**: 서버 주소는 `.vscode/settings.json` 의 `aud.config.ServiceURL` 에서 읽되, 같은 파일의 `ApiKey` 는 읽어서 출력하거나 다른 곳에 넘기지 않는다.
+- 도구가 보이지 않으면 사용자에게 MCP 서버 사용 승인과 `.mcp.json` 내용을 확인해 달라고 한다.
+
+---
+
 ## 추가 리소스
 
 - **GitHub**: https://github.com/AUD-DEV-TEAM/i-AUD-Developer-Kit
 - **README**: [README.md](README.md)
+- **설치 관리자**: `install.cmd` (설치 / 업데이트 / 점검). 사용법은 README 2.1 참조
 - **VS Code 설정**: [.vscode/settings.json](.vscode/settings.json)
 
 ---
 
 ## 문제 해결
+
+### 개발 환경 점검
+- 프로젝트 폴더에서 `install.cmd -Mode check` 를 실행하면 프로그램, 확장, 설정 파일, MCP 서버 등록, 서버 접속 상태를 한 번에 확인할 수 있습니다 (아무것도 바꾸지 않음).
+- 킷 파일(`types`, `.claude`, `CLAUDE.md`)과 확장을 최신으로 바꾸려면 `install.cmd -Mode update` 를 실행합니다. `src/reports` 와 `.vscode/settings.json` 은 건드리지 않습니다.
 
 ### TypeScript 빌드 오류
 - `tsconfig.json` 확인
@@ -1123,3 +1212,4 @@ BoxStyle은 CSS처럼 서버에서 공통으로 관리되는 스타일 세트입
 ### 스크립트 배포 오류
 - `tsc --w`로 빌드가 정상적으로 되고 있는지 확인
 - `out/` 폴더에 `.js` 파일이 생성되었는지 확인
+- OutputPath 오류가 나면 빌드 출력 폴더(`out/src/reports`)가 없는 것이므로 프로젝트 루트에서 `npx tsc` 를 한 번 실행

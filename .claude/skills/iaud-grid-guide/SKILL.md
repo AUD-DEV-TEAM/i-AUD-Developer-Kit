@@ -203,29 +203,64 @@ col.InitValue = "";               // 새 행 추가 시 기본값
 
 컬럼의 UI 표현 방식을 결정합니다:
 
-| ColumnType | 설명 | 주요 속성 |
-|------------|------|-----------|
-| Text | 일반 텍스트 (기본) | Format |
-| ComboBox | 드롭다운 선택 | DefinedItems, DataSource, ValuePath, LabelPath |
-| CheckBox | 체크박스 | CheckedValue, UnCheckedValue |
-| RadioButton | 라디오 버튼 | DefinedItems |
-| Button | 버튼 | Caption |
-| Image | 이미지 | - |
-| DateTime/Calendar | 날짜 선택 | Format |
-| MultiLine | 여러 줄 텍스트 | - |
-| Password | 비밀번호 | - |
+| 값 | ColumnType | 설명 | 주요 속성 |
+|----|------------|------|-----------|
+| 1 | Text | 일반 텍스트 (기본) | Format |
+| 2 | CheckBox | 체크박스 | CheckedValue, UnCheckedValue |
+| 3 | NumberBox | 숫자 입력 | Format, MinValue, MaxValue |
+| 4 | ComboBox | 드롭다운 선택 | DefinedItems 또는 DataSource + 값/표시 필드 (아래 참조) |
+| 5 | DateTime | 날짜 선택 | Format |
+| 6 | MaskEdit | 마스크 입력 | Format |
+| 8 | Image | 이미지 (셀 값에 `data:` URL 을 넣으면 그 이미지를 그림) | ImageWidth, ImageHeight |
+| 9 | MultiLineText | 여러 줄 텍스트 | - |
+| 10 | TrendLine | 추세선(스파크라인) | - |
+| 11 | SingleBarChart | 셀 안 막대 | - |
+| 12 | ColorPicker | 색 선택 | - |
+| 15 | Time | 시간 선택 | Format |
+
+> 값은 프레임워크 열거형 `enDataColumnType` 과 같습니다. **RadioButton · Button · Calendar · Password 유형은 없습니다.**
+> 0 은 None(유형 미지정), 7 은 삭제된 유형입니다.
 
 #### ComboBox 컬럼 설정
 
 ```typescript
-// 방법 1: DefinedItems (고정 목록)
+// 방법 1: DefinedItems (고정 목록) — 항목 구분은 |, 값과 표시 구분은 ;
 col.ColumnType = enDataColumnType.ComboBox;
-col.DefinedItems = "Y:사용,N:미사용";  // value:label 형식
+col.DefinedItems = "Y;사용|N;미사용";   // "값;표시|값;표시"
 
-// 방법 2: DataSource 연동 (동적 목록)
-// MTSD에서 컬럼의 ComboBox DataSource를 설정
-// ValuePath: 코드 필드, LabelPath: 표시 필드
+// 방법 2: 목록 표 연동 (동적 목록) — ColumnType 이 ComboBox(4) 인 열에서만 설정됩니다
+let col = grd.GetField("DEPT_CODE") as DataGridColumn;
+col.ValueField = "CODE";       // 코드(저장 값) 필드
+col.CaptionField = "LABEL";    // 표시 필드
+grd.SetColumnDataTable("DEPT_CODE",
+    Matrix.CreateDataSet("LIST_DEPT", ["CODE", "LABEL"], rows).GetTable(0));
+// 열에 DataSource 가 없으면 표 이름이 열의 DataSource 로 지정됩니다
 ```
+
+> ⚠️ **속성 이름이 쓰는 곳에 따라 다릅니다.**
+>
+> | 뜻 | 스크립트 (DataGridColumn) | `.design.json` / `.mtsd` 열 키 |
+> |----|---------------------------|-------------------------------|
+> | 코드(값) 필드 | `ValueField` | `ValuePath` |
+> | 표시 필드 | `CaptionField` | `LabelPath` |
+> | 부모 키 필드 | `ParentField` | `ParentValuePath` |
+>
+> 스크립트에서 `col.ValuePath` 로 쓰면 타입 오류가 나고, 디자인 파일에 `ValueField` 로 쓰면 무시됩니다.
+
+##### 연동 콤보 — 행마다 다른 목록
+
+`ParentField` 를 주면 콤보 목록이 **같은 행의 [ParentField] 열 값**으로 걸러집니다.
+
+```typescript
+let col = grd.GetField("TEAM_CODE") as DataGridColumn;
+col.ValueField = "TEAM_CODE";
+col.CaptionField = "TEAM_NAME";
+col.ParentField = "DEPT_CODE";   // 같은 행의 DEPT_CODE 값에 해당하는 팀만 목록에 나옵니다
+grd.SetColumnDataTable("TEAM_CODE", teamTable);   // teamTable 열: DEPT_CODE, TEAM_CODE, TEAM_NAME
+```
+
+- ⚠️ **목록 표의 부모 키 열 이름 = 그리드의 키 열 이름 = `ParentField`** 여야 합니다. 목록 표에 그 이름의 열이 없으면 셀에 코드가 그대로 보이고 드롭다운이 비어 버립니다.
+- 부모 키 열은 그리드에 열로 있어야 합니다 (숨김 가능).
 
 #### CheckBox 컬럼 설정
 
@@ -311,36 +346,47 @@ grd.OnCurrentRowChanged = function(sender, args) {
     // args: { Id }
 };
 
-// 셀 렌더링 전 (조건부 서식)
+// 셀 로드 (조건부 서식)
 grd.OnCellLoaded = function(sender, args) {
-    // args: { Id, Row, Cell }
-    // 셀이 화면에 그려지기 직전에 호출 — 셀 색상/폰트를 동적으로 변경
-    if (args.Cell.Column.Name === "STATUS" && args.Cell.Value === "FAIL") {
-        args.Cell.BackColor = "#FFCCCC";
-        args.Cell.FontColor = "#FF0000";
-        args.Cell.FontBold = true;
+    // args: { Id, Row, Cell, Field, BackColor, FontColor, FontBold, FontItalic, FontUnderline, Cancel }
+    // 셀이 새로 만들어지거나 그 셀의 값이 바뀔 때 한 번 호출 — 색/폰트는 반드시 "인자(args)" 에 넣는다
+    if (args.Field.Name === "STATUS" && args.Row.GetValue("STATUS") === "FAIL") {
+        args.BackColor = "#FFCCCC";
+        args.FontColor = "#FF0000";
+        args.FontBold = true;
     }
 };
 ```
+
+> ⚠️ **`args.Cell.BackColor = ...` 처럼 셀 객체에 넣으면 반영되지 않습니다.** 핸들러가 끝난 뒤 프레임워크가 인자 값(`args.BackColor` 등)으로 셀 값을 다시 덮어쓰기 때문입니다.
+>
+> ⚠️ **`OnCellLoaded` 는 셀당 한 번입니다.** 스크롤이나 `Update()` 로는 다시 불리지 않고, 그 셀의 값이 바뀌었을 때만 다시 불립니다.
+> - 이벤트는 **첫 바인딩(`SetDataSet`) 전에** 연결해야 합니다. 뒤에 연결하면 이미 그려진 셀에는 적용되지 않습니다.
+> - 다른 칸의 값 때문에 색이 바뀌어야 하면 다시 바인딩해야 합니다.
 
 ### 5.2 편집 이벤트
 
 ```typescript
 // 편집 시작 전
-grd.OnCellBeginEdit = function(sender, args) {
-    // args: { Id, Cell, Cancel, MergeColumn, LOVList }
+grd.OnStartEdit = function(sender, args) {
+    // args: { Id, Cancel, Field: DataGridColumn, Value, Row: DataGridRow }
     // Cancel = true로 설정하면 편집 취소
-    if (args.Cell.Column.Name === "READONLY_COL") {
+    // ⚠️ 붙여넣기(Ctrl+V) 때는 Field 가 열 객체가 아니라 "열 이름 문자열" 로 들어온다 (하위 호환)
+    let field = typeof args.Field === "string" ? args.Field : args.Field.Name;
+    if (field === "READONLY_COL") {
         args.Cancel = true;  // 특정 컬럼 편집 방지
     }
 };
 
-// 편집 완료 후
-grd.OnCellEndEdit = function(sender, args) {
-    // args: { Id, getCells(), Cancel }
-    let cells = args.getCells();  // 편집된 셀 목록
+// 편집 확정 (값이 바뀌었을 때만 발생)
+grd.OnEndEdit = function(sender, args) {
+    // args: { Id, Cancel, Field: DataGridColumn, BeforeValue, AfterValue, Row: DataGridRow }
     // Cancel = true로 설정하면 편집 내용 취소
+    if (args.Field.Name === "AMOUNT" && Number(args.AfterValue) < 0) {
+        args.Cancel = true;
+    }
 };
+// ⚠️ OnCellBeginEdit / OnCellEndEdit 는 MX-Grid(iGrid) 전용 이벤트다 — DataGrid 에는 없다
 
 // 새 행 생성 시
 grd.OnRowAppended = function(sender, args) {
@@ -424,8 +470,13 @@ grd.OnStartClipBoardPaste = function(sender, args) {
     // 붙여넣기 시작 전
 };
 grd.OnEndClipBoardPaste = function(sender, args) {
-    // 붙여넣기 완료 후
+    // 붙여넣기 완료 후 — args: { Id, Row, Cell, UpdatedRows: DataGridRow[], ClipBoardText }
 };
+// 붙여넣기는 칸마다 OnStartEdit → OnEndEdit 를 부르고, 끝에 OnEndClipBoardPaste 를 한 번 부른다.
+//  - 이때 OnStartEdit 의 args.Field 는 열 이름 "문자열" 이다. args.Field.Name 으로 읽으면 undefined 가 되어
+//    편집 잠금 코드가 붙여넣기를 전부 막거나 전부 통과시킬 수 있다 (5.2 의 예제처럼 두 경우를 모두 처리).
+//  - OnEndEdit 의 AfterValue 는 붙여넣은 글자 그대로다. 콤보 열이면 표시 글자일 수 있고,
+//    코드로 바꾸는 처리는 이벤트 뒤에 일어난다.
 
 // 그리드 CheckBox 클릭 (컬럼타입=CheckBox)
 grd.OnGridCheckBoxClicked = function(sender, args) {
@@ -585,37 +636,41 @@ grd.SetAutoFit(null, true);  // 모든 컬럼 자동 맞춤 (헤더 포함)
 
 ## 10. 셀 스타일 (조건부 서식)
 
-Canvas 기반이므로 CSS가 아닌 셀 프로퍼티로 스타일을 지정합니다. `OnCellLoaded` 이벤트에서 동적으로 적용합니다.
+Canvas 기반이므로 CSS가 아닌 `OnCellLoaded` 이벤트의 **인자(args)** 로 스타일을 지정합니다.
 
 ```typescript
 grd.OnCellLoaded = function(sender, args) {
-    let cell = args.Cell;
     let row = args.Row;
 
     // 특정 컬럼에 색상 적용
-    if (cell.Column.Name === "AMOUNT") {
-        let amount = Number(cell.Value);
+    if (args.Field.Name === "AMOUNT") {
+        let amount = Number(row.GetValue("AMOUNT"));
         if (amount < 0) {
-            cell.FontColor = "#FF0000";
-            cell.FontBold = true;
+            args.FontColor = "#FF0000";
+            args.FontBold = true;
         } else if (amount > 100000) {
-            cell.BackColor = "#E8F5E9";
+            args.BackColor = "#E8F5E9";
         }
     }
 
     // 행 전체에 색상 적용
     if (row.GetValue("STATUS") === "CLOSED") {
-        cell.BackColor = "#F5F5F5";
-        cell.FontColor = "#999999";
+        args.BackColor = "#F5F5F5";
+        args.FontColor = "#999999";
     }
 };
 ```
 
-**셀 스타일 프로퍼티:**
-- `cell.BackColor` — 배경색 (`"#RRGGBB"` 또는 `"rgba(r,g,b,a)"`)
-- `cell.FontColor` — 글자색
-- `cell.FontBold` — 굵게 (boolean)
-- `cell.FontItalic` — 기울임 (boolean)
+**셀 스타일 인자 (`OnCellLoaded` 의 args):**
+- `args.BackColor` — 배경색 (`"#RRGGBB"` 또는 `"rgba(r,g,b,a)"`)
+- `args.FontColor` — 글자색
+- `args.FontBold` — 굵게 (boolean)
+- `args.FontItalic` — 기울임 (boolean)
+- `args.FontUnderline` — 밑줄 (boolean)
+- `args.Cancel` — true 면 셀 값을 그리지 않음
+
+> ⚠️ `args.Cell.BackColor` / `cell.FontColor` 처럼 **셀 객체에 넣은 값은 반영되지 않습니다** (핸들러 종료 후 인자 값으로 덮어씀).
+> ⚠️ 이벤트는 셀당 한 번(값이 바뀔 때만 다시) 발생하므로 첫 바인딩 전에 연결합니다 — 5.1 참조.
 
 ---
 
@@ -683,11 +738,11 @@ grd.OnGroupDataBindEnd = function(sender, args) {
 grd.OnCellLoaded = function(sender, args) {
     // 소계행/합계행 구분하여 스타일 적용
     if (args.Row.RowType === 1) {  // SubTotal
-        args.Cell.BackColor = "#E3F2FD";
-        args.Cell.FontBold = true;
+        args.BackColor = "#E3F2FD";
+        args.FontBold = true;
     } else if (args.Row.RowType === 2) {  // GrandTotal
-        args.Cell.BackColor = "#BBDEFB";
-        args.Cell.FontBold = true;
+        args.BackColor = "#BBDEFB";
+        args.FontBold = true;
     }
 };
 ```
@@ -811,13 +866,13 @@ tree.OnCellClick = function(sender, args) {
   "TableName": "TB_EMP",
   "DMLType": 0,
   "Columns": [
-    { "Name": "EMP_CODE", "Caption": "사원코드", "KeyType": 1, "DataType": "String", "SaveMode": 0 },
-    { "Name": "EMP_NAME", "Caption": "사원명", "KeyType": 0, "DataType": "String", "SaveMode": 0 },
-    { "Name": "AMOUNT", "Caption": "금액", "KeyType": 0, "DataType": "Numeric", "SaveMode": 0 }
+    { "Name": "EMP_CODE", "Caption": "사원코드", "KeyType": 3, "DataType": 1, "SaveMode": 0 },
+    { "Name": "EMP_NAME", "Caption": "사원명", "KeyType": 0, "DataType": 1, "SaveMode": 0 },
+    { "Name": "AMOUNT", "Caption": "금액", "KeyType": 0, "DataType": 0, "SaveMode": 0 }
   ],
   "Rows": [
-    { "Index": 0, "RowState": 1, "Datas": [{"Value": "E001"}, {"Value": "홍길동"}, {"Value": 50000}] },
-    { "Index": 3, "RowState": 2, "Datas": [{"Value": "E004"}, {"Value": "수정됨"}, {"Value": 70000}] },
+    { "Index": 0, "RowState": 1, "Datas": [{"Value": "E001"}, {"Value": "홍길동"}, {"Value": "50000"}] },
+    { "Index": 3, "RowState": 2, "Datas": [{"Value": "E004"}, {"Value": "수정됨"}, {"Value": "70000"}] },
     { "Index": 5, "RowState": 4, "Datas": [{"Value": "E006"}, {"IsNull": true}, {"IsNull": true}] }
   ],
   "ConnectionCode": "AUD_SAMPLE_DB",
@@ -1120,10 +1175,10 @@ btnSave.OnClick = function(sender, args) {
 
 // 조건부 서식
 grd.OnCellLoaded = function(sender, args) {
-    if (args.Cell.Column.Name === "AMOUNT") {
-        let val = Number(args.Cell.Value);
+    if (args.Field.Name === "AMOUNT") {
+        let val = Number(args.Row.GetValue("AMOUNT"));
         if (val < 0) {
-            args.Cell.FontColor = "#FF0000";
+            args.FontColor = "#FF0000";   // 셀 객체(args.Cell)가 아니라 인자에 넣는다
         }
     }
 };
@@ -1274,8 +1329,8 @@ dt.AddColumn("NEW_COL", 0, "String", 0);  // (name, keyType, dataType, saveMode)
       "Name": "EMP_CODE",
       "Caption": "사원코드",
       "Width": 100,
-      "KeyType": 1,
-      "DataType": "String",
+      "KeyType": 3,
+      "DataType": 1,
       "Editable": false
     },
     {
@@ -1288,14 +1343,14 @@ dt.AddColumn("NEW_COL", 0, "String", 0);  // (name, keyType, dataType, saveMode)
       "Name": "DEPT_CODE",
       "Caption": "부서",
       "Width": 120,
-      "ColumnType": 1,
-      "DefinedItems": "D001:개발부,D002:영업부,D003:인사부"
+      "ColumnType": 4,
+      "DefinedItems": "D001;개발부|D002;영업부|D003;인사부"
     },
     {
       "Name": "AMOUNT",
       "Caption": "금액",
       "Width": 100,
-      "DataType": "Numeric",
+      "DataType": 0,
       "Format": "#,##0",
       "TextPosition": "end",
       "CalcSubTotalType": 1
@@ -1339,25 +1394,45 @@ dt.AddColumn("NEW_COL", 0, "String", 0);  // (name, keyType, dataType, saveMode)
 
 | 값 | 이름 | 설명 |
 |----|------|------|
-| 0 | SingleRow | 단일 행 선택 (기본) |
+| 0 | SingleRow | 단일 행 선택 |
 | 1 | MultiRow | 다중 행 선택 |
 | 2 | SingleRange | 단일 범위 선택 |
 | 3 | SingleCell | 단일 셀 선택 |
 
+> ⚠️ **`SelectRule` 은 생략하지 말고 명시합니다.** 디자이너에서 새로 만든 그리드의 기본값은 2(SingleRange)이지만,
+> 저장 문서에 키가 없으면 0(SingleRow)으로 해석됩니다.
+
 ### 주요 ColumnType 값
+
+프레임워크 열거형 `enDataColumnType` 과 같은 값입니다.
 
 | 값 | 이름 | 설명 |
 |----|------|------|
-| 0 | Text | 일반 텍스트 (기본) |
-| 1 | ComboBox | 드롭다운 목록 |
+| 0 | None | 유형 미지정 |
+| 1 | Text | 일반 텍스트 (기본) |
 | 2 | CheckBox | 체크박스 |
-| 3 | RadioButton | 라디오버튼 |
-| 4 | Button | 버튼 |
-| 5 | Image | 이미지 |
-| 6 | DateTime | 날짜/시간 |
-| 7 | Calendar | 캘린더 |
-| 8 | MultiLine | 여러 줄 텍스트 |
-| 9 | Password | 비밀번호 |
+| 3 | NumberBox | 숫자 입력 |
+| 4 | ComboBox | 드롭다운 목록 |
+| 5 | DateTime | 날짜 선택 |
+| 6 | MaskEdit | 마스크 입력 |
+| 8 | Image | 이미지 (셀 값에 `data:` URL 을 넣으면 그 이미지를 그림) |
+| 9 | MultiLineText | 여러 줄 텍스트 |
+| 10 | TrendLine | 추세선 |
+| 11 | SingleBarChart | 셀 안 막대 |
+| 12 | ColorPicker | 색 선택 |
+| 15 | Time | 시간 선택 |
+
+- 7(PopupSearch)은 삭제된 값입니다. RadioButton · Button · Calendar · Password 유형은 없습니다.
+
+### 열(Columns) 의 주요 정수 값
+
+| 키 | 값 |
+|----|----|
+| `KeyType` | 0 None, 1 NotNull, 2 Nullable, **3 Primary** |
+| `DataType` | 0 Numeric, 1 String(기본), 2 DateTime8, 3 DateTimeNow, 4 UserCode, 5 CLOB, 7 UUID |
+| `HeaderPosition` / `TextPosition` | `"start"`(왼쪽), `"center"`, `"end"`(오른쪽) — `"left"`/`"right"` 는 쓰지 않습니다 |
+| `DefinedItems` (ComboBox) | `"값;표시|값;표시"` |
+| 콤보 목록 연동 | `DataSource`, `ValuePath`(코드), `LabelPath`(표시), `ParentValuePath`(부모 키) |
 
 ---
 
@@ -1372,8 +1447,8 @@ col.Editable = false;
 
 ### Q: 특정 행만 편집 불가로 만들려면?
 ```typescript
-grd.OnCellBeginEdit = function(sender, args) {
-    if (args.Cell.Row.GetValue("STATUS") === "CONFIRMED") {
+grd.OnStartEdit = function(sender, args) {
+    if (args.Row.GetValue("STATUS") === "CONFIRMED") {
         args.Cancel = true;
     }
 };
@@ -1411,4 +1486,7 @@ Matrix.RunScriptEx(
 ```
 
 ### Q: ComboBox 컬럼의 표시값이 코드로 나올 때?
-ComboBox 컬럼의 `ValuePath`(코드)와 `LabelPath`(표시명)가 올바르게 설정되었는지 확인합니다. `DefinedItems`를 사용할 경우 `"코드:표시명"` 형식이 맞는지 확인합니다.
+- 코드 필드와 표시 필드가 올바른지 확인합니다. 디자인 파일(`.design.json`)에서는 `ValuePath`(코드) · `LabelPath`(표시), 스크립트에서는 `ValueField` · `CaptionField` 입니다.
+- `DefinedItems`를 사용할 경우 `"코드;표시명|코드;표시명"` 형식인지 확인합니다 (`:` 와 `,` 가 아닙니다).
+- 열의 `ColumnType` 이 4(ComboBox)인지 확인합니다. 1 은 Text 입니다.
+- 연동 콤보(`ParentField` / `ParentValuePath`)라면 목록 표에 부모 키 열이 **같은 이름으로** 있는지 확인합니다. 없으면 코드가 그대로 보이고 드롭다운이 비어 있습니다.

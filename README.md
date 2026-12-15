@@ -44,25 +44,71 @@ Java, Python, .NET, Perl 등의 별도 언어 학습 없이도 손쉽게 접근�
 
 ## 2. i-AUD 개발 환경 설정
 
-### 2.1 작업 디렉토리에서 vs-code를 실행 합니다.
+### 2.1 자동 설치 (권장, Windows)
+
+설치 관리자 `install.cmd` 가 개발에 필요한 프로그램 설치부터 seed project 구성까지 한 번에 처리합니다.
+Windows 10(1809) 이상 64비트와 인터넷 연결이 필요합니다.
+
+1. [install.cmd](https://raw.githubusercontent.com/AUD-DEV-TEAM/i-AUD-Developer-Kit/main/install.cmd) 를 내려받아 더블클릭합니다. (이미 이 저장소를 받았다면 폴더 안의 `install.cmd` 를 실행합니다.)
+2. `1) 설치` 를 고르고 seed project 를 둘 폴더, AUD 서버 주소, 사용자 ID, API Key 를 입력합니다. 사내 프록시를 쓰면 프록시 주소도 입력합니다.
+3. 설치가 끝나면 점검 결과 표가 나옵니다. `[실패]` 항목이 있으면 해결한 뒤 다시 실행합니다. 이미 설치된 항목은 건너뜁니다.
+4. VS Code 로 프로젝트 폴더를 열고, Claude 확장에 로그인한 뒤 `.mcp.json` 의 MCP 서버 사용을 허용합니다.
+
+| 설치·구성 항목 | 방법 |
+|------|------|
+| Git, Node.js LTS, VS Code, Chrome | `winget` 으로 설치 (없을 때만. Node.js 는 20.19 미만이면 LTS 로 올림) |
+| TypeScript | `npm install -g typescript` (전역 `tsc` 가 없을 때만) |
+| i-AUD Developer Kit 확장 | 이 저장소의 [GitHub 릴리스](https://github.com/AUD-DEV-TEAM/i-AUD-Developer-Kit/releases) 에 올라온 vsix 를 내려받아 설치 |
+| Claude 확장 (Claude Code) | VS Code Marketplace 에서 설치 |
+| seed project | 이 저장소를 `git clone` 한 뒤 `npm install` |
+| `.vscode/settings.json` | 입력한 서버 주소, 사용자 ID, API Key 로 `aud.config` 생성 |
+| `.mcp.json` | `aud_mcp_server`, `chrome-devtools` MCP 서버 등록 |
+| `.claude/settings.json` | AUD 표준 자동 검사 hook 등록 (5.6 참고. 이미 있는 설정은 그대로 두고 이 항목만 추가) |
+
+설치 관리자는 세 가지 모드로 실행할 수 있습니다.
+
+| 모드 | 실행 | 하는 일 |
+|------|------|------|
+| 설치 | `install.cmd -Mode install` | 위 표의 항목을 구성합니다. 이미 있는 것은 건너뜁니다. |
+| 업데이트 | `install.cmd -Mode update` | 확장과 킷 파일(`types`, `.claude`, `CLAUDE.md`)을 최신으로 바꿉니다. `.mcp.json` 과 hook 등록에 빠진 항목이 있으면 채웁니다. `src/reports` 와 `.vscode/settings.json` 은 건드리지 않습니다. |
+| 점검 | `install.cmd -Mode check` | 아무것도 바꾸지 않고 현재 상태만 확인합니다. |
+
+```bat
+:: 묻지 않고 설치 (API Key 는 설치 후 .vscode/settings.json 에 직접 입력)
+install.cmd -Mode install -ProjectPath D:\aud_report -ServiceUrl http://aaa.com:8080 -UserName myid -Yes
+
+:: 내려받아 둔 vsix 로 확장 설치
+install.cmd -Mode install -VsixPath D:\download\i-aud-0.1.105.vsix
+```
+
+> - AUD 서버 계정에는 **i-AUD Designer 권한과 개발자 권한**이 모두 있어야 합니다.
+> - API Key 발급 방법은 2.2 의 설정 예시에 있는 `<인증키 생성 방법>` 을 참고하세요.
+> - Claude 계정 로그인과 AUD 로그인은 설치 관리자가 대신하지 않습니다.
+> - 프록시·방화벽이 있는 환경에서는 `github.com`, `registry.npmjs.org`, `marketplace.visualstudio.com`, `api.anthropic.com`, `claude.ai` 접속이 허용되어야 합니다.
+
+### 2.2 수동 설치
+
+#### 1) 프로그램을 설치합니다.
+- [Git](https://git-scm.com/), [Node.js](https://nodejs.org/) 20.19 이상, [VS Code](https://code.visualstudio.com/), TypeScript(`npm install -g typescript`)
+- VS Code 확장: i-AUD Developer Kit ([GitHub 릴리스](https://github.com/AUD-DEV-TEAM/i-AUD-Developer-Kit/releases)의 vsix 를 `code --install-extension <파일>.vsix` 로 설치), Claude Code
+
+#### 2) GitHub에서 개발 환경에 필요한 seed project를 다운로드 합니다.
+- GIT-URL : https://github.com/AUD-DEV-TEAM/i-AUD-Developer-Kit 
+- 터미널에서 아래 명령어를 실행 하여, 프로젝트 빌드에 필요한 외부 라이브러리를 설치하고 VS Code 로 엽니다.
 ```sh
+git clone https://github.com/AUD-DEV-TEAM/i-AUD-Developer-Kit.git D:\aud_report
 cd D:\aud_report
+npm install
 code .
 ```
-### 2.2 개발 소스 다운로드 - GitHub에서 개발 환경에 필요한 seed project를 다운로드 합니다.
-- GIT-URL : https://github.com/AUD-DEV-TEAM/i-AUD-Developer-Kit 
-- 터미널에서 아래 명령어를 실행 하여, 프로젝트 빌드에 필요한 외부 라이브러리를 설치합니다.
-```sh
-npm -install
-```
-### 2.3 개발 서버에 연결을 위한 정보를 셋팅 합니다.
+#### 3) 개발 서버에 연결을 위한 정보를 셋팅 합니다.
   - vs-code 작업디렉토리 하위에 `.vscode/settings.json` 파일을 추가하고 아래와 같이 설정 합니다.
 
 ```json
 {
     "aud.config": {
-        "SourcePath": "D:\\aud_report\\src\\reports\\", // 소스 디렉토리 (seed project의 reports 경로)
-        "OutputPath": "D:\\aud_report\\out\\reports\\", // 출력 디렉토리 (seed project의 reports 경로를 기준으로 src가 아닌 out 디렉토리로 설정)
+        "SourcePath": "", // 소스 디렉토리. 비워 두면 tsconfig.json 위치를 기준으로 src\reports 를 자동으로 찾습니다.
+        "OutputPath": "", // 출력 디렉토리. 비워 두면 tsconfig.json 의 outDir 를 기준으로 out\src\reports 를 자동으로 찾습니다.
         "ServiceURL": "http://aaa.com:8080",  // AUD Platform 서버 주소 
         "UserName": "{your account name}",  // AUD Platform 서버의 계정이름
         "ApiKey": "{your api key}",  // API Key
@@ -79,6 +125,12 @@ npm -install
 
     }
 }
+```
+
+#### 4) 한 번 빌드합니다.
+- 빌드 출력 폴더(`out\src\reports`)가 없으면 확장 명령이 OutputPath 오류를 냅니다. 터미널에서 한 번 빌드해 폴더를 만들어 둡니다.
+```sh
+npx tsc
 ```
 
 ## 3. 보고서 개발 절차
@@ -185,36 +237,46 @@ tsc --w
 i-AUD Developer Kit은 **Claude Code**와 함께 사용하면 AI를 활용한 **바이브 코딩(Vibe Coding)**이 가능합니다.
 자연어로 요구사항을 설명하면, AI가 보고서 UI(MTSD), 클라이언트 스크립트, 서버 스크립트, SQL 데이터소스를 자동으로 생성하고 수정합니다.
 
-이를 위해 보고서 개발 프로젝트에는 다음 3가지가 미리 구성되어 있습니다:
+이를 위해 보고서 개발 프로젝트에는 다음 구성 요소가 미리 들어 있습니다:
 
 | 구성 요소 | 파일/폴더 | 역할 |
 |-----------|----------|------|
 | **CLAUDE.md** | 프로젝트 루트 | Claude Code가 프로젝트 구조, API, 규칙을 이해하기 위한 가이드 |
-| **MCP 서버** | `.mcp.json` | MTSD 검증, Element 생성, DB 스키마 조회 등 개발 도구 제공 |
+| **MCP 서버** | `.mcp.json` | `aud_mcp_server`(MTSD 생성·검증, 보고서 배포, DB 스키마 조회), `chrome-devtools`(배포한 보고서를 브라우저에서 점검) |
 | **Skills** | `.claude/skills/` | 영역별 전문 가이드 (클라이언트/서버 스크립트, SQL, OLAP 수식 등) |
+| **Sub-Agents** | `.claude/agents/` | 화면 개발 역할 분담 (UI 구성, 클라이언트/서버 스크립트, AUD 표준 검토) |
+| **Hook** | `.claude/settings.json`, `.claude/hooks/` | 보고서 소스를 수정할 때마다 AUD 표준 위반 자동 검사 (5.6 참고) |
 
 ### 5.2. 설정 방법
 
+> 2.1 의 자동 설치(`install.cmd`)를 사용했다면 1단계는 이미 끝나 있습니다.
+
 #### 1단계: Claude Code 설치
 
-[Claude Code 공식 문서](https://docs.anthropic.com/en/docs/claude-code)를 참고하여 Claude Code를 설치합니다.
+VS Code 확장 탭에서 **Claude Code** 를 설치하고 Claude 계정으로 로그인합니다. ([Claude Code 공식 문서](https://docs.anthropic.com/en/docs/claude-code))
+
+- MCP 서버는 `npx` 로 실행되므로 Node.js 20.19 이상이 필요합니다.
+- 브라우저 점검(`chrome-devtools`)에는 Chrome 이 필요합니다.
 
 #### 2단계: 보고서 개발 폴더에서 Claude Code 실행
 
 i-AUD Developer Kit의 보고서 개발 폴더를 VS Code에서 열고 Claude Code를 실행합니다.
 프로젝트에 이미 포함된 `CLAUDE.md`, `.mcp.json`, `.claude/skills/`가 자동으로 인식됩니다.
+처음 실행할 때 `.mcp.json` 의 MCP 서버를 사용할지 물으면 허용합니다.
 
 ```
 보고서 개발 프로젝트/
 ├── CLAUDE.md                    # Claude Code 프로젝트 가이드
 ├── .mcp.json                    # MCP 서버 설정 (자동 실행)
+├── install.cmd / install.ps1    # 개발 환경 설치 관리자 (설치·업데이트·점검)
 ├── .claude/
-│   └── skills/                  # 영역별 전문 가이드
-│       ├── iaud-client-script/  # 클라이언트 스크립트 가이드
-│       ├── iaud-server-script/  # 서버 스크립트 가이드
-│       ├── iaud-mtsd-create/    # MTSD 보고서 생성 가이드
-│       ├── iaud-sql-guide/      # SQL 작성 가이드
-│       └── ...
+│   ├── skills/                  # 영역별 전문 가이드
+│   │   ├── iaud-client-script/  # 클라이언트 스크립트 가이드
+│   │   ├── iaud-server-script/  # 서버 스크립트 가이드
+│   │   ├── iaud-mtsd-create/    # MTSD 보고서 생성 가이드
+│   │   ├── iaud-sql-guide/      # SQL 작성 가이드
+│   │   └── ...
+│   └── agents/                  # 화면 개발 Sub-Agents
 ├── .vscode/
 │   └── settings.json            # AUD 서버 연결 설정 (MCP 서버가 자동 탐색)
 ├── src/
@@ -230,23 +292,56 @@ i-AUD Developer Kit의 보고서 개발 폴더를 VS Code에서 열고 Claude Co
   "이 보고서에 차트를 추가해서 월별 추이를 보여줘"
   "서버 스크립트에서 DB 조회 후 엑셀 파일로 내보내는 기능을 만들어줘"
   "이 SQL의 성능을 개선해줘 - 테이블 구조를 확인해서"
+  "방금 배포한 보고서를 브라우저로 열어서 조회 버튼이 동작하는지 확인해줘"
 ```
 
 ### 5.3. MCP 서버가 제공하는 AI 개발 도구
 
-`.mcp.json`에 설정된 `aud_mcp_server`가 Claude Code에 다음 도구들을 제공합니다:
+`.mcp.json`에는 두 개의 MCP 서버가 설정되어 있습니다.
 
-| 도구 | 설명 |
-|------|------|
-| `validate_mtsd` / `validate_part` | MTSD 문서 및 Element 스키마 검증 |
-| `generate_element` | 자연어 → Element JSON 자동 생성 |
-| `generate_grid_column` | 그리드 컬럼 구조 자동 생성 |
-| `generate_datasource` | DataSource JSON 생성 (SQL에서 파라미터 자동 추출) |
-| `get_element_types` / `get_schema_info` | Element 타입 목록 및 속성 스키마 조회 |
-| `fix_mtsd` | MTSD 파일 자동 보정 |
-| `get_dbms_list` | 사용 가능한 DB 연결 목록 조회 |
-| `execute_query` | SQL 실행 및 결과 반환 |
-| `get_table_list` / `get_table_columns` | DB 테이블/컬럼 구조 조회 |
+```json
+{
+  "mcpServers": {
+    "aud_mcp_server": {
+      "command": "npx",
+      "args": ["-y", "@bimatrix-aud-platform/aud_mcp_server@latest"]
+    },
+    "chrome-devtools": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "chrome-devtools-mcp@latest"]
+    }
+  }
+}
+```
+
+#### aud_mcp_server
+
+`.vscode/settings.json`의 `aud.config`를 자동으로 찾아 AUD 서버에 연결하며, Claude Code에 다음 도구들을 제공합니다:
+
+| 구분 | 도구 | 설명 |
+|------|------|------|
+| 보고서 생성 | `build_mtsd` / `get_preset` | MtsdBuilder 스크립트로 새 MTSD 문서 생성 / 검증된 화면 골격(CRUD, 팝업, 대시보드 등) 제공 |
+| 보고서 생성 | `generate_element` / `generate_grid_column` / `generate_datasource` / `generate_olap_fields` | Element, 그리드 컬럼, DataSource, OLAP 필드 JSON 생성 |
+| 보고서 생성 | `generate_uuid` | 보고서용 UUID 생성 |
+| 검증·보정 | `fix_mtsd` | MTSD 파일 자동 보정 |
+| 검증·보정 | `validate_mtsd` / `validate_part` | MTSD 문서 전체 또는 일부 스키마 검증 |
+| 검증·보정 | `validate_script` | 스크립트 사전 검증 (문법 규칙, 존재하지 않는 API, 호출 순서) |
+| 검증·보정 | `validate_mxgrid` / `validate_module` | MX-GRID 파일(.json2/.ds), 모듈 JSON 스키마 검증 |
+| 스키마 조회 | `get_element_types` / `get_schema_info` / `get_root_structure` / `get_control_info` | Element 타입, 속성 스키마, 문서 구조, 컨트롤 Name↔Type 조회 |
+| 배포·동기화 | `pull_report` / `save_report` / `run_designer` | 서버 → 로컬 동기화 / 로컬 → 서버 배포 / 브라우저에서 Designer 실행 |
+| 스타일 | `get_boxstyle_list` / `save_boxstyle` | 서버 공통 스타일(BoxStyle) 조회·저장 |
+| 모듈 | `get_module_list` / `get_module_params` | WorkFlow 모듈 목록·파라미터 조회 |
+| 데이터베이스 | `get_dbms_list` / `get_table_list` / `get_table_columns` | DB 연결 목록, 테이블/컬럼 구조 조회 |
+| 데이터베이스 | `execute_query` | SQL 실행 및 결과 반환 |
+| 지식 검색 | `get_api_info` | 스크립트 API(클래스/멤버) 존재 확인 |
+| 지식 검색 | `search_docs` / `read_doc` | 내장 지식 문서(API 레퍼런스, 실무 패턴, 샘플) 검색·열람 |
+
+#### chrome-devtools
+
+Chrome 을 직접 조작하는 MCP 서버입니다. 배포한 보고서를 브라우저에서 열어 화면 배치, 버튼 클릭, 알림창, 서버 서비스 동작을 확인하고 화면을 캡처할 때 사용합니다. 사용 절차는 `/iaud-report-browser-check` Skill 에 있습니다.
+
+- AUD 로그인은 사용자가 직접 합니다. 자동화 Chrome 창에 로그인 화면이 뜨면 로그인해 주세요.
+- 저장·삭제처럼 데이터를 바꾸는 버튼은 AI가 누르기 전에 사용자에게 먼저 묻습니다.
 
 ### 5.4. Skills 활용
 
@@ -254,13 +349,50 @@ Claude Code에서 `/` 명령어로 각 영역별 전문 가이드를 호출할 �
 
 | Skill | 사용 시기 |
 |-------|----------|
+| `/iaud-project-guide` | 프로젝트 구조, 폴더 설명, VS Code 명령어 |
+| `/iaud-report-structure` | 보고서 폴더 구조, .design.json, .mtsd 등 |
+| `/iaud-mtsd-create` | MTSD 보고서 화면 생성, Element/DataSource 추가 |
 | `/iaud-client-script` | 버튼 이벤트, 그리드 조작, UI 제어 등 |
 | `/iaud-server-script` | DB 조회, 파일 처리, 서비스 개발 등 |
-| `/iaud-mtsd-create` | MTSD 보고서 화면 생성 |
 | `/iaud-sql-guide` | SQL 파라미터 바인딩, Dynamic SQL 등 |
-| `/iaud-report-structure` | 보고서 폴더 구조, .design.json, .mtsd 등 |
-| `/iaud-module-create` | 프로세스 봇 모듈 생성 |
+| `/iaud-ts-conversion` | JavaScript → TypeScript 전환 |
+| `/iaud-grid-guide` | DataGrid/GroupGrid/TreeGrid CRUD, 이벤트, 필터/정렬, 셀 서식 |
+| `/iaud-olapgrid-guide` | OlapGrid 필드 관리, 필터/정렬, Write-Back, 이벤트 |
+| `/iaud-schedulegrid-guide` | ScheduleGrid(간트 차트) 초기화, 시간축, 셀 이벤트 |
+| `/iaud-mxgrid-guide` | MX-GRID(엑셀 그리드) 서버/클라이언트 스크립트, 예약어 |
 | `/iaud-olap-formula` | OLAP 수식 작성 |
 | `/iaud-formula` | 컨트롤 계산수식 작성 |
-| `/iaud-ts-conversion` | JavaScript → TypeScript 전환 |
+| `/iaud-boxstyle-guide` | BoxStyle 공통 스타일 적용 |
+| `/iaud-base-control` | BaseControl(HTML/CSS 커스텀 UI) 개발 |
+| `/iaud-grid-html-view` | GridHtmlView(카드 리스트, 입력 폼) 템플릿 |
+| `/iaud-extcomponent` | ExternalComponent(외부 라이브러리 래핑) 개발 |
+| `/iaud-module-create` | 프로세스 봇 모듈 생성 |
+| `/iaud-processbot-guide` | ProcessBot(WorkFlow) 모듈 연결, 이벤트 트리거, 분기 |
+| `/iaud-report-browser-check` | 배포한 보고서를 브라우저에서 열어 점검 (chrome-devtools MCP) |
+
+### 5.5. Sub-Agents
+
+화면(보고서) 개발을 요청하면 Claude Code 가 설계를 맡고, 구현은 `.claude/agents/`의 전문 Sub-Agent 에게 나눠 맡깁니다.
+
+| Agent | 담당 |
+|-------|------|
+| `aud-ui-builder` | 화면 UI(`.design.json`) 생성/수정 |
+| `aud-client-script-dev` | 클라이언트 스크립트(`.script.ts`) 개발 |
+| `aud-server-script-dev` | 서버 스크립트, DataSource SQL 개발 |
+| `aud-standards-reviewer` | AUD 표준 준수, 스키마, 빌드 오류 검토 |
+
+### 5.6. AUD 표준 자동 검사 (Hook)
+
+Claude Code 가 보고서 소스(`src/reports` 아래의 `.script.ts`, `ServerScript/*.ts`, `.sql`)를 수정할 때마다 `.claude/hooks/check-aud-standards.js` 가 자동으로 실행되어 AUD 표준 위반을 검사합니다. 위반이 있으면 그 내용이 Claude 에게 바로 전달되어 스스로 고칩니다.
+
+| 대상 | 검사 내용 |
+|------|----------|
+| 클라이언트 스크립트 | DOM 직접 조작, `innerHTML`, `as any`, `Element.style` 직접 접근, 소문자 `matrix`, `fetch`/XHR 직접 호출 |
+| 서버 스크립트 | Rhino(ES5)에서 지원하지 않는 문법(`Object.assign`, `Map`, `Promise` 등), `as any` |
+| DB 연결 | 샘플 코드의 연결 코드 규칙 (경고) |
+
+- 등록 위치는 `.claude/settings.json` 의 `hooks.PostToolUse` 입니다. 이 프로젝트를 Claude Code 로 열면 별도 승인 없이 이 로컬 스크립트(Node.js)가 실행됩니다. 끄려면 `.claude/settings.json` 의 `hooks` 항목을 지웁니다.
+- 꼭 필요한 예외는 해당 줄에 `// aud-allow: 사유` 주석을 달면 검사에서 제외됩니다.
+- 파일 전체를 검사하므로, 예전 위반이 남아 있는 기존 보고서를 수정하면 손대지 않은 줄도 함께 지적될 수 있습니다.
+- 폴더 전체를 직접 검사하려면 `node .claude/hooks/check-aud-standards.js --scan src/reports/<보고서 폴더>` 를 실행합니다.
 

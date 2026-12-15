@@ -1,6 +1,6 @@
 ---
 name: iaud-report-browser-check
-description: 배포한 i-AUD 보고서를 chrome-devtools MCP 로 브라우저에서 직접 열어 점검하는 절차와 스니펫 모음. 보고서를 열고, 컨트롤 값을 읽고, 버튼·그리드·차트를 누르고, 알림창·확인창·새 창·서버 서비스·AI Chat 을 확인하고, 화면을 캡처한다. "브라우저로 확인해줘", "화면 점검", "배포한 보고서 열어서 테스트", "팝업 크기 확인", "클릭해서 확인", "스크린샷 찍어줘", "chrome-devtools" 요청에서 사용. 5.reportSources 보고서를 save_report 로 배포한 뒤 동작을 확인할 때 읽는다.
+description: 배포한 i-AUD 보고서를 chrome-devtools MCP 로 브라우저에서 직접 열어 점검하는 절차와 스니펫 모음. 보고서를 열고, 컨트롤 값을 읽고, 버튼·그리드·차트를 누르고, 알림창·확인창·새 창·서버 서비스·AI Chat 을 확인하고, 화면을 캡처한다. "브라우저로 확인해줘", "화면 점검", "배포한 보고서 열어서 테스트", "팝업 크기 확인", "클릭해서 확인", "스크린샷 찍어줘", "chrome-devtools" 요청에서 사용. 보고서를 save_report 로 배포한 뒤 동작을 확인할 때 읽는다.
 ---
 
 # i-AUD 보고서 브라우저 점검 (chrome-devtools MCP)
@@ -13,8 +13,8 @@ description: 배포한 i-AUD 보고서를 chrome-devtools MCP 로 브라우저�
 | 항목 | 내용 |
 |---|---|
 | 도구 | `mcp__chrome-devtools__*` (`list_pages`, `new_page`, `navigate_page`, `evaluate_script`, `take_screenshot`, `close_page` 등). 스키마가 지연 로드면 `ToolSearch` 로 `select:<도구명>` 을 먼저 부른다 |
-| MCP 등록 | 저장소 `.mcp.json` 에는 없다. 사용자 설정에 `chrome-devtools` 가 없으면 사용자에게 등록을 부탁한다: `claude mcp add chrome-devtools -- npx chrome-devtools-mcp@latest` (Windows 는 `cmd /c npx chrome-devtools-mcp@latest`) |
-| 서버 주소 | `5.reportSources/.vscode/settings.json` 의 `aud.config.ServiceURL`. 이 파일의 `ApiKey` 는 읽어서 출력하거나 다른 곳에 넘기지 않는다 |
+| MCP 등록 | 프로젝트 루트 `.mcp.json` 에 `chrome-devtools` 가 등록되어 있다 (Chrome 과 Node.js 20.19 이상 필요). 도구가 보이지 않으면 사용자에게 Claude 의 MCP 서버 사용 승인과 `.mcp.json` 내용을 확인해 달라고 부탁한다. `.mcp.json` 에 항목이 없으면 `install.cmd` 를 다시 실행하면 추가된다 |
+| 서버 주소 | 프로젝트 루트 `.vscode/settings.json` 의 `aud.config.ServiceURL`. 이 파일의 `ApiKey` 는 읽어서 출력하거나 다른 곳에 넘기지 않는다 |
 | 배포 | 점검 전에 `npx tsc`(emit) → `save_report`. 빌드 없이 배포하면 스크립트가 빠진 채 올라간다 |
 
 ## 2. 지킬 것
@@ -152,7 +152,7 @@ rows[2].dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true })
 const model = g('ecChart').getModel();        // ExternalComponent 의 브리지 객체. 로딩 전에는 null
 ```
 
-Shadow DOM 을 직접 뒤지는 것은 **점검 스크립트에서만** 한다. 보고서 스크립트에서는 금지다(`5.reportSources/CLAUDE.md`).
+Shadow DOM 을 직접 뒤지는 것은 **점검 스크립트에서만** 한다. 보고서 스크립트에서는 금지다(프로젝트 루트 `CLAUDE.md`).
 
 ### 5.7 알림창(Matrix.Alert) 문구 잡기
 
