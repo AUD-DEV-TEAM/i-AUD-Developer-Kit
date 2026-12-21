@@ -310,7 +310,9 @@ let fieldIdx = grd.GetFieldIndex("COL_NAME");  // 필드 인덱스
 | 속성 | 값 | 설명 |
 |------|-----|------|
 | KeyType | Primary | WHERE 절에 사용 (PK 컬럼) |
-| KeyType | None | 일반 데이터 컬럼 |
+| KeyType | Nullable | 저장할 일반 데이터 컬럼 (INSERT/UPDATE 에 포함) |
+| KeyType | NotNull | Nullable 과 같고, 빈 값을 NULL 대신 `''`/`0` 으로 저장 |
+| KeyType | None | 자동 생성 SQL 에서 제외 (조인으로 가져온 이름 등 보기만 하는 컬럼) |
 | DataType | String/Numeric/DateTime/DateTimeNow/UserCode/UUID | 서버 DML 생성 시 타입 처리 |
 | SaveMode | All | INSERT/UPDATE 모두 포함 |
 | SaveMode | InsertOnly | INSERT에만 포함 |
@@ -835,7 +837,7 @@ tree.OnCellClick = function(sender, args) {
 
 **필수 설정:**
 1. **CRUDTableName**: 대상 테이블명 (MTSD에서 설정)
-2. **컬럼 KeyType**: Primary 키 컬럼 지정
+2. **컬럼 KeyType**: 키 컬럼은 3(Primary), 저장할 나머지 컬럼은 2(Nullable). 0(None)이거나 생략한 컬럼은 저장되지 않고, Primary 가 하나도 없으면 수정·삭제가 실패합니다
 3. **컬럼 DataType**: 서버 DML 생성 시 타입 매핑
 4. **컬럼 SaveMode**: DML에 포함할 범위
 
@@ -867,8 +869,8 @@ tree.OnCellClick = function(sender, args) {
   "DMLType": 0,
   "Columns": [
     { "Name": "EMP_CODE", "Caption": "사원코드", "KeyType": 3, "DataType": 1, "SaveMode": 0 },
-    { "Name": "EMP_NAME", "Caption": "사원명", "KeyType": 0, "DataType": 1, "SaveMode": 0 },
-    { "Name": "AMOUNT", "Caption": "금액", "KeyType": 0, "DataType": 0, "SaveMode": 0 }
+    { "Name": "EMP_NAME", "Caption": "사원명", "KeyType": 2, "DataType": 1, "SaveMode": 0 },
+    { "Name": "AMOUNT", "Caption": "금액", "KeyType": 2, "DataType": 0, "SaveMode": 0 }
   ],
   "Rows": [
     { "Index": 0, "RowState": 1, "Datas": [{"Value": "E001"}, {"Value": "홍길동"}, {"Value": "50000"}] },
@@ -1337,12 +1339,14 @@ dt.AddColumn("NEW_COL", 0, "String", 0);  // (name, keyType, dataType, saveMode)
       "Name": "EMP_NAME",
       "Caption": "사원명",
       "Width": 150,
+      "KeyType": 2,
       "Editable": true
     },
     {
       "Name": "DEPT_CODE",
       "Caption": "부서",
       "Width": 120,
+      "KeyType": 2,
       "ColumnType": 4,
       "DefinedItems": "D001;개발부|D002;영업부|D003;인사부"
     },
@@ -1350,6 +1354,7 @@ dt.AddColumn("NEW_COL", 0, "String", 0);  // (name, keyType, dataType, saveMode)
       "Name": "AMOUNT",
       "Caption": "금액",
       "Width": 100,
+      "KeyType": 2,
       "DataType": 0,
       "Format": "#,##0",
       "TextPosition": "end",
@@ -1359,6 +1364,7 @@ dt.AddColumn("NEW_COL", 0, "String", 0);  // (name, keyType, dataType, saveMode)
       "Name": "USE_YN",
       "Caption": "사용여부",
       "Width": 70,
+      "KeyType": 2,
       "ColumnType": 2,
       "CheckedValue": "Y",
       "UnCheckedValue": "N"
@@ -1428,7 +1434,7 @@ dt.AddColumn("NEW_COL", 0, "String", 0);  // (name, keyType, dataType, saveMode)
 
 | 키 | 값 |
 |----|----|
-| `KeyType` | 0 None, 1 NotNull, 2 Nullable, **3 Primary** |
+| `KeyType` | 0 None(저장 제외), 1 NotNull, 2 Nullable(저장할 일반 컬럼), **3 Primary** |
 | `DataType` | 0 Numeric, 1 String(기본), 2 DateTime8, 3 DateTimeNow, 4 UserCode, 5 CLOB, 7 UUID |
 | `HeaderPosition` / `TextPosition` | `"start"`(왼쪽), `"center"`, `"end"`(오른쪽) — `"left"`/`"right"` 는 쓰지 않습니다 |
 | `DefinedItems` (ComboBox) | `"값;표시|값;표시"` |
