@@ -119,7 +119,7 @@ i-AUD의 보고서(프로그램)는 하나의 폴더로 구성되며, UI 배치,
 | `Id` | 데이터소스 고유 ID |
 | `Name` | 데이터소스 이름 |
 | `ConnectionCode` | DB 연결 코드 |
-| `DSType` | 데이터소스 유형 (0: 메타 템플릿, 1: 메타 쿼리, 2: 일반 SQL, 3: OLAP Drill to Detail, 4: 공통데이터소스, 5: 메타 필터). 일반 SQL 데이터소스는 2 이며, `.design.json` 에서 생략하면 2 로 저장된다 |
+| `DSType` | 데이터소스 유형 (0: 메타 템플릿, 1: 메타 쿼리, 2: 일반 SQL, 3: OLAP Drill to Detail, 4: 공통데이터소스, 5: 메타 필터). 일반 SQL 데이터소스는 2 이며, `.design.json` 에서 생략하면 2 로 저장된다. 4(공통데이터소스, 제품 이름 `ServerDataSource`)는 화면의 SQL 파일을 쓰지 않고 서버에 그 데이터소스의 `Id`(보통 `POP_` 로 시작)로 등록된 SQL 을 실행한다. 그 서버에 코드가 등록되어 있지 않으면 조회할 때 `DataSetService.Execute() - Could not find SQL` 오류가 난다. 화면의 SQL 을 쓰게 하려면 `DSType` 을 2 로 바꾼다 |
 | `SQL` | 쿼리 (암호화됨) |
 | `Params` | 파라미터 목록 |
 

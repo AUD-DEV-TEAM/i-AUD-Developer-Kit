@@ -238,6 +238,7 @@ DataGridBuilder
 | `color` | 텍스트 색상 (font.color 단축) | `"#333333"` |
 | `visible` | 표시 여부 | `false` |
 | `style` | Style 직접 지정 | `{ type: 1, boxStyle: "BTN_DEFAULT" }` |
+| `icon` | 글자 앞·뒤 아이콘 (**Button, Label 만**). Style.Type 을 바꾸지 않음 | `"search"`, `{ name: "file-xlsx", position: "back" }` |
 | `dataSource` | DataSource Name 바인딩 | `"DS_GRID"` |
 
 > **스타일 자동 처리**: `bg`, `border`, `font`, `color` 중 하나라도 지정하면 자동으로 `Style.Type=2`(Custom)로 설정됩니다. `style: { type: 1, boxStyle: "..." }` 지정 시 BoxStyle 참조로 설정됩니다.
@@ -329,6 +330,7 @@ return doc.build();
 | `background` | 배경색 | `"#F5F5F5"` |
 | `border` | 테두리 | `"solid 1px #DDD"`, `"none"` |
 | `color` | 텍스트 색상 | `"#333333"` |
+| `icon` | 글자 앞·뒤 아이콘 (Button, Label 만. 섹션 8 "아이콘" 참조) | `"search"`, `{ "name": "download", "position": "back" }` |
 
 **사용 예시:**
 ```
@@ -863,6 +865,57 @@ save_boxstyle {
 - 기본 컨트롤 스타일(버튼, 탭, 텍스트박스 등) → **Type=1 (BoxStyle)** 권장 (서버 공통 디자인 일관성)
 - 사용자가 특정 색상을 직접 지정 → **Type=2 (Custom)** 사용
 - 여러 보고서에서 재사용할 커스텀 스타일 → `save_boxstyle`로 새 BoxStyle 생성 후 **Type=1** 적용
+
+### 아이콘 (Style.Font.FontIcon) — 버튼과 라벨
+
+Button 과 Label 은 글자 앞이나 뒤에 아이콘을 붙일 수 있고, 값은 `Style.Font.FontIcon` 에 저장됩니다.
+**아이콘은 Style.Type 과 관계없이 그려집니다.** 스킨(0)이나 BoxStyle(1) 버튼에 아이콘을 넣으려고 Type 을 2 로 바꾸지 않습니다.
+
+**넣는 방법 — `icon` 옵션 (build_mtsd, generate_element 공통)**
+
+```javascript
+header.addButton("BTN_SEARCH", "조회", { icon: "search" });                              // 글자 앞, 색·크기는 글꼴을 따름
+header.addButton("BTN_EXCEL", "엑셀", { icon: { name: "file-xlsx", position: "back" } }); // 글자 뒤
+header.addLabel("LBL_TITLE", "매출 현황", { icon: { name: "bar-chart", color: "#2563eb", size: 16 } });
+```
+
+| `icon` 입력 | 설명 |
+|------|------|
+| `"search"` | 이름만. `"aud-icon-search"`, `"Search"` 로 적어도 같음 |
+| `name` | 아이콘 이름 (필수) |
+| `position` | `"front"`(기본, 글자 앞) / `"back"`(글자 뒤) |
+| `color` | 아이콘 색 `#RRGGBB`. 생략하면 글자색을 따름(스킨·BoxStyle 의 글자색 포함) |
+| `size` | 아이콘 크기(px). 생략하면 글자 크기를 따름 |
+| `margin` | `"왼쪽,오른쪽"` 여백(px). 생략하면 글자 쪽으로 4px |
+
+**아이콘 이름은 지어내지 않습니다.** 제품이 주는 기본 아이콘 126개에서 고릅니다. 자주 쓰는 이름:
+
+| 용도 | 이름 |
+|------|------|
+| 조회·편집 | `search`, `add`, `remove`, `edit`, `delete`, `save`, `check`, `close`, `refresh`, `settings`, `tune`, `content-copy` |
+| 내보내기·파일 | `download`, `upload`, `print`, `file-xlsx`, `file-csv`, `file-pdf`, `file-export`, `attach-file`, `folder` |
+| 차트·데이터 | `bar-chart`, `pie-chart`, `area-chart`, `analytics`, `pivot-table-chart`, `table`, `dashboard`, `database` |
+| 이동·상태 | `arrow-back`, `arrow-forward`, `home`, `menu`, `open-in-new`, `info`, `help`, `warning`, `lock`, `calendar`, `history` |
+
+전체 목록과 속성의 뜻은 `search_docs("버튼 아이콘")` → `controls/model/FontIcon` 문서에 있습니다.
+기본 목록에 없는 이름을 주면 도구가 막지는 않고 결과의 `warnings` 로 알립니다(사이트가 따로 등록한 아이콘일 수 있음). 경고가 나오면 이름을 다시 고릅니다.
+
+**직접 JSON 을 고칠 때** (이미 있는 버튼에 아이콘 추가):
+
+```json
+"Style": { "Type": 0, "Font": { "FontIcon": {
+  "ExpressType": 1, "Content": "aud-icon-search", "Position": 1, "Margin": "0,4", "AutoColor": true, "AutoSize": true
+} } }
+```
+
+- `ExpressType`(1 = 아이콘 클래스)과 `Content` 가 **둘 다** 있어야 그려집니다.
+- `Position` 1 = 앞, 2 = 뒤. `AutoColor`/`AutoSize` 가 true 이면 글꼴의 색·크기를 따릅니다.
+- `FontIcon.Color` 는 hex 가 아니라 `{ "R":255, "G":0, "B":0, "A":1 }` 객체입니다.
+- 그림(`ExpressType` 2)·SVG(3) 방식은 디자이너의 [아이콘 설정] 창에서만 넣습니다. 직접 쓰지 않습니다.
+- 아이콘만큼 글자 자리가 줄어듭니다. 폭 70~80 의 버튼은 20px 쯤 넓힙니다.
+- 실행 중에 스크립트로 아이콘을 바꾸는 공개 API 는 없습니다.
+
+> ⚠ **스킨(Type 0) 컨트롤의 아이콘과 pull**: 서버의 저장 스크립트가 pull 할 때 스킨 컨트롤의 Style 을 통째로 생략하던 문제가 있어, 저장 스크립트가 갱신되지 않은 서버에서는 pull 한 `.design.json` 에서 스킨 버튼·라벨의 아이콘이 빠집니다. pull 직후 아이콘이 사라졌다면 그대로 저장하지 말고 사용자에게 알립니다. BoxStyle(1)·Custom(2) 컨트롤의 아이콘은 영향이 없습니다.
 
 ---
 

@@ -376,7 +376,8 @@ AUD: Pull Report
 |--------|--------|------|
 | `AUD: Download Report` | - | 서버에서 보고서 다운로드 |
 | `AUD: Pull Report` | - | 서버 최신 정보로 업데이트 |
-| `AUD: Publish Script` | `Ctrl+Alt+S` | 스크립트만 서버에 배포 |
+| `AUD: Publish Script` | `Ctrl+Alt+S` | 스크립트만 서버에 배포 (첫 저장이면 서버 폴더와 이름을 묻는 트리 창이 뜸) |
+| `AUD: Set Save Folder` | - | 첫 저장 전에 서버 폴더와 이름을 트리 창으로 정해 `.design.json` 에 기록 |
 | `AUD: Deploy Report` | - | 디자인 포함 전체 배포 |
 | `AUD: Run Designer` | `Ctrl+Alt+D` | 브라우저로 실행 |
 | `AUD: Generate Starter Code` | - | TypeScript 기본 구조 생성 |
@@ -899,11 +900,19 @@ MX-GRID는 엑셀을 웹에서 표현하는 스프레드시트 컨트롤입니�
 [클라이언트 iGrid] → 브라우저에서 MX-GRID 렌더링
 ```
 
+### 작업 순서 — 엑셀 양식이 먼저, 서버 스크립트는 후처리
+
+1. **엑셀 양식(.xlsx)**: 표 모양, 머리글, 병합, 수식, 조건부 서식, 차트는 양식에서 정합니다 (Designer 또는 Excel).
+2. **엑셀 안의 MX-GRID 기능**: `.ds`, 예약어(이름 정의), `AUD_xxx` 함수로 데이터 위치, 숨기기, 잠금 등을 처리합니다.
+3. **서버 스크립트 후처리**: 1·2 로 안 되는 것만 WorkBook API 로 처리합니다. 양식이 없는 상태에서 스크립트로 표를 그리지 않습니다.
+
+> 상세 기준은 `/iaud-mxgrid-guide` 1.1 참조.
+
 ### AI가 수정 가능한 영역
 
 | 영역 | 효과 | 설명 |
 |------|------|------|
-| **서버 스크립트** | 높음 | WorkBook API로 셀 값 조작, 데이터 바인딩, CRUD 처리 |
+| **서버 스크립트** | 높음 | WorkBook API로 셀 값 조작, 데이터 바인딩, CRUD 처리 (양식이 만들어진 뒤의 후처리) |
 | **클라이언트 스크립트** | 높음 | iGrid 이벤트 처리, 내보내기, 서버 호출 |
 | **DataSource SQL** | 높음 | MX-GRID에 바인딩할 SQL 쿼리 작성/수정 |
 | **.ds 파일 수정** | 중간 | 데이터바인딩 정보(SQL, 출력 범위) 변경 |
@@ -1067,6 +1076,18 @@ BoxStyle은 CSS처럼 서버에서 공통으로 관리되는 스타일 세트입
 # save_report 파라미터
 - reportPath (필수): 보고서 폴더 경로 (예: "D:/project/src/reports/Work/MY_REPORT")
 - build (선택): TypeScript 빌드 실행 여부 (기본: false)
+- folderCode (선택): 첫 저장 때 넣을 서버 폴더 코드. "MYDOCUMENT" 는 내 문서
+- reportName (선택): 첫 저장 때 쓸 보고서 이름 (같은 이름이 있어 바꿀 때)
+
+# 첫 저장 때 서버 폴더 정하기 (.design.json 의 ReportInfo.FolderCode 가 비어 있을 때)
+1. folderCode 없이 부르면 저장하지 않고 needFolder: true 와 추천 폴더(recommend)를 돌려준다
+2. 추천 폴더를 사용자에게 보여 주고 어디에 저장할지 묻는다. 묻지 않고 고르지 않는다
+   - 추천에 없는 폴더를 원하면 VS Code 명령 "AUD: Set Save Folder"(트리 창)로 지정한 뒤 다시 저장하게 안내한다
+3. 정해지면 folderCode 를 넣어 다시 부른다
+4. nameConflict: true 가 오면 그 폴더에 같은 이름의 보고서가 있는 것이다. 저장되지 않는다.
+   suggestName 을 보여 주고 새 이름을 사용자에게 물은 뒤 reportName 을 넣어 다시 부른다
+5. 쓰기 권한이 없는 폴더는 저장되지 않고 needFolder 가 다시 온다
+- 이미 서버에 저장된 보고서(FolderCode 가 있음)는 folderCode / reportName 을 무시한다
 
 # save_report 동작 순서
 1. .design.json(없으면 .mtsd/.sc) 파일에서 ReportInfo.ReportCode, ReportName 읽기

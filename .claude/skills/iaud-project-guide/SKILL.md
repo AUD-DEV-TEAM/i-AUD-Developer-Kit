@@ -122,7 +122,8 @@ tsc --w
 | `AUD: Download Report` | - | 서버에서 프로그램 다운로드 |
 | `AUD: Download Folder` | - | 특정 폴더 하위 모든 보고서 다운로드 |
 | `AUD: Pull Report` | - | 서버 최신 정보로 업데이트 |
-| `AUD: Publish Script` | `Ctrl+Alt+S` | 스크립트를 서버에 배포 |
+| `AUD: Publish Script` | `Ctrl+Alt+S` | 스크립트를 서버에 배포 (첫 저장이면 서버 폴더와 이름을 묻는 트리 창이 뜸) |
+| `AUD: Set Save Folder` | - | 첫 저장 전에 서버 폴더와 이름을 트리 창으로 정해 `.design.json` 에 기록 |
 | `AUD: Run Designer` | `Ctrl+Alt+D` | 브라우저로 프로그램 실행 |
 | `AUD: Deploy Report` | - | 디자인 정보 포함 전체 배포 |
 | `AUD: Generate Starter Code` | - | TypeScript 기본 구조 생성 |

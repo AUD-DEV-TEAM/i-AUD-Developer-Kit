@@ -1,0 +1,14 @@
+{
+  "description": "화면 스크립트(.script.ts, .script.js)에 쓰면 안 되는 낱말. HTML 을 직접 쓰거나 글자를 코드로 실행하는 것들이다. check-aud-standards.js 와 AUD AI Studio(저장 전 점검)가 같은 표를 읽는다. 줄에 'aud-allow: 사유' 주석이 있으면 건너뛴다.",
+  "danger": [
+    { "re": "\\b(innerHTML|outerHTML)\\b", "what": "innerHTML·outerHTML" },
+    { "re": "\\binsertAdjacentHTML\\b", "what": "insertAdjacentHTML" },
+    { "re": "\\bdocument\\s*\\.\\s*write(ln)?\\s*\\(", "what": "document.write" },
+    { "re": "\\beval\\s*\\(", "what": "eval" },
+    { "re": "\\bnew\\s+Function\\s*\\(|(^|[^.\\w$])Function\\s*\\(\\s*['\"`]", "what": "new Function" },
+    { "re": "\\bset(Timeout|Interval)\\s*\\(\\s*['\"`]", "what": "글자열을 넘기는 setTimeout·setInterval" },
+    { "re": "\\b(shadowRoot|attachShadow)\\b", "what": "shadowRoot" },
+    { "re": "\\bcreateElement\\s*\\(\\s*['\"`]\\s*script", "what": "createElement(\"script\")" },
+    { "re": "javascript\\s*:", "what": "javascript: 주소" }
+  ]
+}

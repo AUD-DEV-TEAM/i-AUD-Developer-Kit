@@ -145,6 +145,8 @@ btn.Cursor = "pointer";
 btn.Update();
 ```
 
+**버튼·라벨의 아이콘과 BoxStyle**: 아이콘(`Style.Font.FontIcon`)은 BoxStyle 에 들어 있지 않고 컨트롤마다 따로 저장됩니다. BoxStyle 을 적용하거나 바꿔도 아이콘은 그대로 남습니다. 아이콘의 `AutoColor` 가 true 이면 아이콘 색이 적용된 BoxStyle 의 글자색을 따르고, `AutoSize` 가 true 이면 글자 크기를 따릅니다. 아이콘을 넣는 방법은 `iaud-mtsd-create` 스킬의 "아이콘" 절을 봅니다.
+
 ### 3.3 DataGrid / TreeGrid 컬럼 (DataGridColumn)
 
 | 메서드 | 설명 |

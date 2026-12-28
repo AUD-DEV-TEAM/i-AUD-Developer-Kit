@@ -15,8 +15,6 @@ const path = require("path");
 const CLIENT_RULES = [
   { re: /document\s*\.\s*(createElement|getElementById|querySelector|querySelectorAll|write|createTextNode)\b/, sev: "BLOCKER",
     msg: "DOM 직접 조작 금지 — AUD 컨트롤 API를 사용하세요. 커스텀 UI가 꼭 필요하면 BaseControl/GridHtmlView의 addHTML()/addCSS()를 사용 (/iaud-base-control, /iaud-grid-html-view 참조)" },
-  { re: /\.(innerHTML|outerHTML)\s*=|insertAdjacentHTML\s*\(/, sev: "BLOCKER",
-    msg: "innerHTML/outerHTML 직접 조작 금지 — BaseControl.addHTML() 또는 GridHtmlView 템플릿 사용" },
   { re: /\bappendChild\s*\(|\bremoveChild\s*\(/, sev: "MAJOR",
     msg: "DOM 노드 직접 조작 지양 — AUD 컨트롤 API 또는 BaseControl 사용" },
   { re: /\bas\s+any\b/, sev: "MAJOR",
@@ -30,6 +28,20 @@ const CLIENT_RULES = [
   { re: /^\s*document\s*\.\s*addEventListener\s*\(\s*['"](mousemove|mouseup|mousedown)/, sev: "MINOR",
     msg: "클라이언트 스크립트는 iframe에서 실행됨 — 전역 마우스 이벤트는 parent.document에 등록" },
 ];
+
+// HTML 을 직접 쓰거나 글자를 코드로 실행하는 낱말. AUD AI Studio 도 같은 표(aud-script-rules.json)를 읽는다.
+(function addDangerRules() {
+  let danger = [];
+  try {
+    danger = JSON.parse(fs.readFileSync(path.join(__dirname, "aud-script-rules.json"), "utf8")).danger || [];
+  } catch {
+    danger = [{ re: "\\.(innerHTML|outerHTML)\\s*=|insertAdjacentHTML\\s*\\(", what: "innerHTML·outerHTML" }]; // 표가 없을 때의 최소 규칙
+  }
+  for (const rule of danger) {
+    CLIENT_RULES.push({ re: new RegExp(rule.re, "i"), sev: "BLOCKER",
+      msg: `${rule.what} 금지 — HTML 은 BaseControl/GridHtmlView 템플릿으로, 동작은 AUD 컨트롤 API 로 만드세요` });
+  }
+})();
 
 const SERVER_RULES = [
   { re: /\bArray\s*\.\s*(from|of)\s*\(|\bObject\s*\.\s*(assign|entries|values|keys)\s*\(|new\s+(Map|Set|WeakMap|WeakSet|Promise)\b|\bSymbol\s*\(/, sev: "MAJOR",
@@ -56,6 +68,33 @@ function classify(fp) {
   return null;
 }
 
+/** 주석을 공백으로 바꾼 코드. 문자열 안의 // 와 /* 는 주석이 아니다. */
+function withoutComments(src) {
+  let out = "";
+  for (let at = 0; at < src.length; ) {
+    const two = src.slice(at, at + 2);
+    const one = src[at];
+    if (two === "//") {
+      const end = src.indexOf("\n", at);
+      at = end < 0 ? src.length : end;
+    } else if (two === "/*") {
+      const end = src.indexOf("*/", at + 2);
+      const comment = src.slice(at, end < 0 ? src.length : end + 2);
+      out += comment.replace(/[^\n]/g, " ");
+      at += comment.length;
+    } else if (one === '"' || one === "'" || one === "`") {
+      let end = at + 1;
+      while (end < src.length && src[end] !== one) end += src[end] === "\\" ? 2 : 1;
+      out += src.slice(at, end + 1);
+      at = end + 1;
+    } else {
+      out += one;
+      at += 1;
+    }
+  }
+  return out;
+}
+
 function checkFile(fp) {
   let src;
   try { src = fs.readFileSync(fp, "utf8"); } catch { return []; }
@@ -64,15 +103,14 @@ function checkFile(fp) {
   const rules = kind === "client" ? CLIENT_RULES : kind === "server" ? SERVER_RULES.concat(SQL_RULES) : SQL_RULES;
   const out = [];
   const lines = src.split(/\r?\n/);
-  let inBlockComment = false;
+  // 주석은 지우고 문자열은 둔다(줄 번호는 그대로). 주석 속 낱말은 규칙에 걸리지 않는다.
+  const code = (kind === "sql" ? src : withoutComments(src)).split(/\r?\n/);
   lines.forEach((line, i) => {
     const t = line.trim();
-    if (inBlockComment) { if (t.includes("*/")) inBlockComment = false; return; }
-    if (t.startsWith("/*")) { if (!t.includes("*/")) inBlockComment = true; return; }
-    if (t.startsWith("//") || t.startsWith("*") || t.startsWith("--")) return; // 주석 제외
+    if (t.startsWith("--")) return; // SQL 주석
     if (/aud-allow/i.test(line)) return; // 명시적 예외
     for (const r of rules) {
-      if (r.re.test(line)) out.push({ file: fp, line: i + 1, sev: r.sev, msg: r.msg, code: t.slice(0, 120) });
+      if (r.re.test(code[i] || "")) out.push({ file: fp, line: i + 1, sev: r.sev, msg: r.msg, code: t.slice(0, 120) });
     }
   });
   return out;
