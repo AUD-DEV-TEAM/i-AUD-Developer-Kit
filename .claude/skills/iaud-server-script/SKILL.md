@@ -110,10 +110,15 @@ res.ExecuteAsyncTables();
 let stmt = con.PreparedStatement(sql);
 res.addTable("TABLE_NAME", stmt);  // stmt는 닫지 말 것!
 
-// 텍스트/JSON 응답
-res.WriteResponseText("Success");
+// JSON 응답 (둘 중 하나만 씁니다). 클라이언트 콜백의 p.DataSet 이 이 JSON 객체 그 자체가 됩니다
+res.WriteResponseText(JSON.stringify({ "CODE": 123, "NAME": "홍길동" }));
 let jsonWriter = res.getJsonResponseWriter();
 ```
+
+> **JSON 응답 규칙**
+> - 클라이언트는 `p.DataSet.CODE` 처럼 바로 읽습니다. `JSON.parse(p.Message)` 가 아닙니다 (`p.Message` 는 실패 때만 값이 있음).
+> - 응답 글은 JSON 이어야 합니다. `WriteResponseText("Success")` 처럼 JSON 이 아닌 글은 클라이언트가 읽지 못합니다.
+> - 맨 위 키 이름으로 `items`, `retMsg`, `retCode` 는 쓰지 않습니다 (프레임워크가 `items` 는 표 묶음으로, `retMsg` 는 실패로 읽음).
 
 ### 3.3 ScriptConnection (con) - 데이터베이스 연결
 
@@ -260,8 +265,8 @@ let sheet = workbook.GetActiveSheet();
 sheet.GetCell(0, 0).Value = "Header";
 sheet.GetCell(1, 0).Value = "Data";
 
-// 기존 엑셀 파일 열기
-let wb = Matrix.OpenWorkBook("REPORT_CODE", "MX_GRID_CODE");
+// MX-GRID 템플릿 열기 (두 번째 인자 = MX-GRID 컨트롤의 TemplateCode 속성 값, 컨트롤 이름이 아님. 상세는 /iaud-mxgrid-guide 2.1)
+let wb = Matrix.OpenWorkBook("REPORT_CODE", "<MX-GRID 의 TemplateCode>");
 
 // 엑셀 → PDF 변환
 Matrix.ExcelToPDF("/path/to/excel.xlsx", "/path/to/output.pdf");

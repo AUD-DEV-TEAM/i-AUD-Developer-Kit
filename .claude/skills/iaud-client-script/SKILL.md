@@ -130,6 +130,12 @@ Matrix.RunScriptEx(["gridName"], "ServerScriptName"
     });     
 ```
 
+> **`p.DataSet` 의 형태는 서버 출력 방식에 따라 다릅니다.**
+> - 서버가 표를 보낸 경우(`res.CreateTable` 등): DataSet 객체 → `p.DataSet.GetTable("이름")`
+> - 서버가 JSON 을 보낸 경우(`res.WriteResponseText(JSON.stringify({...}))`): 이미 파싱된 JSON 객체 → `p.DataSet.CODE`
+> - `JSON.parse(p.Message)` 를 하지 않습니다. `p.Message` 는 실패 때만 값이 있고, 성공 때 파싱하면 "Unexpected end of JSON input" 이 납니다.
+> - "RunScript Exception" 알림창은 콜백 안에서 난 예외입니다. 서버 스크립트가 아니라 콜백 코드를 확인합니다.
+
 ### 3.4 전역 파라미터
 
 ```typescript

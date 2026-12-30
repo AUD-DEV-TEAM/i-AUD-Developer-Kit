@@ -844,6 +844,12 @@ btn.OnClick = function(sender, args) {
 > |---|---|---|
 > | `res.CreateTable(name, dbms, sql)` | DataSet 객체 | `grid.SetDataSet(p.DataSet)` |
 > | `res.WriteResponseText(JSON.stringify({...}))` | 파싱된 JSON 객체 | `let obj = p.DataSet;` 직접 속성 접근 |
+>
+> **JSON 으로 받을 때 주의:**
+> - `p.DataSet` 이 이미 JSON 객체다. `JSON.parse(p.DataSet)`, `JSON.parse(p.Message)` 를 하지 않는다. `p.Message` 는 실패 때만 값이 있다 (성공 때 파싱하면 "Unexpected end of JSON input").
+> - "RunScript Exception" 알림창은 서버 오류가 아니라 콜백 안에서 난 예외다. 서버 스크립트가 아니라 콜백 코드를 고친다.
+> - 서버가 보내는 JSON 의 맨 위 키 이름으로 `items`, `retMsg`, `retCode` 는 쓰지 않는다 (프레임워크가 `items` 는 표 묶음으로, `retMsg` 는 실패로 읽는다).
+> - 응답 글은 JSON 이어야 한다. `WriteResponseText("완료")` 처럼 JSON 이 아닌 글은 클라이언트가 읽지 못한다.
 
 ```typescript
 // 패턴 1: DataSet 반환 → 그리드 바인딩

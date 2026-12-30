@@ -85,16 +85,22 @@ MX-GRID 보고서의 모양과 계산은 **엑셀 양식(.xlsx)** 이 정합니�
 // 방법 1: 현재 실행 중인 MX-GRID의 WorkBook (OnExecute 이벤트에서 사용)
 var wb = Matrix.getWorkBook();
 
-// 방법 2: 특정 MX-GRID 템플릿을 열기 (내보내기, 별도 처리용)
-var wb = Matrix.OpenWorkBook(req.getReportCode(), "MX_GRID_CODE");
+// 방법 2: 특정 MX-GRID 템플릿을 열기 (내보내기, 별도 처리용). 데이터셋까지 실행
+// 두 번째 인자 = 그 MX-GRID(iGrid) 컨트롤의 TemplateCode 속성 값 (컨트롤 이름이 아님)
+var wb = Matrix.OpenWorkBook(req.getReportCode(), "<MX-GRID 의 TemplateCode>");
 
-// 방법 3: 수식 포함하여 열기
-var wb = Matrix.OpenWorkBook(req.getReportCode(), "MX_GRID_CODE", true);
+// 방법 3: 데이터셋 실행 여부를 지정해 열기 (true: 데이터셋 실행, false: 양식만 열기)
+var wb = Matrix.OpenWorkBook(req.getReportCode(), "<MX-GRID 의 TemplateCode>", true);
 
 // 방법 4: .json2 파일 경로로 직접 열기
-var path = fso.PathCombine(["iGRID_DESIGN", req.getReportCode(), "MX_GRID_CODE"]) + ".json2";
+var path = fso.PathCombine(["iGRID_DESIGN", req.getReportCode(), "<MX-GRID 의 TemplateCode>"]) + ".json2";
 var wb = Matrix.CreateWorkBookByJson(path);
 ```
+
+> **`OpenWorkBook` 의 두 번째 인자(`mxGridCode`, i-MATRIX 코드)는 MX-GRID 컨트롤의 `TemplateCode` 속성 값입니다.** 컨트롤 이름(`MXGrid` 등)이 아닙니다.
+> - 찾는 곳: `.design.json` 의 iGrid 요소 `TemplateCode`. 보고서 폴더 `MX_GRID/` 아래 파일 이름(`{코드}.json2` 등)에서 확장자를 뺀 것과 같습니다.
+> - 값이 틀리면 `FileNotFoundException: …/iGRID_DESIGN/{보고서코드}/{값}` 이 납니다. 이 오류가 나면 같은 값으로 다시 시도하지 말고 `TemplateCode` 를 확인합니다.
+> - 클라이언트에서는 `(Matrix.getObject("MXGrid") as iGrid).TemplateCode` 로 읽을 수 있습니다.
 
 ### 2.2 ScriptWorkBook 주요 메서드
 
@@ -362,7 +368,7 @@ var fso = Matrix.getFileSystemObject();
 
 try {
   var params = req.getParam("VS_CODE").split(",");
-  var wb = Matrix.OpenWorkBook(req.getReportCode(), "MX_GRID_CODE");
+  var wb = Matrix.OpenWorkBook(req.getReportCode(), "<MX-GRID 의 TemplateCode>");
   var PDF_FILES: string[] = [];
 
   for (var i = 0; i < params.length; i++) {
@@ -448,7 +454,7 @@ let MXGrid = Matrix.getObject("MXGrid컨트롤명") as iGrid;
 |------|------|------|
 | `ActiveSheet` | string | 활성화된 시트 이름 |
 | `WorkBook` | IWorkBook | 클라이언트 WorkBook 모델 |
-| `TemplateCode` | string | 원본 엑셀 템플릿 코드 |
+| `TemplateCode` | string | 원본 엑셀 템플릿 코드 (i-MATRIX 코드). 서버 `Matrix.OpenWorkBook` 의 두 번째 인자로 쓰는 값 |
 | `UseMultiSheet` | boolean | 다중 시트 사용 여부 |
 | `EnableZoom` | boolean | 확대/축소 기능 |
 | `EnableSheetProtection` | boolean | 시트 보호 적용 여부 |
